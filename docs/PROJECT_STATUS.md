@@ -3,7 +3,11 @@
 **As of:** 2026-12-09  
 **Current phase:** Phase 4 relational and semantic modeling complete for the selected portal snapshot; owner review gate before Phase 5  
 **Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–4 and the six Phase 2 review choices are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). D-0010 authorizes Phase 4; Phase 5 has not been authorized.
+**Owner approvals:** Phases 0–4, the six Phase 2 review choices, and private Git publication under D-0012 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 5 has not been authorized.
+
+## Git publication after handover
+
+D-0012 authorized committing and pushing the reviewed project files. Initial commit `b4238c9d2a9b52700f2280065baa869c23104a14` contains 63 files, including `.gitattributes` to preserve LF endings of SQL files whose bytes are hashed in the accepted model manifest. `data/raw/`, `data/interim/`, and `data/processed/` remain ignored. The private repository is `DhruvShah-Dev/healthcare-payment-dispute-analytics`; `main` tracks `origin/main`. The first push succeeded, and local `HEAD` matched `origin/main` at that check. This documentation update records the publication afterward; inspect `git log` and `git status` for the final tip. The repository is private; no analytical findings or raw datasets were published publicly. Phase 5 remains gated.
 
 ## Next-session handover after Phase 4
 
@@ -13,9 +17,9 @@
 
 **Assumptions and limits:** D-0008's portal-linked snapshot remains the working version; no historical revision search was repeated. The dispute parent is structural and does not select a line-level outcome or amount. `source_row_id` is lineage, never a QPA-to-detail business join. The published period `total` overlaps category values. Monetary comparability/additivity, final outcome denominator, cross-quarter correction counting, duration KPI, the 41-record cause, and full 2025 CSV/XLSX equivalence remain unresolved. No final KPI, finding, dashboard, or Phase 5 implementation exists.
 
-**Git and publication gate:** `git rev-list --all --count` is 0; all 62 nonignored project files are untracked, so ordinary `git diff` and `git diff --cached` are empty without a baseline. `data/raw/`, `data/interim/`, and `data/processed/` are ignored. `git remote -v` is empty. The authenticated account `DhruvShah-Dev` has no repository at the exact proposed path `DhruvShah-Dev/healthcare-payment-dispute-analytics` as of this check. D-0011 authorizes documentation and review only; no commit, remote creation, or push has occurred. The owner must choose a destination and visibility and approve the reviewed commit/push scope before publication.
+**Git and publication gate at the preceding handover (historical):** `git rev-list --all --count` was 0; all 62 nonignored project files were untracked, so ordinary `git diff` and `git diff --cached` were empty without a baseline. `data/raw/`, `data/interim/`, and `data/processed/` were ignored. `git remote -v` was empty, and the proposed repository did not yet exist. D-0011 authorized documentation and review only. D-0012 subsequently authorized and completed the private push described above.
 
-**Recommended next task:** Review the Phase 4 gate and proposed Phase 5 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Authorize a narrowly scoped exploratory-analysis task separately; do not silently finalize KPIs or financial totals. Git publication is a separate pending decision.
+**Recommended next task:** Review the Phase 4 gate and proposed Phase 5 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Authorize a narrowly scoped exploratory-analysis task separately; do not silently finalize KPIs or financial totals. A public release remains a separate decision from the completed private push.
 
 ## Current Phase 4 handover
 
