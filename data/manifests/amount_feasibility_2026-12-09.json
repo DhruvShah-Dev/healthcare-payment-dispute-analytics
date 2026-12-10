@@ -1,0 +1,616 @@
+{
+  "checked_utc": "2026-12-09T19:03:50.562157+00:00",
+  "profile": "data/manifests/profile_2026-12-09.json",
+  "sources": [
+    {
+      "rows": 68007,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 18516,
+          "numeric": 49491,
+          "negative": 3,
+          "positive_under_one": 12
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 19256,
+          "numeric": 48751,
+          "zero": 168
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 23540,
+          "numeric": 44467,
+          "zero": 1075,
+          "positive_under_one": 16
+        },
+        "Prevailing Offer": {
+          "not_numeric": 18835,
+          "numeric": 49172,
+          "zero": 242,
+          "positive_under_one": 12
+        }
+      },
+      "line_item_types": null,
+      "both_offers_numeric": 41637,
+      "both_offers_prevailing_numeric_and_positive_qpa": 36555,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2023 Q1",
+      "source_id": "cms-6ac77a858c2824cc",
+      "raw_sha256": "8abef8561811c18f2d8afd5686c91d51e49e57952dce9b1c4ec2daa9faed5544"
+    },
+    {
+      "rows": 116519,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 24309,
+          "numeric": 92210,
+          "negative": 13,
+          "positive_under_one": 14,
+          "above_one_million": 1
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 29724,
+          "numeric": 86795,
+          "zero": 22
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 33875,
+          "numeric": 82644,
+          "zero": 975,
+          "positive_under_one": 4
+        },
+        "Prevailing Offer": {
+          "not_numeric": 20286,
+          "numeric": 96233,
+          "zero": 359,
+          "positive_under_one": 3
+        }
+      },
+      "line_item_types": null,
+      "both_offers_numeric": 73122,
+      "both_offers_prevailing_numeric_and_positive_qpa": 68813,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2023 Q2",
+      "source_id": "cms-36e15eec702bf326",
+      "raw_sha256": "3534e4d80d5fe93ad7e346203a4a80ae58c31725ffb5de31b9954ac065cdfd44"
+    },
+    {
+      "rows": 79896,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "numeric": 59960,
+          "not_numeric": 19936,
+          "negative": 10,
+          "positive_under_one": 1
+        },
+        "Provider/Facility Offer": {
+          "numeric": 62257,
+          "not_numeric": 17639,
+          "zero": 24
+        },
+        "Health Plan/Issuer Offer": {
+          "numeric": 53975,
+          "not_numeric": 25921,
+          "zero": 1353,
+          "above_one_million": 1
+        },
+        "Prevailing Offer": {
+          "numeric": 63666,
+          "not_numeric": 16230,
+          "zero": 200,
+          "above_one_million": 1
+        }
+      },
+      "line_item_types": {
+        "Single": 40875,
+        "Bundled Item or Service": 3798,
+        "Batched": 33587,
+        "Component Item or Service": 1636
+      },
+      "both_offers_numeric": 52491,
+      "both_offers_prevailing_numeric_and_positive_qpa": 49698,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2023 Q3",
+      "source_id": "cms-019fdb6713126169",
+      "raw_sha256": "56096c07299ba3f55b521f3f4c865dc474d983df4534de1e51004ae4178b4b69"
+    },
+    {
+      "rows": 80904,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 20546,
+          "numeric": 60358,
+          "positive_under_one": 5,
+          "negative": 2
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 21214,
+          "numeric": 59690,
+          "zero": 2
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 21159,
+          "numeric": 59745,
+          "zero": 1076,
+          "positive_under_one": 4
+        },
+        "Prevailing Offer": {
+          "not_numeric": 18787,
+          "numeric": 62117,
+          "zero": 113
+        }
+      },
+      "line_item_types": {
+        "Single": 71885,
+        "Bundled Item or Service": 3219,
+        "Batched": 2939,
+        "Component Item or Service": 2861
+      },
+      "both_offers_numeric": 57164,
+      "both_offers_prevailing_numeric_and_positive_qpa": 55645,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2023 Q4",
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "raw_sha256": "28f5160d972d2122cb1a6031a3df2df69dcfb91749820e2b9c52d24a258b1412"
+    },
+    {
+      "rows": 191193,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "numeric": 146293,
+          "not_numeric": 44900,
+          "positive_under_one": 19,
+          "negative": 10,
+          "above_one_million": 1
+        },
+        "Provider/Facility Offer": {
+          "numeric": 157204,
+          "not_numeric": 33989,
+          "zero": 33
+        },
+        "Health Plan/Issuer Offer": {
+          "numeric": 142645,
+          "not_numeric": 48548,
+          "zero": 3276,
+          "positive_under_one": 21
+        },
+        "Prevailing Offer": {
+          "numeric": 161843,
+          "not_numeric": 29350,
+          "zero": 432,
+          "positive_under_one": 1
+        }
+      },
+      "line_item_types": {
+        "Batched": 58414,
+        "Single": 123904,
+        "Bundled Item or Service": 5245,
+        "Component Item or Service": 3630
+      },
+      "both_offers_numeric": 137954,
+      "both_offers_prevailing_numeric_and_positive_qpa": 126335,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2024 Q1",
+      "source_id": "cms-eae247a36499ee7a",
+      "raw_sha256": "e821ff6caac1272da5a9bb9f014a4a341237ffdddc72c8e009352fa98c30da52"
+    },
+    {
+      "rows": 387019,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 93501,
+          "numeric": 293518,
+          "positive_under_one": 102,
+          "negative": 5,
+          "above_one_million": 5
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 63975,
+          "numeric": 323044,
+          "zero": 173,
+          "positive_under_one": 27,
+          "above_one_million": 2
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 94313,
+          "numeric": 292706,
+          "zero": 11356,
+          "positive_under_one": 103,
+          "above_one_million": 2
+        },
+        "Prevailing Offer": {
+          "not_numeric": 54704,
+          "numeric": 332315,
+          "zero": 3062,
+          "positive_under_one": 43
+        }
+      },
+      "line_item_types": {
+        "Batched": 206878,
+        "Single": 155497,
+        "Bundled Item or Service": 10843,
+        "Component Item or Service": 13801
+      },
+      "both_offers_numeric": 283354,
+      "both_offers_prevailing_numeric_and_positive_qpa": 252878,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2024 Q2",
+      "source_id": "cms-392c965b898ec5c8",
+      "raw_sha256": "117d997cf9c219c05fd45791f027f1ff8e3afa5f74ef2981ecc64b25aa208793"
+    },
+    {
+      "rows": 670964,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 153816,
+          "numeric": 517148,
+          "positive_under_one": 510,
+          "negative": 15,
+          "above_one_million": 9
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 84357,
+          "numeric": 586607,
+          "zero": 528,
+          "above_one_million": 1,
+          "positive_under_one": 155
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 175576,
+          "numeric": 495388,
+          "zero": 30405,
+          "positive_under_one": 485,
+          "above_one_million": 6
+        },
+        "Prevailing Offer": {
+          "not_numeric": 73192,
+          "numeric": 597772,
+          "zero": 6906,
+          "above_one_million": 1,
+          "positive_under_one": 247
+        }
+      },
+      "line_item_types": {
+        "Batched": 423222,
+        "Single": 218108,
+        "Bundled Item or Service": 12248,
+        "Component Item or Service": 17386
+      },
+      "both_offers_numeric": 484113,
+      "both_offers_prevailing_numeric_and_positive_qpa": 419066,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2024 Q3",
+      "source_id": "cms-c06c624cbe86a2ed",
+      "raw_sha256": "64c51fd4238562a006f8d6f5427f840fc85b9dc79c861dcd74a65ec5f9c7c3ac"
+    },
+    {
+      "rows": 960750,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 233747,
+          "numeric": 727003,
+          "positive_under_one": 961,
+          "negative": 16,
+          "above_one_million": 17
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 104119,
+          "numeric": 856631,
+          "zero": 2153,
+          "above_one_million": 11,
+          "positive_under_one": 236
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 306942,
+          "numeric": 653808,
+          "zero": 47726,
+          "positive_under_one": 576,
+          "above_one_million": 1
+        },
+        "Prevailing Offer": {
+          "not_numeric": 91546,
+          "numeric": 869204,
+          "zero": 10956,
+          "above_one_million": 9,
+          "positive_under_one": 338
+        }
+      },
+      "line_item_types": {
+        "Single": 267179,
+        "Batched": 660302,
+        "Bundled Item or Service": 14166,
+        "Component Item or Service": 19103
+      },
+      "both_offers_numeric": 641187,
+      "both_offers_prevailing_numeric_and_positive_qpa": 547592,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2024 Q4",
+      "source_id": "cms-e51a96dd3825d7ae",
+      "raw_sha256": "a5bdfbc953bce1c25d3f6b3adb20378978c021ffb6187b5dc830b8d38a02fdf1"
+    },
+    {
+      "rows": 1128072,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 240720,
+          "numeric": 887352,
+          "positive_under_one": 849,
+          "negative": 6,
+          "above_one_million": 7
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 128488,
+          "numeric": 999584,
+          "zero": 1731,
+          "positive_under_one": 258,
+          "above_one_million": 3
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 381397,
+          "numeric": 746675,
+          "zero": 32234,
+          "positive_under_one": 529,
+          "above_one_million": 2
+        },
+        "Prevailing Offer": {
+          "not_numeric": 105840,
+          "numeric": 1022232,
+          "zero": 8682,
+          "positive_under_one": 362,
+          "above_one_million": 4
+        }
+      },
+      "line_item_types": {
+        "Batched": 777581,
+        "Single": 309886,
+        "Bundled Item or Service": 15712,
+        "Component Item or Service": 24893
+      },
+      "both_offers_numeric": 723722,
+      "both_offers_prevailing_numeric_and_positive_qpa": 643232,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2025 Q1",
+      "source_id": "cms-663c07deddd8f3ad",
+      "raw_sha256": "a7135f5b9d467fafa25bd5ca20d4b643dffd76113284a50b058e0702c90c668a"
+    },
+    {
+      "rows": 1647029,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer"
+      ],
+      "field_counts": {
+        "QPA": {
+          "numeric": 1237469,
+          "not_numeric": 409560,
+          "positive_under_one": 1913,
+          "above_one_million": 6,
+          "negative": 6
+        },
+        "Provider/Facility Offer": {
+          "numeric": 1441086,
+          "not_numeric": 205943,
+          "zero": 1732,
+          "positive_under_one": 618,
+          "above_one_million": 12
+        },
+        "Health Plan/Issuer Offer": {
+          "numeric": 1123948,
+          "zero": 132156,
+          "not_numeric": 523081,
+          "positive_under_one": 1060,
+          "above_one_million": 6
+        },
+        "Prevailing Offer": {
+          "numeric": 1475971,
+          "not_numeric": 171058,
+          "zero": 18805,
+          "positive_under_one": 709,
+          "above_one_million": 12
+        }
+      },
+      "line_item_types": {
+        "Batched": 1152883,
+        "Single": 394928,
+        "Bundled Item or Service": 26546,
+        "Component Item or Service": 72672
+      },
+      "both_offers_numeric": 1088303,
+      "both_offers_prevailing_numeric_and_positive_qpa": 924225,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2025 Q2",
+      "source_id": "cms-28f8881be2aa2f4b",
+      "raw_sha256": "eb4a21c6e4a4c298fa197fc945d0ce34605b9449b0557c29e60f8761ad76e424"
+    },
+    {
+      "rows": 1587953,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer",
+        "Initial Payment Amount",
+        "Cost-Sharing Amount"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 372097,
+          "numeric": 1215856,
+          "positive_under_one": 3535,
+          "above_one_million": 5
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 228395,
+          "numeric": 1359558,
+          "zero": 912,
+          "positive_under_one": 406,
+          "above_one_million": 16
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 492684,
+          "numeric": 1095269,
+          "zero": 112857,
+          "positive_under_one": 1249,
+          "above_one_million": 3
+        },
+        "Prevailing Offer": {
+          "not_numeric": 205950,
+          "numeric": 1382003,
+          "zero": 15254,
+          "positive_under_one": 570,
+          "above_one_million": 10
+        },
+        "Initial Payment Amount": {
+          "numeric": 1481948,
+          "zero": 349808,
+          "not_numeric": 106005,
+          "positive_under_one": 12474,
+          "above_one_million": 3,
+          "negative": 104
+        },
+        "Cost-Sharing Amount": {
+          "numeric": 1555396,
+          "zero": 802377,
+          "positive_under_one": 12089,
+          "negative": 2,
+          "above_one_million": 1,
+          "not_numeric": 32557
+        }
+      },
+      "line_item_types": {
+        "Batched": 1090403,
+        "Single": 380470,
+        "Bundled Item or Service": 28125,
+        "Component Item or Service": 88955
+      },
+      "both_offers_numeric": 1054942,
+      "both_offers_prevailing_numeric_and_positive_qpa": 918867,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2025 Q3",
+      "source_id": "cms-5b547b34f4b1bae0",
+      "raw_sha256": "f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8"
+    },
+    {
+      "rows": 1419980,
+      "available_amount_fields": [
+        "QPA",
+        "Provider/Facility Offer",
+        "Health Plan/Issuer Offer",
+        "Prevailing Offer",
+        "Initial Payment Amount",
+        "Cost-Sharing Amount"
+      ],
+      "field_counts": {
+        "QPA": {
+          "not_numeric": 337945,
+          "numeric": 1082035,
+          "positive_under_one": 2730,
+          "above_one_million": 3
+        },
+        "Provider/Facility Offer": {
+          "not_numeric": 237987,
+          "numeric": 1181993,
+          "zero": 441,
+          "positive_under_one": 275,
+          "above_one_million": 15
+        },
+        "Health Plan/Issuer Offer": {
+          "not_numeric": 368913,
+          "numeric": 1051067,
+          "zero": 85843,
+          "positive_under_one": 829,
+          "above_one_million": 4
+        },
+        "Prevailing Offer": {
+          "not_numeric": 210352,
+          "numeric": 1209628,
+          "zero": 13357,
+          "positive_under_one": 456,
+          "above_one_million": 12
+        },
+        "Initial Payment Amount": {
+          "numeric": 1321706,
+          "zero": 298485,
+          "not_numeric": 98274,
+          "positive_under_one": 8838,
+          "negative": 7,
+          "above_one_million": 5
+        },
+        "Cost-Sharing Amount": {
+          "numeric": 1388229,
+          "zero": 751877,
+          "positive_under_one": 10090,
+          "negative": 40,
+          "not_numeric": 31751
+        }
+      },
+      "line_item_types": {
+        "Single": 349754,
+        "Batched": 939712,
+        "Bundled Item or Service": 29713,
+        "Component Item or Service": 100801
+      },
+      "both_offers_numeric": 1023165,
+      "both_offers_prevailing_numeric_and_positive_qpa": 920798,
+      "note": "Syntactic same-row coverage only; QPA reliability and additive eligibility are not established.",
+      "period": "2025 Q4",
+      "source_id": "cms-25bf462966c13724",
+      "raw_sha256": "60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9"
+    }
+  ]
+}

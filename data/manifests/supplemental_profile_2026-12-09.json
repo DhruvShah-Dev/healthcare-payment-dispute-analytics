@@ -1,0 +1,3709 @@
+{
+  "profiled_utc": "2026-12-09T18:35:22.090927+00:00",
+  "inventory": "data/manifests/source_inventory_2026-12-09.json",
+  "manifest": "data/manifests/acquisition_log_2026-12-09.jsonl",
+  "sources": [
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "raw_sha256": "914d27cbc4c845253ee7f6401125e179066843e3e7f0e1c6702af363ceb512b3",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 26,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 20,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 45,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 45,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2023 Q1"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2023 Q1"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2023 Q1"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2023 Q1"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2023 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2023 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 66,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 6,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 8,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 8,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 8,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 66,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, January 1 - March 31, 2023"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 54,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 6,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 10,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 10,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 30,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 54,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 54,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q1"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q1"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 35,
+          "nonempty_rows": 33,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 31
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 18,
+                "int": 6,
+                "float": 6
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 14,
+                "float": 13
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 27
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 1,
+                "int": 15
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 35,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 35,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2023 Q1"
+            },
+            {
+              "row": 10,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2023 Q1"
+            },
+            {
+              "row": 19,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2023 Q1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "raw_sha256": "f89b4cd42e6ee27cafbcfaa8aea842df87285c420ee852f9ed59f3f03d479c24",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 50,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 13,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 16,
+              "types": {
+                "str": 7,
+                "int": 26,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 24,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 24,
+              "types": {
+                "str": 5,
+                "int": 20,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 50,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 50,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2023 Q2"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2023 Q2"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2023 Q2"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2023 Q2"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2023 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2023 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 63,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, April 1 - June 30, 2023"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 54,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 6,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 10,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 10,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 30,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 32,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 54,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 54,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q2"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q2"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 36,
+          "nonempty_rows": 33,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 31
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 18,
+                "int": 6,
+                "float": 6
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 13,
+                "float": 14
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 27
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 15
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2023 Q2"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2023 Q2"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2023 Q2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "raw_sha256": "1952890122ed043b75a48884b6ee82fb31c7aea74a2ef84b5a5b05c030fdcc40",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 32,
+                "int": 1,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 24,
+                "int": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 23,
+                "int": 2,
+                "float": 1
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2023 Q3"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2023 Q3"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2023 Q3"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2023 Q3"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2023 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2023 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 60,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 59
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, July 1 - September 30, 2023"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 44
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 44
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 24
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q3"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q3"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 37,
+          "nonempty_rows": 34,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 32
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 31
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 31
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 31
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 17
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2023 Q3"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2023 Q3"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2023 Q3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "raw_sha256": "28e0d757f3516662d6067f731ddd2425aaa9f56315adf78a7c6931d616097494",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 32,
+                "int": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 24,
+                "int": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 23,
+                "int": 3
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2023 Q4"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2023 Q4"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2023 Q4"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2023 Q4"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2023 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2023 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 60,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 59
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 58
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, October 1 - December 31, 2023"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 44
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 44
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 24
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 22
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q4"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2023 Q4"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2023 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 38,
+          "nonempty_rows": 35,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 33
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 32
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 31,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 31,
+                "int": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 21,
+              "types": {
+                "str": 16,
+                "int": 1
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2023 Q4"
+            },
+            {
+              "row": 12,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2023 Q4"
+            },
+            {
+              "row": 21,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2023 Q4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "raw_sha256": "e214c869cfa41ac4f8147b31a8037659664eb600182d698e4ce914628fc35102",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2024 Q1"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2024 Q1"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2024 Q1"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2024 Q1"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2024 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2024 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 60,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 59
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, January 1 - March 31, 2024"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q1"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q1"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 46,
+          "nonempty_rows": 43,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 41
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 28,
+                "int": 7,
+                "float": 5
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 14,
+                "float": 23
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 25
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2024 Q1"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2024 Q1"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2024 Q1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "raw_sha256": "dc27cca79832b687581fc3dbb2d6fd2c97ae3658ce82ee2e25734fe723d06bfb",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 18,
+                "int": 14,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 10,
+                "int": 14,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 9,
+                "int": 15,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2024 Q2"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2024 Q2"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2024 Q2"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2024 Q2"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2024 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2024 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 60,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 59
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, April 1 - June 30, 2024"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q2"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q2"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 48,
+          "nonempty_rows": 45,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 43
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 30,
+                "int": 7,
+                "float": 5
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 12,
+                "float": 27
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 39
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 27
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2024 Q2"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2024 Q2"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2024 Q2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "raw_sha256": "4441eb28f99ddd3c935e7a97f654a325155291b75aba6840ccb670b0227a4545",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 18,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2024 Q3"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2024 Q3"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2024 Q3"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2024 Q3"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2024 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2024 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 2,
+              "types": {
+                "str": 61
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, July 1 - September 30, 2024"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q3"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q3"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 50,
+          "nonempty_rows": 48,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 46
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 33,
+                "int": 6,
+                "float": 6
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 12,
+                "float": 30
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 42
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 1,
+                "int": 30
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2024 Q3"
+            },
+            {
+              "row": 10,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2024 Q3"
+            },
+            {
+              "row": 19,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2024 Q3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "raw_sha256": "0f652b1d24c5d194ca0a5b3cdbcba3dc681ee704a0a1e20051932b893d0cd6ca",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2024 Q4"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2024 Q4"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2024 Q4"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2024 Q4"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2024 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2024 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, October 1 - December 31, 2024"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q4"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2024 Q4"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2024 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 54,
+          "nonempty_rows": 52,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 50
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 37,
+                "int": 6,
+                "float": 6
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 13,
+                "float": 33
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 3,
+                "int": 46
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 1,
+                "int": 34
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2024 Q4"
+            },
+            {
+              "row": 10,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2024 Q4"
+            },
+            {
+              "row": 19,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2024 Q4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "raw_sha256": "6476de4fee9315847d832191f35fca1769fea2b13adb065788e8aebffed510f9",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 18,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2025 Q1"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2025 Q1"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2025 Q1"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2025 Q1"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2025 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2025 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, January 1 - March 31, 2025"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 55,
+          "nonempty_rows": 51,
+          "columns": [
+            {
+              "blank": 6,
+              "types": {
+                "str": 49
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 33,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q1"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q1"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q1"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q1"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 55,
+          "nonempty_rows": 52,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 50
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 37,
+                "int": 12
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 46
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 46
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 34
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 55,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 55,
+              "types": {},
+              "tokens": {}
+            },
+            {
+              "blank": 55,
+              "types": {},
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2025 Q1"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2025 Q1"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2025 Q1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "raw_sha256": "27a78801aba74f2ff51befa1c25b84bddad2f3e58101d0ba444c19cb0dafc5d3",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2025 Q2"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2025 Q2"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2025 Q2"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2025 Q2"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2025 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2025 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, April 1 - June 30, 2025"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q2"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q2"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q2"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q2"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 57,
+          "nonempty_rows": 54,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 52
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 39,
+                "int": 12
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 36
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2025 Q2"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2025 Q2"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2025 Q2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "raw_sha256": "e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2025 Q3"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2025 Q3"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2025 Q3"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2025 Q3"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2025 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2025 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, July 1 - September 30, 2025"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q3"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q3"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q3"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q3"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 56,
+          "nonempty_rows": 53,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 51
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 38,
+                "int": 12
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 47
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 47
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 35
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2025 Q3"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2025 Q3"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2025 Q3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "raw_sha256": "69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+      "tabs": [
+        {
+          "tab": "Contents",
+          "physical_rows": 6,
+          "nonempty_rows": 6,
+          "columns": [
+            {
+              "blank": 0,
+              "types": {
+                "str": 2,
+                "int": 4
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 1,
+              "types": {
+                "str": 5
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": []
+        },
+        {
+          "tab": "Summary Tables",
+          "physical_rows": 45,
+          "nonempty_rows": 40,
+          "columns": [
+            {
+              "blank": 8,
+              "types": {
+                "str": 37
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 11,
+              "types": {
+                "str": 7,
+                "int": 25,
+                "float": 2
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 6,
+                "int": 19,
+                "float": 1
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 19,
+              "types": {
+                "str": 5,
+                "int": 19,
+                "float": 2
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 1: Disputes Initiated, 2025 Q4"
+            },
+            {
+              "row": 8,
+              "title": "Table 2: Disputes Initiated, Stratified by Provider Practice or Facility Size, 2025 Q4"
+            },
+            {
+              "row": 18,
+              "title": "Table 3: Disputes Initiated, Stratified by Health Plan Type, 2025 Q4"
+            },
+            {
+              "row": 29,
+              "title": "Table 4: Dispute Eligibility Challenged by Non-Initiating Party, 2025 Q4"
+            },
+            {
+              "row": 34,
+              "title": "Table 5: Reasons for Closure of Disputes, 2025 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 6: Federal IDR Process Expenditures, Administrative Fees, and Certified IDR Entity Compensation, 2025 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Initiations by State",
+          "physical_rows": 63,
+          "nonempty_rows": 61,
+          "columns": [
+            {
+              "blank": 3,
+              "types": {
+                "str": 60
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 5,
+              "types": {
+                "str": 2,
+                "int": 56
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 7: Federal IDR Dispute Initiations by State or Territory, October 1 - December 31, 2025"
+            }
+          ]
+        },
+        {
+          "tab": "Top Disputing Parties",
+          "physical_rows": 53,
+          "nonempty_rows": 50,
+          "columns": [
+            {
+              "blank": 5,
+              "types": {
+                "str": 48
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "int": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 9,
+              "types": {
+                "str": 4,
+                "float": 40
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 29,
+              "types": {
+                "str": 4,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 31,
+              "types": {
+                "str": 2,
+                "int": 20
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 8: Top 10 Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q4"
+            },
+            {
+              "row": 14,
+              "title": "Table 9: Top 10 Non-Initiating Parties or their Representatives for Disputes Involving OON Emergency and Non-Emergency Items or Services, 2025 Q4"
+            },
+            {
+              "row": 28,
+              "title": "Table 10: Top 10 Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q4"
+            },
+            {
+              "row": 41,
+              "title": "Table 11: Top 10 Non-Initiating Parties or their Representatives for OON Air Ambulance Services, 2025 Q4"
+            }
+          ]
+        },
+        {
+          "tab": "Payment Determination Outcomes",
+          "physical_rows": 59,
+          "nonempty_rows": 56,
+          "columns": [
+            {
+              "blank": 4,
+              "types": {
+                "str": 54
+              },
+              "tokens": {
+                "N/A": 1
+              }
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 41,
+                "int": 12
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 50
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 6,
+              "types": {
+                "str": 3,
+                "int": 50
+              },
+              "tokens": {}
+            },
+            {
+              "blank": 20,
+              "types": {
+                "str": 1,
+                "int": 38
+              },
+              "tokens": {}
+            }
+          ],
+          "table_titles": [
+            {
+              "row": 1,
+              "title": "Table 12: Payment Determination Outcomes, 2025 Q4"
+            },
+            {
+              "row": 11,
+              "title": "Table 13: Prevailing Offers Relative to QPA by Cost Band, 2025 Q4"
+            },
+            {
+              "row": 20,
+              "title": "Table 14: Prevailing Offers Relative to QPA by Specialty, 2025 Q4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

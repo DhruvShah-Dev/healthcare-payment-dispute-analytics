@@ -1,0 +1,356 @@
+{
+  "inventory_date_utc": "2026-12-09T03:33:37.727918+00:00",
+  "results": [
+    {
+      "source_id": "cms-b07d51fdb6d98c50",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-general-information.pdf",
+      "checked_utc": "2026-12-09T03:36:24.861646+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 424029,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-general-information.pdf"
+    },
+    {
+      "source_id": "cms-d683c81ba2a771f6",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-general-information.pdf",
+      "checked_utc": "2026-12-09T03:36:25.392433+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 420213,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-general-information.pdf"
+    },
+    {
+      "source_id": "cms-454d9d0cbaf2d8df",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-data-dictionary.xlsx",
+      "checked_utc": "2026-12-09T03:36:25.633585+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 32655,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-data-dictionary.xlsx"
+    },
+    {
+      "source_id": "cms-2a0202233dc21da4",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-data-disclaimer-user-agreement.pdf",
+      "checked_utc": "2026-12-09T03:36:25.831997+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 420859,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-data-disclaimer-user-agreement.pdf"
+    },
+    {
+      "source_id": "cms-5b547b34f4b1bae0",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip",
+      "checked_utc": "2026-12-09T03:36:26.028237+00:00",
+      "status": 200,
+      "content_type": "application/zip",
+      "content_length": 1577396834,
+      "final_url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+    },
+    {
+      "source_id": "cms-25bf462966c13724",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+      "checked_utc": "2026-12-09T03:36:26.509828+00:00",
+      "status": 200,
+      "content_type": "application/zip",
+      "content_length": 1411010831,
+      "final_url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3",
+      "checked_utc": "2026-12-09T03:36:26.730491+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 25878,
+      "final_url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+      "checked_utc": "2026-12-09T03:36:26.942161+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 26144,
+      "final_url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4"
+    },
+    {
+      "source_id": "cms-23d866b1097635e3",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+      "checked_utc": "2026-12-09T03:36:27.180986+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 372510,
+      "final_url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4"
+    },
+    {
+      "source_id": "cms-663c07deddd8f3ad",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q1.zip",
+      "checked_utc": "2026-12-09T03:36:27.349691+00:00",
+      "status": 200,
+      "content_type": "application/zip",
+      "content_length": 385000585,
+      "final_url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q1.zip"
+    },
+    {
+      "source_id": "cms-28f8881be2aa2f4b",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q2.zip",
+      "checked_utc": "2026-12-09T03:36:27.563590+00:00",
+      "status": 200,
+      "content_type": "application/zip",
+      "content_length": 564654586,
+      "final_url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q2.zip"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q1.xlsx",
+      "checked_utc": "2026-12-09T03:36:27.981849+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 23728,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q1.xlsx"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q2.xlsx",
+      "checked_utc": "2026-12-09T03:36:28.213016+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 32242,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q2.xlsx"
+    },
+    {
+      "source_id": "cms-aef593d23c7b3831",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2025-q1-2025-q2.pdf",
+      "checked_utc": "2026-12-09T03:36:28.416111+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 337820,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2025-q1-2025-q2.pdf"
+    },
+    {
+      "source_id": "cms-eae247a36499ee7a",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q1-march-18-2025.xlsx",
+      "checked_utc": "2026-12-09T03:36:28.599657+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 42947919,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q1-march-18-2025.xlsx"
+    },
+    {
+      "source_id": "cms-392c965b898ec5c8",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q2.xlsx",
+      "checked_utc": "2026-12-09T03:36:28.919797+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 85996677,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q2.xlsx"
+    },
+    {
+      "source_id": "cms-c06c624cbe86a2ed",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q3.xlsx",
+      "checked_utc": "2026-12-09T03:36:29.092476+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 145504503,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q3.xlsx"
+    },
+    {
+      "source_id": "cms-e51a96dd3825d7ae",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q4.xlsx",
+      "checked_utc": "2026-12-09T03:36:29.282178+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 206777550,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q4.xlsx"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q1.xlsx",
+      "checked_utc": "2026-12-09T03:36:29.475722+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 31995,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q1.xlsx"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q2.xlsx",
+      "checked_utc": "2026-12-09T03:36:29.642215+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 31256,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q2.xlsx"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q3.xlsx",
+      "checked_utc": "2026-12-09T03:36:29.875514+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 31187,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q3.xlsx"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q4-may-28-2025.xlsx",
+      "checked_utc": "2026-12-09T03:36:30.092455+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 31748,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q4-may-28-2025.xlsx"
+    },
+    {
+      "source_id": "cms-3c44c906e15f6e3b",
+      "url": "https://www.cms.gov/files/document/supplemental-background-federal-idr-puf-january-1-june-30-2024-march-18-2025.pdf",
+      "checked_utc": "2026-12-09T03:36:30.275768+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 397926,
+      "final_url": "https://www.cms.gov/files/document/supplemental-background-federal-idr-puf-january-1-june-30-2024-march-18-2025.pdf"
+    },
+    {
+      "source_id": "cms-c2e2a5008d22c49a",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2024-q3-2024-q4.pdf",
+      "checked_utc": "2026-12-09T03:36:30.520851+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 397101,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2024-q3-2024-q4.pdf"
+    },
+    {
+      "source_id": "cms-6ac77a858c2824cc",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q1-february-15-2024.xlsx",
+      "checked_utc": "2026-12-09T03:36:30.720639+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 12994792,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q1-february-15-2024.xlsx"
+    },
+    {
+      "source_id": "cms-36e15eec702bf326",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q2.xlsx",
+      "checked_utc": "2026-12-09T03:36:30.916687+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 22456075,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q2.xlsx"
+    },
+    {
+      "source_id": "cms-019fdb6713126169",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q3.xlsx",
+      "checked_utc": "2026-12-09T03:36:31.152902+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 16832089,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q3.xlsx"
+    },
+    {
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q4.xlsx",
+      "checked_utc": "2026-12-09T03:36:31.347098+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 18066500,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q4.xlsx"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q1.xlsx",
+      "checked_utc": "2026-12-09T03:36:31.521733+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 27772,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q1.xlsx"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q2.xlsx",
+      "checked_utc": "2026-12-09T03:36:31.693541+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 27701,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q2.xlsx"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q3.xlsx",
+      "checked_utc": "2026-12-09T03:36:31.904350+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 23306,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q3.xlsx"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q4.xlsx",
+      "checked_utc": "2026-12-09T03:36:32.155044+00:00",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 23653,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q4.xlsx"
+    },
+    {
+      "source_id": "cms-4ebb2316d2a3c8f9",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q1-2023-q2.pdf",
+      "checked_utc": "2026-12-09T03:36:32.345494+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 283960,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q1-2023-q2.pdf"
+    },
+    {
+      "source_id": "cms-939b5f4bde57859a",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q3-2023-q4.pdf",
+      "checked_utc": "2026-12-09T03:36:32.713712+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 355213,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q3-2023-q4.pdf"
+    },
+    {
+      "source_id": "cms-f674934925b5fcdd",
+      "url": "https://www.cms.gov/files/document/federal-idr-processstatus-update-april-2023.pdf",
+      "checked_utc": "2026-12-09T03:36:32.964624+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 727190,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-processstatus-update-april-2023.pdf"
+    },
+    {
+      "source_id": "cms-7d6a54d6ff618d1e",
+      "url": "https://www.cms.gov/files/document/initial-report-idr-april-15-september-30-2022.pdf",
+      "checked_utc": "2026-12-09T03:36:33.150707+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 989351,
+      "final_url": "https://www.cms.gov/files/document/initial-report-idr-april-15-september-30-2022.pdf"
+    },
+    {
+      "source_id": "cms-8f8e5121339573e1",
+      "url": "https://www.cms.gov/files/document/partial-report-idr-process-octoberdecember-2022.pdf",
+      "checked_utc": "2026-12-09T03:36:33.331860+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 744899,
+      "final_url": "https://www.cms.gov/files/document/partial-report-idr-process-octoberdecember-2022.pdf"
+    },
+    {
+      "source_id": "cms-b74de641e1bac5bb",
+      "url": "https://www.cms.gov/files/document/federal-idr-process-status-update-august-2022.pdf",
+      "checked_utc": "2026-12-09T03:36:33.528221+00:00",
+      "status": 200,
+      "content_type": "application/pdf",
+      "content_length": 149617,
+      "final_url": "https://www.cms.gov/files/document/federal-idr-process-status-update-august-2022.pdf"
+    },
+    {
+      "source_id": "cms-idr-operations-2026-portal",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports",
+      "checked_utc": "2026-12-09T03:36:33.734635+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "content_length": null,
+      "final_url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports"
+    }
+  ]
+}

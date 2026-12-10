@@ -1,0 +1,124 @@
+# Project status
+
+**As of:** 2026-12-09  
+**Current phase:** Phase 4 relational and semantic modeling complete for the selected portal snapshot; owner review gate before Phase 5  
+**Canonical contract:** [`codex.md`](../codex.md)  
+**Owner approvals:** Phases 0–4 and the six Phase 2 review choices are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). D-0010 authorizes Phase 4; Phase 5 has not been authorized.
+
+## Next-session handover after Phase 4
+
+**Completed during Phase 4 and this handover:** D-0010 authorized and completed local DuckDB structural modeling. Created `src/model_phase4.py`, `src/validate_model.py`, `src/normalize_model_manifest.py`, four versioned queries under `sql/phase4/`, `tests/test_model_phase4.py`, `docs/MODEL_CONTRACT.md`, `docs/MODEL_RUNBOOK.md`, three retained model manifests (`v1`, `v2`, `v3`), and ignored Parquet under `data/processed/phase4_2026-12-09_v1/` and `v2/`. The v1 build passed but embedded SQL; v2 used versioned SQL, and the accepted v3 manifest changed only SQL-path metadata to repository-relative paths. Updated `README.md`, `docs/PROJECT_STATUS.md`, `docs/PROJECT_PLAN.md`, `docs/DECISION_LOG.md`, and `docs/VALIDATION_REPORT.md`. This handover also updates `docs/DATA_QUALITY_REPORT.md`, `docs/KPI_DEFINITIONS.md`, and `src/validate_model.py` to assert the multi-DLI and cross-tab DLI counts directly. `AGENTS.md` and `codex.md` were not modified.
+
+**Verified state:** Accepted `data/manifests/model_phase4_2026-12-09_v3.json` and its validator report 8,338,286 service-detail lines, 3,484,166 quarter/tab dispute parents, 8,338,286 separate QPA/offers rows, 108 publisher measure/scope rows, 960,213 multi-DLI parents, 0 period/DLI IDs shared across detail tabs, 1,641,118 monetary-screen candidates, and the retained -41 PUF-versus-published determination gap. The Phase 2 profile independently agrees with the model line and parent counts. See [`MODEL_CONTRACT.md`](MODEL_CONTRACT.md), [`MODEL_RUNBOOK.md`](MODEL_RUNBOOK.md), and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md) for scope and commands.
+
+**Assumptions and limits:** D-0008's portal-linked snapshot remains the working version; no historical revision search was repeated. The dispute parent is structural and does not select a line-level outcome or amount. `source_row_id` is lineage, never a QPA-to-detail business join. The published period `total` overlaps category values. Monetary comparability/additivity, final outcome denominator, cross-quarter correction counting, duration KPI, the 41-record cause, and full 2025 CSV/XLSX equivalence remain unresolved. No final KPI, finding, dashboard, or Phase 5 implementation exists.
+
+**Git and publication gate:** `git rev-list --all --count` is 0; all 62 nonignored project files are untracked, so ordinary `git diff` and `git diff --cached` are empty without a baseline. `data/raw/`, `data/interim/`, and `data/processed/` are ignored. `git remote -v` is empty. The authenticated account `DhruvShah-Dev` has no repository at the exact proposed path `DhruvShah-Dev/healthcare-payment-dispute-analytics` as of this check. D-0011 authorizes documentation and review only; no commit, remote creation, or push has occurred. The owner must choose a destination and visibility and approve the reviewed commit/push scope before publication.
+
+**Recommended next task:** Review the Phase 4 gate and proposed Phase 5 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Authorize a narrowly scoped exploratory-analysis task separately; do not silently finalize KPIs or financial totals. Git publication is a separate pending decision.
+
+## Current Phase 4 handover
+
+D-0010 authorized local DuckDB modeling. The accepted model manifest is `data/manifests/model_phase4_2026-12-09_v3.json`, with generated Parquet under ignored `data/processed/phase4_2026-12-09_v2/`. `python -u -B -m src.validate_model --manifest data/manifests/model_phase4_2026-12-09_v3.json` passed: 8,338,286 DLI lines, 3,484,166 quarter/tab dispute parents, 8,338,286 separate QPA/offers rows, 108 publisher measure/scope rows, 1,641,118 candidate-screen rows, and the retained -41 published-determination gap. An independent read-only calculation from the Phase 2 profile matched the model line and parent counts. `python -B -m unittest discover -s tests -v` passed 19 tests; Phase 4 Python syntax checks passed. See `MODEL_CONTRACT.md`, `MODEL_RUNBOOK.md`, and the Phase 4 section of `VALIDATION_REPORT.md`.
+
+The model contains no final KPI, additive dollar total, statistical finding, dashboard, or published result. Monetary comparability and additivity, final outcome-rate denominator, correction-counting policy, and duration KPI remain owner decisions. **Next gate:** owner review before Phase 5 exploration. Do not rerun acquisition, profiling, or staging merely to re-establish this state.
+
+## Prior Phase 3 handover (historical)
+
+At the prior handover, the next task was Phase 4 modeling. The Phase 3 review documents were [`PROJECT_PLAN.md`](PROJECT_PLAN.md), [`TRANSFORMATION_RULES.md`](TRANSFORMATION_RULES.md), [`DATA_GRAIN.md`](DATA_GRAIN.md), [`DATA_QUALITY_REPORT.md`](DATA_QUALITY_REPORT.md), [`KPI_DEFINITIONS.md`](KPI_DEFINITIONS.md), and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md). This section is retained as historical evidence.
+
+**Start here:** Phase 3 staging is complete and validated for the selected 2026-12-09 portal snapshot. The accepted manifest is `data/manifests/staging_2026-12-09_v2.json`; the earlier 96-entry manifest is retained as a failed-gate artifact because it omitted eight PUF workbook `Contents` tabs. Use [`STAGING_RUNBOOK.md`](STAGING_RUNBOOK.md) and the Phase 3 validation record below to reproduce or challenge a claim. Do not repeat acquisition or profiling merely to re-establish state.
+
+**Files created during the Phase 2 implementation session:** `requirements-profile.txt`; `src/profile_sources.py`, `src/profile_supplemental.py`, `src/profile_amounts.py`, `src/reconcile_2025.py`, `src/reconcile_counts.py`, `src/render_profile_docs.py`, `src/validate_profile.py`; `tests/test_profile_sources.py`; `docs/PROFILE_RUNBOOK.md`, `docs/DATA_GRAIN.md`, `docs/SCHEMA_COMPATIBILITY.md`, `docs/DATA_DICTIONARY.md`; and `data/manifests/profile_2026-12-09.json`, `supplemental_profile_2026-12-09.json`, `amount_feasibility_2026-12-09.json`, `reconciliation_2026-12-09.json`, `count_reconciliation_2026-12-09.json`.
+
+**Files updated during Phase 2 and this handover:** `README.md`; `docs/PROJECT_STATUS.md`, `docs/PROJECT_PLAN.md`, `docs/DECISION_LOG.md`, `docs/DATA_QUALITY_REPORT.md`, `docs/KPI_DEFINITIONS.md`, `docs/VALIDATION_REPORT.md`, and `docs/SOURCE_ACQUISITION_PLAN.md`. The owner-provided `AGENTS.md` and `codex.md` were not modified. The 39 official raw artifacts remain only under ignored `data/raw/`.
+
+Git has no baseline commit: `git rev-list --all --count` returned `0`; `git diff` and `git diff --cached` were empty because there are no tracked files. `git ls-files --others --exclude-standard` and the actual nonignored file contents were reviewed instead. `git status --short --ignored` confirms `data/raw/` remains ignored. No commit or push was made.
+
+## Phase 0 record
+
+| Task | State | Evidence |
+|---|---|---|
+| Read canonical instructions and inspect repository | Complete | `AGENTS.md`, `codex.md`; initial repository contained only these two files and no Git metadata. |
+| Initialize Git locally without commit | Complete | `git init` succeeded; `git status --short --branch` reported “No commits yet on main”; `git rev-list --all --count` returned `0`. |
+| Establish charter orientation and ignore rules | Complete | `README.md`, `.gitignore`; `git check-ignore -v --no-index` matched sample raw, interim, processed, report, `.env`, and `.pbix` paths. |
+| Create status, decision, and source planning records | Complete | This file, `DECISION_LOG.md`, `SOURCE_ACQUISITION_PLAN.md`, `SOURCE_REGISTER.md`. |
+| Verify Phase 0 exit criteria | Complete | The initial source register covered 12 logical quarters for 2023 Q1–2025 Q4; Phase 1 later expanded it to 39 artifact entries. Sample `data/manifests/example.json` was not ignored; the Phase 0 review found no claim of acquired data or analytical results. |
+
+## Data and analysis state
+
+- The 39 inventoried CMS source artifacts were downloaded into ignored `data/raw/` and independently verified against `data/manifests/acquisition_log_2026-12-09.jsonl`.
+- Archive integrity and signatures were verified in Phase 1. Phase 2 measured source row counts, raw schemas, key patterns, marker frequencies, amount parseability, date ranges, and preliminary KPI feasibility. See the Phase 2 records below.
+- Phase 3 lineage-preserving Parquet staging exists under ignored `data/interim/phase3_2026-12-09/`. Phase 4 structural models exist under ignored `data/processed/phase4_2026-12-09_v2/`. No final KPI, dashboard, or business finding exists.
+
+## Phase 1 record
+
+| Task | State | Evidence |
+|---|---|---|
+| Inventory official CMS links | Complete for current portal listing | `python -m src.discover --output data/manifests/source_inventory_2026-12-09.json` refreshed the inventory. It contains 39 listed sources, including one PUF and one supplemental table for each of 12 logical core quarters. No source URLs changed from the December 8 inventory. `python -m src.render_register --inventory data/manifests/source_inventory_2026-12-09.json --manifest data/manifests/acquisition_log_2026-12-09.jsonl` updated `SOURCE_REGISTER.md`. |
+| Check listed URLs without fetching source bytes | Complete | `python -m src.probe` wrote `data/manifests/head_probe.json`; 39 of 39 HEAD requests returned HTTP 200. This does not verify content integrity. |
+| Review official documentation and terms | Archived and integrity checked | `SOURCE_NOTES.md` cites CMS general information, supplemental-table information, disclaimer, and portal. The official files are under `data/raw/` with hashes and paths in the acquisition manifest. Field-level interpretation was subsequently addressed in Phase 2. |
+| Prepare acquisition tooling | Complete and exercised | `src/acquire.py` supports `--dry-run` and `--fetch`; the refreshed inventory passed the dry run before acquisition. |
+| Test acquisition safety behavior | Complete for local fixtures | `python -m unittest discover -s tests -v`: 7 tests passed, covering HTML/error rejection, corrupt ZIP, HTTP 404, interrupted stream cleanup, duplicate IDs, and immutable repeat/revision behavior. `python -m compileall -q src` passed. |
+| Acquire, hash, and archive official sources | Complete | Owner explicitly requested downloads on December 9. `python -u -m src.acquire --inventory data/manifests/source_inventory_2026-12-09.json --manifest data/manifests/acquisition_log_2026-12-09.jsonl --fetch` recorded 39 verified files and 0 failures, totaling 4,496,271,597 bytes. |
+| Independently audit acquired files | Complete | `python -u -m src.verify_acquisition --inventory data/manifests/source_inventory_2026-12-09.json --manifest data/manifests/acquisition_log_2026-12-09.jsonl` reconciled all 39 files by size, SHA-256, signature, and archive members. |
+
+The verified total for all 39 raw artifacts is 4,496,271,597 bytes. The four 2025 PUF ZIPs each contain CSV and XLSX members; do not treat both formats as separate records. The current portal listed one PUF and one supplemental table for each core quarter; absence of unlinked historic revisions has not been established.
+
+## Phase 2 record
+
+| Task | State | Evidence |
+|---|---|---|
+| Profile every core source | Complete | `profile_2026-12-09.json`: 24 core sources, 36 canonical PUF data groups, and 60 supplemental tabs. `supplemental_profile_2026-12-09.json` audits all 14 numbered tables in each supplemental workbook. |
+| Audit grain, keys, and cross-quarter reuse | Complete for published identifiers | `DATA_GRAIN.md` and profile JSON: 8,338,286 service-detail DLI rows, 0 blank DLIs, 0 repeated normalized service-detail rows, and 8,649 DLI IDs reused in multiple quarters. QPA/offers has no public row identifier. |
+| Compare 2025 CSV and XLSX | Complete for headers, workbook row metadata, and first 100 corresponding rows per group | `reconciliation_2026-12-09.json`: 12/12 group checks matched after trimming formatting-only blanks and normalizing date representation. Not a full cell comparison. |
+| Reconcile published totals | Complete with discrepancies retained | `count_reconciliation_2026-12-09.json`: PUF distinct dispute counts are 41 below the 3,484,207 published Table 5 determinations across 12 quarters; category/quarter details in `DATA_GRAIN.md`. |
+| Profile monetary feasibility | Complete as source screening | `amount_feasibility_2026-12-09.json`: 4,963,704 of 8,338,286 QPA/offers rows meet the conservative same-row numeric-offer, numeric-prevailing, positive-QPA screen. This does not certify comparability or additivity. |
+| Document schema and KPI feasibility | Complete for owner review | `SCHEMA_COMPATIBILITY.md`, `DATA_DICTIONARY.md`, `DATA_QUALITY_REPORT.md`, and `KPI_DEFINITIONS.md`; no KPI definitions finalized. |
+| Validate utilities | Complete | `python -B -m unittest discover -s tests -v`: 11 tests passed. `python -B -m py_compile` passed for the Phase 2 modules. Full command and scope in `VALIDATION_REPORT.md`. |
+
+## Phase 2 handover limits (historical)
+
+No core source is missing from the selected portal inventory. Phase 2 completion does not resolve the following Phase 3 design questions:
+
+| Open issue | Verified evidence or limit | Next decision or check |
+|---|---|---|
+| QPA/offers join | The public tab has no Dispute Number or DLI Number; its row count equals combined service-detail rows in each quarter. | Keep it separate unless an official, validated linkage is established. Never join by row order. |
+| Published-total discrepancy | PUF distinct dispute counts are 41 below Supplemental Table 5 across 10 category/quarter comparisons. | Retain the gap and investigate definition/snapshot causes before claiming complete reconciliation. |
+| Cross-quarter identifier reuse | 8,649 DLI IDs and 3,310 dispute IDs recur in multiple quarters. | Set an explicit correction and period-counting policy before additive multi-quarter counts. |
+| Money and QPA comparability | QPA has suppression/missing markers, 86 negative values, and 10,651 positive values below $1; 4,963,704 rows pass only a syntactic same-row screen. | Decide cohort and component handling; do not infer an aggregate dollar exposure from the screening count. |
+| Field and duration changes | Initial Payment Amount and initiation date begin in 2025 Q3; the duration definition changes in 2025 and no closure date supports the proposed calendar-day metric. | Keep absent fields unavailable and decide whether to approve a separate business-day duration KPI. |
+| Source revision completeness | Historical revisions absent from the current portal were not ruled out. | Archive any newly found revision separately and seek an authoritative-snapshot decision. |
+
+The current portal-linked files are the **working snapshot**, not proof that no earlier revisions exist. The 2025 CSV files were the approved canonical profiling representation; XLSX checks covered headers, workbook row metadata, and 100 rows per group, not full cell equality. Source-row quality screens are not approved exclusion or transformation rules.
+
+The Phase 2 owner review was completed and the approved Phase 3 work is recorded below. The listed source limitations remain relevant where not resolved by staging.
+
+## Phase 3 record
+
+| Task | State | Evidence |
+|---|---|---|
+| Record owner choices | Complete | D-0008 in `DECISION_LOG.md` records the six approved choices and Phase 3 authorization. |
+| Verify source bytes | Complete for 24 core sources | `python -u -B -m src.stage_sources` recomputed SHA-256 for each core PUF and supplemental workbook against the acquisition/profile manifest before reading rows. All matched. |
+| Stage all profiled tabs | Complete | `data/manifests/staging_2026-12-09_v2.json`: 104 groups/tabs, 16,679,215 input rows, 16,679,215 staged rows, 0 quarantined. This includes 16,676,572 PUF data rows and 2,643 PUF/supplemental layout rows. |
+| Preserve separate populations and screening | Complete as staging | 36 canonical PUF groups remain separate; QPA/offers has no asserted detail join. The conservative single-item flag marks 1,641,118 syntactically eligible rows, not validated additive dollars. Original values and marker states are retained. |
+| Check IDs and published counts | Complete with known gap retained | `python -u -B -m src.validate_stage` passed. It reproduced 8,649 DLI and 3,310 dispute IDs reused across quarters, found 0 within-group detail key collisions, and retained the PUF-minus-published determination difference of -41. |
+| Validate code and evidence | Complete | Phase 3 validator passed; `python -B -m unittest discover -s tests -v` passed 16 tests; `python -B -m py_compile src/stage_sources.py src/validate_stage.py` passed. Details in `VALIDATION_REPORT.md`. |
+
+The first staging manifest (`staging_2026-12-09.json`) failed validation because its 96 entries omitted eight PUF `Contents` tabs. The corrected run added those layout tabs and wrote the separate v2 manifest. No raw data were changed; neither manifest was overwritten.
+
+**Current limits:** Historical portal revisions remain unverified; QPA/offers has no public row-level join key; the 41-count difference is unexplained by record; cross-quarter corrections are flagged, not classified; monetary comparability and additivity are unapproved; the business-day duration definition changes in 2025. The 2025 CSV/XLSX check remains a 100-row-per-group sample, not full cell equality.
+
+**Next recommended task:** Owner review of the Phase 3 gate, then a separately authorized Phase 4 plan for relational and semantic modeling. Do not create marts, final KPIs, or a dashboard from this handover alone.
+
+## Phase 3 session file and Git handover
+
+**Created during Phase 3:** `src/stage_sources.py`, `src/validate_stage.py`, `tests/test_stage_sources.py`, `docs/TRANSFORMATION_RULES.md`, `docs/STAGING_RUNBOOK.md`, `data/manifests/staging_2026-12-09.json` (failed 96-tab gate, retained), and `data/manifests/staging_2026-12-09_v2.json` (accepted 104-tab manifest). Generated Parquet is local and ignored under `data/interim/phase3_2026-12-09/`.
+
+**Updated during Phase 3 and this handover:** `requirements-profile.txt`, `README.md`, `docs/PROJECT_STATUS.md`, `docs/DECISION_LOG.md`, `docs/PROJECT_PLAN.md`, `docs/DATA_QUALITY_REPORT.md`, `docs/KPI_DEFINITIONS.md`, and `docs/VALIDATION_REPORT.md`. The owner-provided `AGENTS.md` and canonical `codex.md` were not modified.
+
+**Handover recheck on December 9:** `python -u -B -m src.validate_stage --manifest data/manifests/staging_2026-12-09_v2.json` passed with 104 files, 16,676,572 PUF rows, 2,643 layout rows, 1,641,118 candidate-screen rows, 0 detail key collisions, 960,213 period/dispute groups with multiple DLIs, 0 period/DLI IDs shared across detail tabs, 3,310 dispute and 8,649 DLI IDs reused across quarters, and the retained -41 published-total gap. `python -B -m unittest discover -s tests -v` passed 16/16 tests; `python -B -m py_compile src/stage_sources.py src/validate_stage.py` passed. A read-only manifest sum confirmed 16,679,215 input = 16,679,215 staged + 0 quarantined; 39 raw files remain present at 4,496,271,597 bytes; no `.part` staging files remain. This handover did not repeat all 24 SHA-256 hashes or the full source-row scan.
+
+**Git review:** `git rev-list --all --count` returned 0. `git diff --stat` and `git diff --cached --stat` were empty because this repository has no tracked baseline. `git ls-files --others --exclude-standard` was reviewed for the nonignored inventory; `git status --short --ignored` confirms `data/raw/` and `data/interim/` are ignored. No commit or push was made.
+
+**Next-phase proposal only:** Review the Phase 4 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md), decide the modeling engine and approved keys/grains, then separately authorize implementation. Existing Phase 3 source and KPI limitations remain open; the staging pass does not settle monetary additivity or final denominators.

@@ -1,0 +1,34 @@
+{
+  "built_utc": "2026-12-09T23:49:06.161672+00:00",
+  "rules_version": "phase4-v2",
+  "stage_manifest": "data/manifests/staging_2026-12-09_v2.json",
+  "root": "data/processed/phase4_2026-12-09_v2",
+  "files": {
+    "determination_line": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_line.parquet",
+      "rows": 8338286,
+      "sql_path": "sql/phase4/determination_line.sql",
+      "sql_sha256": "e2e0c899712185f46541f856b8d600274e237520fc15890eb32879f6b459e21f"
+    },
+    "determination_parent": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_parent.parquet",
+      "rows": 3484166,
+      "sql_path": "sql/phase4/determination_parent.sql",
+      "sql_sha256": "2165ea489578debabbbaa0cb2b251b195476f79961c24c88100350c1fef33a26"
+    },
+    "qpa_offers": {
+      "path": "data/processed/phase4_2026-12-09_v2/qpa_offers.parquet",
+      "rows": 8338286,
+      "sql_path": "sql/phase4/qpa_offers.sql",
+      "sql_sha256": "feb3fe00ab22d4871c85cef8b50a292b17e14655f6fab3ac27ea1b0bc264e229"
+    },
+    "period_summary": {
+      "path": "data/processed/phase4_2026-12-09_v2/period_summary.parquet",
+      "rows": 108,
+      "sql_path": "sql/phase4/period_summary.sql",
+      "sql_sha256": "e886e584d7eca472eb7609ee1a5ede10c41e06733f08be4f0104f90fd0a23077"
+    }
+  },
+  "population_note": "QPA/offers has no public business join to service detail; total summary scope overlaps category scopes.",
+  "manifest_note": "Metadata-only revision of v2: SQL paths are repository-relative; Parquet outputs and SQL hashes are unchanged."
+}

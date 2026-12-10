@@ -1,0 +1,48 @@
+# Source data and generated datasets are local-only unless explicitly approved.
+/data/raw/
+/data/interim/
+/data/processed/
+/data/downloads/
+/data/tmp/
+/reports/
+
+# Keep acquisition metadata under data/manifests/ versionable.
+
+# Credentials and local configuration.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments, caches, and build artifacts.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Local tools and Power BI data extracts.
+.duckdb/
+*.duckdb
+*.duckdb.wal
+*.pbix
+*.pbit
+*.pbi/
+**/.pbi/
+*.abf
+*.pbiunf
+
+# OS and editor files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

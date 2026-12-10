@@ -1,0 +1,186 @@
+{
+  "checked_utc": "2026-12-09T19:01:32.760499+00:00",
+  "profile": "data/manifests/profile_2026-12-09.json",
+  "sources": [
+    {
+      "source_id": "cms-663c07deddd8f3ad",
+      "period": "2025 Q1",
+      "raw_sha256": "a7135f5b9d467fafa25bd5ca20d4b643dffd76113284a50b058e0702c90c668a",
+      "checks": [
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q1 - OON Air Ambulance (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "OON Air Ambulance"
+          ],
+          "xlsx_reported_rows": 13398,
+          "csv_profiled_rows": 13398,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q1 - OON Emergency & Non-Emergency (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "OON Emergency & Non-Emergency 1",
+            "OON Emergency & Non-Emergency 2"
+          ],
+          "xlsx_reported_rows": 1114674,
+          "csv_profiled_rows": 1114674,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q1 - QPA and Offers (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "QPA and Offers 1",
+            "QPA and Offers 2"
+          ],
+          "xlsx_reported_rows": 1128072,
+          "csv_profiled_rows": 1128072,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "source_id": "cms-28f8881be2aa2f4b",
+      "period": "2025 Q2",
+      "raw_sha256": "eb4a21c6e4a4c298fa197fc945d0ce34605b9449b0557c29e60f8761ad76e424",
+      "checks": [
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q2 - OON Air Ambulance (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "OON Air Ambulance"
+          ],
+          "xlsx_reported_rows": 14349,
+          "csv_profiled_rows": 14349,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q2 - QPA and Offers (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "QPA and Offers 1",
+            "QPA and Offers 2"
+          ],
+          "xlsx_reported_rows": 1647029,
+          "csv_profiled_rows": 1647029,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "Federal IDR PUF for 2025 Q2 - OON Emergency & Non-Emergency (As of January 21, 2026).csv",
+          "xlsx_tabs": [
+            "OON Emergency & Non-Emergency 1",
+            "OON Emergency & Non-Emergency 2"
+          ],
+          "xlsx_reported_rows": 1632680,
+          "csv_profiled_rows": 1632680,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "source_id": "cms-5b547b34f4b1bae0",
+      "period": "2025 Q3",
+      "raw_sha256": "f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8",
+      "checks": [
+        {
+          "csv_tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-oon-air-ambulance.csv",
+          "xlsx_tabs": [
+            "OON Air Ambulance"
+          ],
+          "xlsx_reported_rows": 14852,
+          "csv_profiled_rows": 14852,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-qpa-and-offers.csv",
+          "xlsx_tabs": [
+            "QPA and Offers 1",
+            "QPA and Offers 2"
+          ],
+          "xlsx_reported_rows": 1587953,
+          "csv_profiled_rows": 1587953,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-oon-emergency-&-non-emergency.csv",
+          "xlsx_tabs": [
+            "OON Emergency & Non-Emergency 1",
+            "OON Emergency & Non-Emergency 2"
+          ],
+          "xlsx_reported_rows": 1573101,
+          "csv_profiled_rows": 1573101,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        }
+      ]
+    },
+    {
+      "source_id": "cms-25bf462966c13724",
+      "period": "2025 Q4",
+      "raw_sha256": "60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+      "checks": [
+        {
+          "csv_tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-qpa-and-offers.csv",
+          "xlsx_tabs": [
+            "QPA and Offers 1",
+            "QPA and Offers 2"
+          ],
+          "xlsx_reported_rows": 1419980,
+          "csv_profiled_rows": 1419980,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-emergency-&-non-emergency.csv",
+          "xlsx_tabs": [
+            "OON Emergency & Non-Emergency 1",
+            "OON Emergency & Non-Emergency 2"
+          ],
+          "xlsx_reported_rows": 1407684,
+          "csv_profiled_rows": 1407684,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        },
+        {
+          "csv_tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-air-ambulance.csv",
+          "xlsx_tabs": [
+            "OON Air Ambulance"
+          ],
+          "xlsx_reported_rows": 12296,
+          "csv_profiled_rows": 12296,
+          "header_match": true,
+          "sample_rows_compared": 100,
+          "sample_mismatches": 0,
+          "status": "matched"
+        }
+      ]
+    }
+  ]
+}

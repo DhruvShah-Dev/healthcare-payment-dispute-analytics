@@ -1,0 +1,2 @@
+# Phase 4 manifests hash SQL source bytes; preserve their LF endings across checkouts.
+*.sql text eol=lf

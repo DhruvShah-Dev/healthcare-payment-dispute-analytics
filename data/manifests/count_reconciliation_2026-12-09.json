@@ -1,0 +1,487 @@
+{
+  "checked_utc": "2026-12-09T18:59:55.123457+00:00",
+  "profile": "data/manifests/profile_2026-12-09.json",
+  "method": "published Summary Tables rows selected by exact label; PUF distinct Dispute Number counted within each service-detail tab",
+  "rows": [
+    {
+      "period": "2023 Q1",
+      "supplemental_source_id": "cms-82618fceed4ffb01",
+      "puf_source_id": "cms-6ac77a858c2824cc",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 129121,
+          "air_ambulance": 6990,
+          "total": 136111
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 24305,
+          "air_ambulance": 2436,
+          "total": 26741
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 48486,
+          "air_ambulance": 3811,
+          "total": 52297
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 24305,
+          "puf_distinct_disputes": 24289,
+          "puf_minus_published": -16
+        },
+        "air_ambulance": {
+          "published_determinations": 2436,
+          "puf_distinct_disputes": 2435,
+          "puf_minus_published": -1
+        }
+      },
+      "puf_detail_rows": 68007,
+      "puf_qpa_rows": 68007,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2023 Q2",
+      "supplemental_source_id": "cms-12c3815f95f59569",
+      "puf_source_id": "cms-36e15eec702bf326",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 145311,
+          "air_ambulance": 7388,
+          "total": 152699
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 53806,
+          "air_ambulance": 3321,
+          "total": 57127
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 76341,
+          "air_ambulance": 5398,
+          "total": 81739
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 53806,
+          "puf_distinct_disputes": 53804,
+          "puf_minus_published": -2
+        },
+        "air_ambulance": {
+          "published_determinations": 3321,
+          "puf_distinct_disputes": 3321,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 116519,
+      "puf_qpa_rows": 116519,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2023 Q3",
+      "supplemental_source_id": "cms-119bdca47cf842c7",
+      "puf_source_id": "cms-019fdb6713126169",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 69294,
+          "air_ambulance": 3179,
+          "total": 72473
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 46594,
+          "air_ambulance": 3326,
+          "total": 49920
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 65668,
+          "air_ambulance": 4294,
+          "total": 69962
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 46594,
+          "puf_distinct_disputes": 46594,
+          "puf_minus_published": 0
+        },
+        "air_ambulance": {
+          "published_determinations": 3326,
+          "puf_distinct_disputes": 3326,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 79896,
+      "puf_qpa_rows": 79896,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2023 Q4",
+      "supplemental_source_id": "cms-e80a74bd4531d59e",
+      "puf_source_id": "cms-6678a0eaf8dd2bb5",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 313314,
+          "air_ambulance": 4559,
+          "total": 317873
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 73096,
+          "air_ambulance": 2462,
+          "total": 75558
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 104227,
+          "air_ambulance": 3638,
+          "total": 107865
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 73096,
+          "puf_distinct_disputes": 73096,
+          "puf_minus_published": 0
+        },
+        "air_ambulance": {
+          "published_determinations": 2462,
+          "puf_distinct_disputes": 2462,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 80904,
+      "puf_qpa_rows": 80904,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2024 Q1",
+      "supplemental_source_id": "cms-491417713669cbd6",
+      "puf_source_id": "cms-eae247a36499ee7a",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 308596,
+          "air_ambulance": 15353,
+          "total": 323949
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 136856,
+          "air_ambulance": 4338,
+          "total": 141194
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 180006,
+          "air_ambulance": 6133,
+          "total": 186139
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 136856,
+          "puf_distinct_disputes": 136856,
+          "puf_minus_published": 0
+        },
+        "air_ambulance": {
+          "published_determinations": 4338,
+          "puf_distinct_disputes": 4338,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 191193,
+      "puf_qpa_rows": 191193,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2024 Q2",
+      "supplemental_source_id": "cms-1aca4453fa376ff1",
+      "puf_source_id": "cms-392c965b898ec5c8",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 277985,
+          "air_ambulance": 8564,
+          "total": 286549
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 199106,
+          "air_ambulance": 8307,
+          "total": 207413
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 264522,
+          "air_ambulance": 10113,
+          "total": 274635
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 199106,
+          "puf_distinct_disputes": 199106,
+          "puf_minus_published": 0
+        },
+        "air_ambulance": {
+          "published_determinations": 8307,
+          "puf_distinct_disputes": 8307,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 387019,
+      "puf_qpa_rows": 387019,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2024 Q3",
+      "supplemental_source_id": "cms-d6c5215e8c17a25d",
+      "puf_source_id": "cms-c06c624cbe86a2ed",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 365785,
+          "air_ambulance": 8740,
+          "total": 374525
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 295807,
+          "air_ambulance": 8473,
+          "total": 304280
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 383525,
+          "air_ambulance": 10738,
+          "total": 394263
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 295807,
+          "puf_distinct_disputes": 295806,
+          "puf_minus_published": -1
+        },
+        "air_ambulance": {
+          "published_determinations": 8473,
+          "puf_distinct_disputes": 8473,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 670964,
+      "puf_qpa_rows": 670964,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2024 Q4",
+      "supplemental_source_id": "cms-197868e467ac5fb0",
+      "puf_source_id": "cms-e51a96dd3825d7ae",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 467268,
+          "air_ambulance": 11581,
+          "total": 478849
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 383669,
+          "air_ambulance": 11019,
+          "total": 394688
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 502471,
+          "air_ambulance": 14354,
+          "total": 516825
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 383669,
+          "puf_distinct_disputes": 383668,
+          "puf_minus_published": -1
+        },
+        "air_ambulance": {
+          "published_determinations": 11019,
+          "puf_distinct_disputes": 11019,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 960750,
+      "puf_qpa_rows": 960750,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2025 Q1",
+      "supplemental_source_id": "cms-3ae9c2e1b833c421",
+      "puf_source_id": "cms-663c07deddd8f3ad",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 534172,
+          "air_ambulance": 11250,
+          "total": 545422
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 454766,
+          "air_ambulance": 11461,
+          "total": 466227
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 573619,
+          "air_ambulance": 14328,
+          "total": 587947
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 454766,
+          "puf_distinct_disputes": 454763,
+          "puf_minus_published": -3
+        },
+        "air_ambulance": {
+          "published_determinations": 11461,
+          "puf_distinct_disputes": 11461,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 1128072,
+      "puf_qpa_rows": 1128072,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2025 Q2",
+      "supplemental_source_id": "cms-662ddc2488ccdcde",
+      "puf_source_id": "cms-28f8881be2aa2f4b",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 630830,
+          "air_ambulance": 10560,
+          "total": 641390
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 603757,
+          "air_ambulance": 12263,
+          "total": 616020
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 746424,
+          "air_ambulance": 14972,
+          "total": 761396
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 603757,
+          "puf_distinct_disputes": 603751,
+          "puf_minus_published": -6
+        },
+        "air_ambulance": {
+          "published_determinations": 12263,
+          "puf_distinct_disputes": 12262,
+          "puf_minus_published": -1
+        }
+      },
+      "puf_detail_rows": 1647029,
+      "puf_qpa_rows": 1647029,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2025 Q3",
+      "supplemental_source_id": "cms-04b129a3f5350e8a",
+      "puf_source_id": "cms-5b547b34f4b1bae0",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 643670,
+          "air_ambulance": 9775,
+          "total": 653445
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 591856,
+          "air_ambulance": 11045,
+          "total": 602901
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 744487,
+          "air_ambulance": 13365,
+          "total": 757852
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 591856,
+          "puf_distinct_disputes": 591852,
+          "puf_minus_published": -4
+        },
+        "air_ambulance": {
+          "published_determinations": 11045,
+          "puf_distinct_disputes": 11045,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 1587953,
+      "puf_qpa_rows": 1587953,
+      "qpa_minus_detail_rows": 0
+    },
+    {
+      "period": "2025 Q4",
+      "supplemental_source_id": "cms-89dd4539d5236f95",
+      "puf_source_id": "cms-25bf462966c13724",
+      "published": {
+        "Total Federal IDR disputes initiated": {
+          "row": 27,
+          "emergency_nonemergency": 707501,
+          "air_ambulance": 11617,
+          "total": 719118
+        },
+        "Payment Determination Reached": {
+          "row": 36,
+          "emergency_nonemergency": 532548,
+          "air_ambulance": 9590,
+          "total": 542138
+        },
+        "Total Closed Disputes": {
+          "row": 39,
+          "emergency_nonemergency": 680566,
+          "air_ambulance": 11482,
+          "total": 692048
+        }
+      },
+      "comparisons": {
+        "emergency_nonemergency": {
+          "published_determinations": 532548,
+          "puf_distinct_disputes": 532542,
+          "puf_minus_published": -6
+        },
+        "air_ambulance": {
+          "published_determinations": 9590,
+          "puf_distinct_disputes": 9590,
+          "puf_minus_published": 0
+        }
+      },
+      "puf_detail_rows": 1419980,
+      "puf_qpa_rows": 1419980,
+      "qpa_minus_detail_rows": 0
+    }
+  ]
+}

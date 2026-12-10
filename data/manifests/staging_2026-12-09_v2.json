@@ -1,0 +1,1144 @@
+{
+  "staged_utc": "2026-12-09T23:12:08.440586+00:00",
+  "profile": "data/manifests/profile_2026-12-09.json",
+  "root": "data/interim/phase3_2026-12-09",
+  "rules_version": "phase3-v1",
+  "files": [
+    {
+      "source_id": "cms-6ac77a858c2824cc",
+      "period": "2023 Q1",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 65271,
+      "staged_rows": 65271,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q1/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-6ac77a858c2824cc",
+      "period": "2023 Q1",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 2736,
+      "staged_rows": 2736,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q1/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-6ac77a858c2824cc",
+      "period": "2023 Q1",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 68007,
+      "staged_rows": 68007,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "line_item_type_unavailable": 68007
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q1/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-6ac77a858c2824cc",
+      "period": "2023 Q1",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2023_q1/contents.parquet"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q1/contents.parquet"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q1/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 66,
+      "staged_rows": 66,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q1/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 54,
+      "staged_rows": 54,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q1/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-82618fceed4ffb01",
+      "period": "2023 Q1",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 35,
+      "staged_rows": 35,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q1/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-36e15eec702bf326",
+      "period": "2023 Q2",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 113121,
+      "staged_rows": 113121,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q2/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-36e15eec702bf326",
+      "period": "2023 Q2",
+      "group": "air_ambulance",
+      "tab": "Air Ambulance",
+      "input_rows": 3398,
+      "staged_rows": 3398,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q2/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-36e15eec702bf326",
+      "period": "2023 Q2",
+      "group": "qpa_and_offers",
+      "tab": " QPA and Offers",
+      "input_rows": 116519,
+      "staged_rows": 116519,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "line_item_type_unavailable": 116519
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q2/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-36e15eec702bf326",
+      "period": "2023 Q2",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2023_q2/contents.parquet"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q2/contents.parquet"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 50,
+      "staged_rows": 50,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q2/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q2/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 54,
+      "staged_rows": 54,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q2/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-12c3815f95f59569",
+      "period": "2023 Q2",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 36,
+      "staged_rows": 36,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q2/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-019fdb6713126169",
+      "period": "2023 Q3",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 76540,
+      "staged_rows": 76540,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q3/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-019fdb6713126169",
+      "period": "2023 Q3",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 3356,
+      "staged_rows": 3356,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q3/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-019fdb6713126169",
+      "period": "2023 Q3",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 79896,
+      "staged_rows": 79896,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "candidate_only": 25994,
+        "amount_missing_or_marker": 14874,
+        "not_single_item": 39021,
+        "nonpositive_qpa": 7
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q3/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-019fdb6713126169",
+      "period": "2023 Q3",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2023_q3/contents.parquet"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q3/contents.parquet"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q3/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q3/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q3/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-119bdca47cf842c7",
+      "period": "2023 Q3",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 37,
+      "staged_rows": 37,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q3/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "period": "2023 Q4",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 78438,
+      "staged_rows": 78438,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q4/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "period": "2023 Q4",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 2466,
+      "staged_rows": 2466,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q4/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "period": "2023 Q4",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 80904,
+      "staged_rows": 80904,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "amount_missing_or_marker": 19970,
+        "not_single_item": 9019,
+        "candidate_only": 51914,
+        "nonpositive_qpa": 1
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2023_q4/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-6678a0eaf8dd2bb5",
+      "period": "2023 Q4",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2023_q4/contents.parquet"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q4/contents.parquet"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q4/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q4/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q4/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-e80a74bd4531d59e",
+      "period": "2023 Q4",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 38,
+      "staged_rows": 38,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2023_q4/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-eae247a36499ee7a",
+      "period": "2024 Q1",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 186533,
+      "staged_rows": 186533,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q1/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-eae247a36499ee7a",
+      "period": "2024 Q1",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 4660,
+      "staged_rows": 4660,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q1/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-eae247a36499ee7a",
+      "period": "2024 Q1",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 191193,
+      "staged_rows": 191193,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 67289,
+        "candidate_only": 87492,
+        "amount_missing_or_marker": 36409,
+        "nonpositive_qpa": 3
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q1/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-eae247a36499ee7a",
+      "period": "2024 Q1",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2024_q1/contents.parquet"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q1/contents.parquet"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q1/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q1/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q1/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-491417713669cbd6",
+      "period": "2024 Q1",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 46,
+      "staged_rows": 46,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q1/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-392c965b898ec5c8",
+      "period": "2024 Q2",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 377786,
+      "staged_rows": 377786,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q2/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-392c965b898ec5c8",
+      "period": "2024 Q2",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 9233,
+      "staged_rows": 9233,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q2/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-392c965b898ec5c8",
+      "period": "2024 Q2",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 387019,
+      "staged_rows": 387019,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 231522,
+        "amount_missing_or_marker": 37111,
+        "candidate_only": 118383,
+        "nonpositive_qpa": 3
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q2/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-392c965b898ec5c8",
+      "period": "2024 Q2",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2024_q2/contents.parquet"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q2/contents.parquet"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q2/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q2/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q2/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-1aca4453fa376ff1",
+      "period": "2024 Q2",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 48,
+      "staged_rows": 48,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q2/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-c06c624cbe86a2ed",
+      "period": "2024 Q3",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 660860,
+      "staged_rows": 660860,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q3/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-c06c624cbe86a2ed",
+      "period": "2024 Q3",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 10104,
+      "staged_rows": 10104,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q3/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-c06c624cbe86a2ed",
+      "period": "2024 Q3",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 670964,
+      "staged_rows": 670964,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 452856,
+        "amount_missing_or_marker": 61249,
+        "candidate_only": 156858,
+        "nonpositive_qpa": 1
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q3/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-c06c624cbe86a2ed",
+      "period": "2024 Q3",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2024_q3/contents.parquet"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q3/contents.parquet"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q3/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q3/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q3/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-d6c5215e8c17a25d",
+      "period": "2024 Q3",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 50,
+      "staged_rows": 50,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q3/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-e51a96dd3825d7ae",
+      "period": "2024 Q4",
+      "group": "emergency_nonemergency",
+      "tab": "OON Emergency and Non-Emergency",
+      "input_rows": 947215,
+      "staged_rows": 947215,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q4/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-e51a96dd3825d7ae",
+      "period": "2024 Q4",
+      "group": "air_ambulance",
+      "tab": "OON Air Ambulance",
+      "input_rows": 13535,
+      "staged_rows": 13535,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q4/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-e51a96dd3825d7ae",
+      "period": "2024 Q4",
+      "group": "qpa_and_offers",
+      "tab": "QPA and Offers",
+      "input_rows": 960750,
+      "staged_rows": 960750,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "amount_missing_or_marker": 97721,
+        "not_single_item": 693571,
+        "candidate_only": 169454,
+        "nonpositive_qpa": 4
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2024_q4/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-e51a96dd3825d7ae",
+      "period": "2024 Q4",
+      "group": "puf_layout",
+      "tab": "Contents",
+      "input_rows": 7,
+      "staged_rows": 7,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/puf_layout/2024_q4/contents.parquet"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q4/contents.parquet"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q4/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q4/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q4/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-197868e467ac5fb0",
+      "period": "2024 Q4",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 54,
+      "staged_rows": 54,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2024_q4/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-663c07deddd8f3ad",
+      "period": "2025 Q1",
+      "group": "emergency_nonemergency",
+      "tab": "Federal IDR PUF for 2025 Q1 - OON Emergency & Non-Emergency (As of January 21, 2026).csv",
+      "input_rows": 1114674,
+      "staged_rows": 1114674,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q1/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-663c07deddd8f3ad",
+      "period": "2025 Q1",
+      "group": "air_ambulance",
+      "tab": "Federal IDR PUF for 2025 Q1 - OON Air Ambulance (As of January 21, 2026).csv",
+      "input_rows": 13398,
+      "staged_rows": 13398,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q1/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-663c07deddd8f3ad",
+      "period": "2025 Q1",
+      "group": "qpa_and_offers",
+      "tab": "Federal IDR PUF for 2025 Q1 - QPA and Offers (As of January 21, 2026).csv",
+      "input_rows": 1128072,
+      "staged_rows": 1128072,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 818186,
+        "candidate_only": 211027,
+        "amount_missing_or_marker": 98857,
+        "nonpositive_qpa": 2
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q1/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q1/contents.parquet"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q1/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q1/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 55,
+      "staged_rows": 55,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q1/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-3ae9c2e1b833c421",
+      "period": "2025 Q1",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 55,
+      "staged_rows": 55,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q1/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-28f8881be2aa2f4b",
+      "period": "2025 Q2",
+      "group": "emergency_nonemergency",
+      "tab": "Federal IDR PUF for 2025 Q2 - OON Emergency & Non-Emergency (As of January 21, 2026).csv",
+      "input_rows": 1632680,
+      "staged_rows": 1632680,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q2/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-28f8881be2aa2f4b",
+      "period": "2025 Q2",
+      "group": "air_ambulance",
+      "tab": "Federal IDR PUF for 2025 Q2 - OON Air Ambulance (As of January 21, 2026).csv",
+      "input_rows": 14349,
+      "staged_rows": 14349,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q2/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-28f8881be2aa2f4b",
+      "period": "2025 Q2",
+      "group": "qpa_and_offers",
+      "tab": "Federal IDR PUF for 2025 Q2 - QPA and Offers (As of January 21, 2026).csv",
+      "input_rows": 1647029,
+      "staged_rows": 1647029,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 1252101,
+        "candidate_only": 278050,
+        "amount_missing_or_marker": 116877,
+        "nonpositive_qpa": 1
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q2/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q2/contents.parquet"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q2/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q2/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q2/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-662ddc2488ccdcde",
+      "period": "2025 Q2",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 57,
+      "staged_rows": 57,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q2/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-5b547b34f4b1bae0",
+      "period": "2025 Q3",
+      "group": "emergency_nonemergency",
+      "tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-oon-emergency-&-non-emergency.csv",
+      "input_rows": 1573101,
+      "staged_rows": 1573101,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q3/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-5b547b34f4b1bae0",
+      "period": "2025 Q3",
+      "group": "air_ambulance",
+      "tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-oon-air-ambulance.csv",
+      "input_rows": 14852,
+      "staged_rows": 14852,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q3/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-5b547b34f4b1bae0",
+      "period": "2025 Q3",
+      "group": "qpa_and_offers",
+      "tab": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-qpa-and-offers.csv",
+      "input_rows": 1587953,
+      "staged_rows": 1587953,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "not_single_item": 1207483,
+        "amount_missing_or_marker": 102405,
+        "candidate_only": 278065
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q3/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q3/contents.parquet"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q3/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q3/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q3/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-04b129a3f5350e8a",
+      "period": "2025 Q3",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 56,
+      "staged_rows": 56,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q3/payment_determination_outcomes.parquet"
+    },
+    {
+      "source_id": "cms-25bf462966c13724",
+      "period": "2025 Q4",
+      "group": "emergency_nonemergency",
+      "tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-emergency-&-non-emergency.csv",
+      "input_rows": 1407684,
+      "staged_rows": 1407684,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q4/emergency_nonemergency.parquet"
+    },
+    {
+      "source_id": "cms-25bf462966c13724",
+      "period": "2025 Q4",
+      "group": "air_ambulance",
+      "tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-air-ambulance.csv",
+      "input_rows": 12296,
+      "staged_rows": 12296,
+      "quarantined_rows": 0,
+      "screen_reasons": {},
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q4/air_ambulance.parquet"
+    },
+    {
+      "source_id": "cms-25bf462966c13724",
+      "period": "2025 Q4",
+      "group": "qpa_and_offers",
+      "tab": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-qpa-and-offers.csv",
+      "input_rows": 1419980,
+      "staged_rows": 1419980,
+      "quarantined_rows": 0,
+      "screen_reasons": {
+        "amount_missing_or_marker": 85873,
+        "candidate_only": 263881,
+        "not_single_item": 1070226
+      },
+      "path": "data/interim/phase3_2026-12-09/puf/2025_q4/qpa_and_offers.parquet"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "group": "supplemental_layout",
+      "tab": "Contents",
+      "input_rows": 6,
+      "staged_rows": 6,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q4/contents.parquet"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "group": "supplemental_layout",
+      "tab": "Summary Tables",
+      "input_rows": 45,
+      "staged_rows": 45,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q4/summary_tables.parquet"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "group": "supplemental_layout",
+      "tab": "Initiations by State",
+      "input_rows": 63,
+      "staged_rows": 63,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q4/initiations_by_state.parquet"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "group": "supplemental_layout",
+      "tab": "Top Disputing Parties",
+      "input_rows": 53,
+      "staged_rows": 53,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q4/top_disputing_parties.parquet"
+    },
+    {
+      "source_id": "cms-89dd4539d5236f95",
+      "period": "2025 Q4",
+      "group": "supplemental_layout",
+      "tab": "Payment Determination Outcomes",
+      "input_rows": 59,
+      "staged_rows": 59,
+      "quarantined_rows": 0,
+      "path": "data/interim/phase3_2026-12-09/supplemental_layout/2025_q4/payment_determination_outcomes.parquet"
+    }
+  ],
+  "period_counts_path": "data/interim/phase3_2026-12-09/supplemental_period_counts.parquet",
+  "identifier_reuse_path": "data/interim/phase3_2026-12-09/identifier_reuse.parquet",
+  "identifier_reuse_counts": {
+    "dispute": 3310,
+    "dli": 8649
+  },
+  "quarantine": [],
+  "note": "Candidate monetary flag is syntactic, not a final KPI cohort or additive dollar permission."
+}

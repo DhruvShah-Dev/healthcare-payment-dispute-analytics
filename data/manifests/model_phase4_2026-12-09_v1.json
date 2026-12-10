@@ -1,0 +1,25 @@
+{
+  "built_utc": "2026-12-09T23:44:22.667246+00:00",
+  "rules_version": "phase4-v1",
+  "stage_manifest": "data/manifests/staging_2026-12-09_v2.json",
+  "root": "data/processed/phase4_2026-12-09_v1",
+  "files": {
+    "determination_line": {
+      "path": "data/processed/phase4_2026-12-09_v1/determination_line.parquet",
+      "rows": 8338286
+    },
+    "determination_parent": {
+      "path": "data/processed/phase4_2026-12-09_v1/determination_parent.parquet",
+      "rows": 3484166
+    },
+    "qpa_offers": {
+      "path": "data/processed/phase4_2026-12-09_v1/qpa_offers.parquet",
+      "rows": 8338286
+    },
+    "period_summary": {
+      "path": "data/processed/phase4_2026-12-09_v1/period_summary.parquet",
+      "rows": 108
+    }
+  },
+  "population_note": "QPA/offers has no public business join to service detail; total summary scope overlaps category scopes."
+}
