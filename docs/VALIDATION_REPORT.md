@@ -1,7 +1,7 @@
 # Validation report
 
-**As of:** 2026-12-09  
-**Scope:** Historical sections record Phase 0/1 acquisition, Phase 2 profiling, and Phase 3 staging. The final section records Phase 4 model validation. Final KPI implementation, statistical analysis, and release validation are **NOT RUN**.
+**As of:** 2026-12-10
+**Scope:** Historical sections record Phase 0/1 acquisition, Phase 2 profiling, Phase 3 staging, and Phase 4 modeling. The final section records Phase 5 descriptive validation. Final KPI implementation, financial/statistical analysis, and release validation are **NOT RUN**.
 
 ## Checks actually performed
 
@@ -99,3 +99,27 @@ A local Markdown-link check across the six updated handover, quality, KPI, and v
 After D-0012 authorization, `python -B -m unittest discover -s tests -v` passed **19/19** tests; Python syntax checks passed. `.gitattributes` pins `*.sql` to LF. A read-only byte comparison confirmed each staged SQL blob and working SQL file matched the SHA-256 in the accepted v3 model manifest. The initial commit included 63 nonignored project files and excluded raw, interim, and processed data. `git -c core.whitespace=-blank-at-eol diff --cached --check` passed; the default whitespace check reported only intentional two-space Markdown line breaks, including in unchanged canonical `codex.md`.
 
 `gh repo create DhruvShah-Dev/healthcare-payment-dispute-analytics --private --source . --remote origin --push` succeeded. `gh repo view` confirmed the repository is private with default branch `main`; local `HEAD` and `origin/main` both resolved to `b4238c9d2a9b52700f2280065baa869c23104a14` immediately after the first push. This documentation update is a follow-up record, so verify the final branch tip separately. No Phase 5 work or public release occurred.
+
+## Phase 5 descriptive validation on 2026-12-10
+
+**Authority:** D-0013. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/eda_phase5_2026-12-10_v2.json` with ignored CSVs in `reports/phase5_2026-12-10_v2/`. The preliminary v1 export is retained locally; v2 records output hashes and distinguishes source values from other/missing buckets.
+
+| Check | Result and evidence |
+|---|---|
+| Aggregate build | `python -u -B -m src.eda_phase5 --model-manifest data/manifests/model_phase4_2026-12-09_v3.json --output-root reports/phase5_2026-12-10_v2 --manifest data/manifests/eda_phase5_2026-12-10_v2.json` completed. It exported 108 publisher rows, 24 quarter/category population rows, 44,786 dimension rows, and 628 mix-summary rows. |
+| Independent aggregate validator | `python -B -m src.validate_eda --manifest data/manifests/eda_phase5_2026-12-10_v2.json` **PASS**. It matched all 24 PUF line/parent counts to the Phase 2 profile, matched publisher rows to Phase 4 Parquet, verified overlapping category-total arithmetic, reconciled every dimension and displayed bucket to the line denominator, checked hashes, and retained the -41 determination gap. |
+| Phase 4 prerequisite | `python -u -B -m src.validate_model --manifest data/manifests/model_phase4_2026-12-09_v3.json` **PASS** for 8,338,286 lines, 3,484,166 parents, 8,338,286 separate QPA/offers rows, and 108 publisher rows; it retained the -41 gap. |
+| Tests and syntax | `python -B -m unittest discover -s tests -v`: **21/21 PASS**. `python -B -m py_compile src/eda_phase5.py src/validate_eda.py`: **PASS**. |
+
+**Gate verdict:** Phase 5 descriptive volume and mix exploration **PASS** for the selected source snapshot. Observations and limitations are in [`EDA_FINDINGS.md`](EDA_FINDINGS.md). No raw-file hash audit or source-row reprofiling was repeated. The 41-record difference, cross-quarter correction classification, historical revision completeness, monetary comparability, and final KPI definitions remain unresolved. Owner review is required before Phase 6 financial analysis or any further downstream work. No commit, push, or public release was performed in Phase 5.
+
+## Phase 5 next-session handover recheck on 2026-12-10
+
+| Check | Result and limit |
+|---|---|
+| Accepted aggregate evidence | Reran `python -B -m src.validate_eda --manifest data/manifests/eda_phase5_2026-12-10_v2.json`: **PASS** for 24 quarter/category populations, 8,338,286 lines, 108 publisher rows, 44,786 detailed dimension rows, 628 displayed mix rows, and the retained -41 gap. The validator checks model, SQL, and CSV hashes against the accepted manifest. |
+| Tests and syntax | Reran `python -B -m unittest discover -s tests -v`: **21/21 PASS**. `python -B -m py_compile src/eda_phase5.py src/validate_eda.py`: **PASS**. |
+| Documentation links | A read-only check of 69 relative Markdown links across `README.md` and `docs/*.md` found **0** broken local targets. |
+| Git scope | `git diff --check` **PASS**. `git status --short --branch` shows the Phase 5 files and handover edits local on `main`; generated `reports/` outputs remain ignored. `HEAD` and `origin/main` matched `e011c24727b134b6ee4b72c4b542a6ec08d3dbd6` at the prior local comparison. No commit or push was run. |
+
+**Handover verdict:** The accepted Phase 5 result remains validated. This handover adds documentation only; it does not rerun source acquisition, raw SHA-256 auditing, full source-row profiling, or the Phase 4 validator. The Phase 4 validator had passed during Phase 5 implementation. Proposed Phase 6 checks in `PROJECT_PLAN.md` are not an implementation approval.

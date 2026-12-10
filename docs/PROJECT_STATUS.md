@@ -1,9 +1,33 @@
 # Project status
 
-**As of:** 2026-12-09  
-**Current phase:** Phase 4 relational and semantic modeling complete for the selected portal snapshot; owner review gate before Phase 5  
+**As of:** 2026-12-10
+**Current phase:** Phase 5 descriptive volume and mix exploration complete for the selected portal snapshot; owner review gate before Phase 6
 **Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–4, the six Phase 2 review choices, and private Git publication under D-0012 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 5 has not been authorized.
+**Owner approvals:** Phases 0–5, the six Phase 2 review choices, and private Git publication under D-0012 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 6 has not been authorized.
+
+## Current Phase 5 handover
+
+D-0013 authorized descriptive volume and mix exploration, with QPA/offers deferred. The accepted evidence is `data/manifests/eda_phase5_2026-12-10_v2.json`, versioned SQL under `sql/phase5/`, and ignored aggregate CSVs under `reports/phase5_2026-12-10_v2/`. The preliminary v1 export is retained locally; v2 adds output hashes and distinct recorded/other/missing bucket kinds. [`EDA_FINDINGS.md`](EDA_FINDINGS.md) states the questions, denominators, observations, and limits.
+
+The Phase 5 validator passed 24 quarter/category PUF populations, 8,338,286 line rows, 108 publisher measure/scope rows, 44,786 detailed dimension rows, 628 displayed mix rows, and the retained -41 published-determination gap. It independently checked PUF line and parent counts against the Phase 2 profile, publisher values against the accepted Phase 4 model, and every dimension bucket against the line denominator. The Phase 4 model validator passed again; 21 fixture tests and Phase 5 syntax checks passed. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+No final KPI, additive dollar amount, outcome or duration measure, statistical model, Power BI report, or public release was made. Cross-quarter corrections and the 41-record difference remain unresolved. **Next gate:** owner review of Phase 5 findings and validation before a separately approved Phase 6 financial-analytics plan. The later private push was separately authorized under D-0015.
+
+## Phase 5 session file and Git handover
+
+**Created:** `src/eda_phase5.py`, `src/validate_eda.py`, `tests/test_eda_phase5.py`, three `sql/phase5/` queries, `docs/EDA_FINDINGS.md`, and `data/manifests/eda_phase5_2026-12-10_v1.json` and `_v2.json`. The v1 manifest and ignored v1 CSVs are preliminary audit artifacts; v2 is the accepted version. Generated v2 CSVs remain under ignored `reports/phase5_2026-12-10_v2/`.
+
+**Modified:** `README.md`; `docs/PROJECT_STATUS.md`, `DECISION_LOG.md`, `PROJECT_PLAN.md`, `DATA_QUALITY_REPORT.md`, `KPI_DEFINITIONS.md`, and `VALIDATION_REPORT.md`. These handover edits document Phase 5 quality and KPI boundaries and propose, but do not authorize, Phase 6 acceptance criteria. `AGENTS.md`, `codex.md`, previously accepted acquisition/profile/stage/model manifests, raw files, staging, and the accepted Phase 4 model were not modified.
+
+**Git review at the D-0014 handover:** Working branch `main` was at `e011c24727b134b6ee4b72c4b542a6ec08d3dbd6`, matching `origin/main` at that comparison. The Phase 5 code, SQL, manifests, tests, findings, and documentation were then local changes outside that commit. `data/raw/`, `data/interim/`, `data/processed/`, and `reports/` are ignored. No commit or push was made under D-0013 or D-0014. The later publication is recorded under D-0015 below. Ordinary `git diff` alone omits new files, so the scope review also inspected untracked files.
+
+**Handover recheck:** The accepted Phase 5 aggregate validator passed again, all 21 unit tests passed, Phase 5 Python syntax checks passed, `git diff --check` passed, and 69 relative Markdown links had 0 broken local targets. The handover did not repeat the raw hash audit or source-row scan. Detailed commands and limits are in [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+**Assumptions:** The approved portal-linked working snapshot and accepted Phase 4 model remain the analytical inputs. Quarter/category PUF parents are observations, not unique lifetime disputes; service-code and location distributions use line rows. The publisher `total` scope overlaps category scopes. No directional statistical hypothesis was tested. Historical source revisions outside the portal listing, cross-quarter corrections, source-specific reasons for the 41-record gap, QPA reliability and additivity, and full 2025 CSV/XLSX cell equivalence remain unresolved.
+
+## Private Git publication after the Phase 5 handover
+
+D-0015 authorized committing and pushing the reviewed Phase 5 code, versioned SQL, tests, manifests, findings, and handover records directly to private `main`. The staged scope was 16 project files; only the two versioned Phase 5 metadata manifests were under `data/`. The staged SQL blobs matched the accepted v2 manifest SHA-256 values. Generated report CSVs and raw/interim/processed data remain ignored. Inspect `git log` and `git status` for the pushed commit and final working-tree state. D-0015 did not authorize Phase 6 or a public release.
 
 ## Git publication after handover
 

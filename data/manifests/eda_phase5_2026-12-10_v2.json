@@ -1,0 +1,24 @@
+{
+  "built_utc": "2026-12-10T23:14:47.561985+00:00",
+  "model_manifest": "data/manifests/model_phase4_2026-12-09_v3.json",
+  "model_manifest_sha256": "1db6df29de5ee9b514e82e506cf42f20865d6442b4e58f62e95b856f1715a5c0",
+  "output_root": "reports/phase5_2026-12-10_v2",
+  "sql_sha256": {
+    "publisher_period": "27896eff2cf5295043c3b36f75e81adb4228bf843be2feed68f107d2ad9ebc3d",
+    "population": "d26549f80ef447ad2e9d01011e1a4071cfce79c3707c7e05a5061534f6dcd93f",
+    "dimension_counts": "9ba3c248a20af4c10fd8f897dfc9bfad4fd5153a52e1e55a6ef7a2fcbe09d7eb"
+  },
+  "output_sha256": {
+    "dimension_counts.csv": "5016c7849834c71819a113fac8f0330f19a7a1779d057a321e642540df316a84",
+    "mix_summary.csv": "4e246adcef2e887407e354b0d3c698a0b6959c6dfe634568097281a9d9b461e5",
+    "population.csv": "cecf75e6d64a301e45093ab38355a6bdd53605eb95c4825aa28d9d4b3eb2936d",
+    "publisher_period.csv": "b6547ea0d47b026eabe4bdc9a7819d6fa0adf80b765934d400108695a6a8ec3a"
+  },
+  "rows": {
+    "publisher_period": 108,
+    "population": 24,
+    "dimension_counts": 44786,
+    "mix_summary": 628
+  },
+  "population_note": "Period/category PUF observations and publisher measures are separate; mix denominators are line rows."
+}

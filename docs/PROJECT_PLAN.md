@@ -1,8 +1,8 @@
 # Project plan and phase handover
 
-**Updated:** 2026-12-09  
+**Updated:** 2026-12-10
 **Canonical contract:** [`codex.md`](../codex.md). This plan records implementation state; it does not revise the approved research question or KPI methodology.  
-**Current gate:** Phase 4 relational and semantic modeling is complete for the selected CMS portal snapshot. Phase 5 exploration awaits owner review and a separate request.
+**Current gate:** Phase 5 descriptive volume and mix exploration is complete for the selected CMS portal snapshot. Phase 6 financial analytics awaits owner review and a separate request.
 
 ## Completed work
 
@@ -11,14 +11,15 @@
 - **Phase 2:** Full source profiling of 24 core files; 36 canonical PUF data groups and 60 supplemental tabs. The evidence includes raw field availability, source-row accounting, key and repeated-value checks, marker and amount screening, 2025 CSV/XLSX sample reconciliation, and comparison with published Table 5 determination totals. See [`DATA_GRAIN.md`](DATA_GRAIN.md), [`SCHEMA_COMPATIBILITY.md`](SCHEMA_COMPATIBILITY.md), [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md), [`DATA_QUALITY_REPORT.md`](DATA_QUALITY_REPORT.md), [`KPI_DEFINITIONS.md`](KPI_DEFINITIONS.md), and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 - **Phase 3:** Owner-approved, lineage-preserving Parquet staging of all 104 profiled PUF groups and layout tabs, with typed fields, source values, marker states, candidate monetary flags, cross-quarter ID reuse, and published period-count extraction. The independent stage validator passed; see [`TRANSFORMATION_RULES.md`](TRANSFORMATION_RULES.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 - **Phase 4:** Owner-approved DuckDB modeling of separate DLI lines, quarter/tab dispute parents, QPA/offers rows, and publisher period/scope measures. The model validator passed; see [`MODEL_CONTRACT.md`](MODEL_CONTRACT.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+- **Phase 5:** Owner-approved descriptive exploration of publisher period counts and observed PUF line-item mix by service code, service location, and line-item type. The aggregate validator passed; see [`EDA_FINDINGS.md`](EDA_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 
-No raw files were changed. Staging Parquet is under ignored `data/interim/`, and structural model Parquet is under ignored `data/processed/`. There are no final KPI marts, statistical findings, dashboard, release, commit, or push.
+No raw files were changed. Staging Parquet is under ignored `data/interim/`, structural model Parquet is under ignored `data/processed/`, and Phase 5 aggregate exports are under ignored `reports/`. There are no final KPI marts, inferential or financial results, dashboard, or public release. D-0012 authorized the first private push; D-0015 authorized committing and pushing the reviewed Phase 5 work directly to private `main`.
 
 ## Approved decisions and current boundaries
 
-The owner approved Phases 0–4 and the six Phase 2 review choices; see [`DECISION_LOG.md`](DECISION_LOG.md). Phases 3–4 use Python 3.11, PyArrow, and DuckDB locally. The four 2025 PUF ZIPs use CSV as the canonical staged representation, with XLSX checked as a duplicate format in Phase 2. Raw source bytes remain immutable and ignored by Git.
+The owner approved Phases 0–5 and the six Phase 2 review choices; see [`DECISION_LOG.md`](DECISION_LOG.md). Phases 3–5 use Python 3.11 and local DuckDB; Phase 3–4 staging/modeling also use PyArrow. The four 2025 PUF ZIPs use CSV as the canonical staged representation, with XLSX checked as a duplicate format in Phase 2. Raw source bytes remain immutable and ignored by Git.
 
-The analytical core remains 2023 Q1–2025 Q4. The 2022 reports and 2026 portal material are context only. Historical revisions not linked on the current CMS portal were not ruled out. No final KPI, statistical-method, source-inclusion, publication, or Phase 4 decision is implied by this handover.
+The analytical core remains 2023 Q1–2025 Q4. The 2022 reports and 2026 portal material are context only. Historical revisions not linked on the current CMS portal were not ruled out. Phase 5 descriptive work does not approve a final KPI, financial cohort, statistical method, new source, or public-release strategy.
 
 ## Phase 2 acceptance evidence
 
@@ -78,7 +79,7 @@ The accepted `data/manifests/model_phase4_2026-12-09_v3.json` records 8,338,286 
 
 **Next recommended task:** Owner review of the Phase 4 gate, then a separately authorized Phase 5 exploratory-analysis plan. Final KPI denominators, monetary additivity, cross-quarter correction counting, and duration metric choices remain outside this gate. Do not infer a QPA-to-detail join from the model.
 
-## Proposed Phase 5 exploratory-analysis acceptance criteria — not authorized
+## Historical proposed Phase 5 exploratory-analysis acceptance criteria — approved under D-0013 for volume and mix
 
 1. Record the owner's approved exploratory questions and populations before implementation. Start with descriptive service-detail and publisher-period patterns only; preserve their separate grains and quarter bases. Any QPA/offers exploration must remain within its independent population and must not claim comparable or additive dollars.
 2. Produce reproducible, versioned SQL or notebooks with explicit source manifest, grain, filters, missing/suppressed treatment, denominator, and coverage for every table or figure. Do not create an implicit final KPI definition or infer a QPA-to-detail join.
@@ -86,4 +87,20 @@ The accepted `data/manifests/model_phase4_2026-12-09_v3.json` records 8,338,286 
 4. Document supported, null, and contrary findings alongside source and selection limitations. Distinguish observed Federal IDR populations from all claims or all disputes; avoid causal, savings, insurer-loss, and market-share claims.
 5. Record commands, test results, unresolved discrepancies, and an explicit Phase 5 gate verdict. Stop for owner review before Phase 6 financial analytics, outcome modeling, final KPI publication, Power BI, or external release.
 
-These are proposed exit checks only. Phase 5 implementation and any methodological decision remain pending owner approval.
+These were the proposed exit checks later approved for the narrow volume-and-mix scope under D-0013. The completed gate is recorded below.
+
+## Phase 5 result and next gate
+
+The accepted `data/manifests/eda_phase5_2026-12-10_v2.json` indexes versioned SQL and ignored aggregate exports. `src.validate_eda` passed all 24 quarter/category populations, independent Phase 2 profile counts, publisher measure values, line-mix denominator accounting, and the retained -41 published-determination gap. Findings and limits are in [`EDA_FINDINGS.md`](EDA_FINDINGS.md). QPA/offers, final KPI denominators, monetary additivity, outcome rates, duration measures, statistical modeling, prioritization, and Power BI remain outside this phase.
+
+**Next recommended task:** Owner review of the Phase 5 gate, then a separately authorized Phase 6 plan to assess financial comparability and feasible QPA/offer metrics. The candidate monetary screen remains syntactic only; no additive dollar exposure is approved.
+
+## Proposed Phase 6 financial-analytics acceptance criteria — not authorized
+
+1. Obtain owner approval of the precise financial questions, QPA/offers population, proposed per-row measures, and any change to source inclusion or core methodology before implementation. Keep QPA/offers independent of service detail unless an official, validated business key is found and separately approved.
+2. Audit the archived CMS field definitions and actual QPA/offers source values by quarter and line-item type. Document dollars versus percentages, QPA reliability warnings, marker and missing-value handling, zero/negative values, and the 2023 Q1–Q2 line-item-type gap. Retain source values and lineage; do not impute or silently cap extremes.
+3. Specify and justify a comparable-record cohort before computing a financial measure. Separate single, batched, bundled-primary, and component rows. Demonstrate non-overlap before any additive dollar result; otherwise publish only clearly labeled per-row or normalized distributions with coverage and limitations. The 1,641,118 candidate flag is a starting screen, not certification.
+4. Produce versioned, reproducible calculations with explicit grain, units, date basis, numerator/denominator where applicable, exclusions, coverage by quarter/type, and independent validation. Reconcile every output to the accepted QPA/offers row population and test unusual values and sensitivity to justified eligibility choices.
+5. Document supported and unsupported financial questions and remaining source limits. Do not call a selected offer insurer loss, savings, cash paid, or overpayment; do not infer source-to-detail geography or parties from matching row counts. Record commands, test results, discrepancies, and a Phase 6 gate verdict, then stop for owner review before Phase 7 or final KPI publication.
+
+These are proposed exit checks for owner review only. D-0014 authorized this handover, not Phase 6 implementation or a monetary methodology decision.

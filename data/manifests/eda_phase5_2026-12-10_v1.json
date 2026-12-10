@@ -1,0 +1,18 @@
+{
+  "built_utc": "2026-12-10T23:13:07.118053+00:00",
+  "model_manifest": "data/manifests/model_phase4_2026-12-09_v3.json",
+  "model_manifest_sha256": "1db6df29de5ee9b514e82e506cf42f20865d6442b4e58f62e95b856f1715a5c0",
+  "output_root": "reports/phase5_2026-12-10_v1",
+  "sql_sha256": {
+    "publisher_period": "27896eff2cf5295043c3b36f75e81adb4228bf843be2feed68f107d2ad9ebc3d",
+    "population": "d26549f80ef447ad2e9d01011e1a4071cfce79c3707c7e05a5061534f6dcd93f",
+    "dimension_counts": "9ba3c248a20af4c10fd8f897dfc9bfad4fd5153a52e1e55a6ef7a2fcbe09d7eb"
+  },
+  "rows": {
+    "publisher_period": 108,
+    "population": 24,
+    "dimension_counts": 44786,
+    "mix_summary": 628
+  },
+  "population_note": "Period/category PUF observations and publisher measures are separate; mix denominators are line rows."
+}
