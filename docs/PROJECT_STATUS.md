@@ -1,9 +1,31 @@
 # Project status
 
 **As of:** 2026-12-10
-**Current phase:** Phase 6 per-row financial distributions complete for the selected portal snapshot; owner review gate before Phase 7
+**Current phase:** Phase 7 descriptive dispute outcomes complete for the selected portal snapshot; owner review gate before Phase 8
 **Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–6, the six Phase 2 review choices, and private Git publication are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 7 has not been authorized.
+**Owner approvals:** Phases 0–7, the six Phase 2 review choices, and private Git publication are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 8 has not been authorized.
+
+## Current Phase 7 handover
+
+D-0019 authorized descriptive dispute-parent outcomes. The accepted manifest is `data/manifests/outcomes_phase7_2026-12-10_v2.json`; its hashed SQL is under `sql/phase7/`, with five ignored aggregate CSVs under `reports/phase7_2026-12-10_v2/`. The v1 export is retained as a preliminary audit artifact; v2 adds explicit builder parent-key and line-accounting checks and has identical SQL/CSV hashes. [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md) documents the grain, denominator, observed counts, default strata, and limitations. The independent validator passed all 24 quarter/category populations, 3,484,166 parents, 8,338,286 source lines, 27 rate scopes, 0 outcome conflicts, 5 default-label conflicts, and the retained -41 published gap. The fixture and full test suite passed 23 tests. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+The current local Phase 7 code, SQL, manifest, findings, and documentation are uncommitted. `main` and `origin/main` matched at `ae8c5e4e96f266ba0ed0cd41d1ed0050b4df164e` before these edits; D-0018 had already pushed Phase 6 to the private repository. The older Phase 6 sections below describe their earlier handover state. No raw source, accepted staging/model, or prior aggregate was overwritten. No final KPI, statistical model, Phase 8 operations/prioritization, Power BI report, or public release was produced. **Next gate:** owner review of Phase 7 before a separately authorized Phase 8 plan.
+
+### D-0020 next-session documentation and Git handover
+
+**Completed in this session:** D-0019 implemented Phase 7 from the accepted Phase 4 model. The build audits source outcome, selected-side, and default labels; resolves consistent dispute-level outcomes at `(period, tab, dispute_number)`; preserves split/missing/unknown groups; computes provider/payer directional rates and default strata; and retains reused cross-quarter IDs as period observations. Versioned v1 and v2 exports were generated; v2 is accepted because its builder also checks unique parent keys and full line accounting. v1 is retained as a preliminary audit artifact. D-0020 authorized this documentation and Git review only.
+
+**Created:** `src/outcomes_phase7.py`, `src/validate_outcomes_phase7.py`, `tests/test_outcomes_phase7.py`, six `sql/phase7/*.sql` files, `docs/OUTCOME_FINDINGS.md`, and `data/manifests/outcomes_phase7_2026-12-10_v1.json` and `_v2.json`. Five aggregate CSVs in each ignored `reports/phase7_2026-12-10_v1/` and `_v2/` directory remain local. **Modified:** `README.md`; `docs/PROJECT_STATUS.md`, `DECISION_LOG.md`, `PROJECT_PLAN.md`, `DATA_QUALITY_REPORT.md`, `KPI_DEFINITIONS.md`, and `VALIDATION_REPORT.md`. `AGENTS.md`, `codex.md`, prior accepted manifests/SQL, raw files, staging, and Phase 4 model inputs were not changed.
+
+**Verified evidence:** The accepted v2 manifest hashes all three Phase 4 input Parquet files, six SQL files, and five exports. The independent validator passed for 24 quarter/category populations, 8,338,286 lines, 3,484,166 parents, 27 rate scopes, 0 conflicting parent outcome labels, 5 conflicting parent default labels, and the retained -41 difference from published determinations. The v1 and v2 SQL/CSV hashes match. All 23 tests and Phase 7 Python syntax checks passed. Exact commands and limits are in [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md); observations are in [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md).
+
+**Git review:** `git diff --stat` covers seven tracked files, while `git ls-files --others --exclude-standard` lists the 12 new nonignored Phase 7 files that ordinary `git diff` omits. Local `HEAD` and `origin/main` both resolve to `ae8c5e4e96f266ba0ed0cd41d1ed0050b4df164e` at this review. Raw, interim, processed, and report data are ignored. No commit or push was run. `git diff --check` and `git diff --exit-code -- codex.md` passed. The accepted Phase 7 source and generated output remain local; do not assume a later Git state without checking it again.
+
+**Assumptions and limits:** The portal-linked snapshot selected in D-0008 remains the input. Source period observations are not lifetime-unique disputes. Directional outcomes use recognized payer/provider parents as the denominator; split and missing/other remain in the full parent ledger. Default yes/no strata exclude unknown or inconsistent default labels only from the stratified comparison. The 41-record gap, cross-quarter correction identities, historical revision completeness, full 2025 CSV/XLSX cell equality, QPA reliability, monetary additivity, and final duration/KPI definitions remain unresolved. This session did not rerun raw SHA-256 auditing or full source-row profiling.
+
+**Recommended next step:** Review the Phase 7 evidence and the **proposed, unapproved** Phase 8 criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Decide the operations population and whether prioritization can be supported without a cross-population join. Phase 8 implementation, final KPIs, statistical modeling, Power BI, public release, and Git publication remain separate decisions.
+
+**Later Git authorization:** D-0021 separately authorizes committing and pushing the reviewed Phase 7 project scope directly to the existing private `main`. The uncommitted-state paragraphs above describe the D-0020 handover before that authorization. Check Git for the final commit and remote tip. D-0021 does not authorize Phase 8 or public release.
 
 ## Current Phase 6 handover
 

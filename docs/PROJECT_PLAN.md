@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-10
 **Canonical contract:** [`codex.md`](../codex.md). This plan records implementation state; it does not revise the approved research question or KPI methodology.  
-**Current gate:** Phase 6 per-row financial distributions are complete for the selected CMS portal snapshot. Phase 7 outcome analysis awaits owner review and a separate request.
+**Current gate:** Phase 7 descriptive dispute outcomes are complete for the selected CMS portal snapshot. Phase 8 operations and prioritization await owner review and a separate request.
 
 ## Completed work
 
@@ -13,14 +13,15 @@
 - **Phase 4:** Owner-approved DuckDB modeling of separate DLI lines, quarter/tab dispute parents, QPA/offers rows, and publisher period/scope measures. The model validator passed; see [`MODEL_CONTRACT.md`](MODEL_CONTRACT.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 - **Phase 5:** Owner-approved descriptive exploration of publisher period counts and observed PUF line-item mix by service code, service location, and line-item type. The aggregate validator passed; see [`EDA_FINDINGS.md`](EDA_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 - **Phase 6:** Owner-approved descriptive distributions of absolute provider–plan offer gaps and prevailing-to-QPA ratios for published Single QPA/offers rows, with measure-specific row ledgers, field/marker diagnostics, and QPA sensitivity bands. The independent validator passed; see [`FINANCIAL_FINDINGS.md`](FINANCIAL_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+- **Phase 7:** Owner-approved dispute-parent outcomes as quarter/category period observations, with directional provider/payer rates, split/missing coverage, default strata, and a complete parent ledger. The independent validator passed; see [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 
-No raw files were changed. Staging Parquet is under ignored `data/interim/`, structural model Parquet is under ignored `data/processed/`, and Phase 5–6 aggregate exports are under ignored `reports/`. There are no final KPI marts, inferential results, additive dollar exposure, dashboard, or public release. D-0012 authorized the first private push; D-0015 authorized committing and pushing the reviewed Phase 5 work directly to private `main`. Phase 6 remains local.
+No raw files were changed. Staging Parquet is under ignored `data/interim/`, structural model Parquet is under ignored `data/processed/`, and Phase 5–7 aggregate exports are under ignored `reports/`. There are no final KPI marts, inferential results, additive dollar exposure, dashboard, or public release. D-0012, D-0015, and D-0018 authorized the earlier private pushes. Phase 7 remains local.
 
 ## Approved decisions and current boundaries
 
-The owner approved Phases 0–6 and the six Phase 2 review choices; see [`DECISION_LOG.md`](DECISION_LOG.md). Phases 3–6 use Python 3.11 and local DuckDB; Phase 3–4 staging/modeling also use PyArrow. The four 2025 PUF ZIPs use CSV as the canonical staged representation, with XLSX checked as a duplicate format in Phase 2. Raw source bytes remain immutable and ignored by Git.
+The owner approved Phases 0–7 and the six Phase 2 review choices; see [`DECISION_LOG.md`](DECISION_LOG.md). Phases 3–7 use Python 3.11 and local DuckDB; Phase 3–4 staging/modeling also use PyArrow. The four 2025 PUF ZIPs use CSV as the canonical staged representation, with XLSX checked as a duplicate format in Phase 2. Raw source bytes remain immutable and ignored by Git.
 
-The analytical core remains 2023 Q1–2025 Q4. The 2022 reports and 2026 portal material are context only. Historical revisions not linked on the current CMS portal were not ruled out. Phase 6 descriptive work does not approve a final KPI, additive financial cohort, statistical method, new source, or public-release strategy.
+The analytical core remains 2023 Q1–2025 Q4. The 2022 reports and 2026 portal material are context only. Historical revisions not linked on the current CMS portal were not ruled out. Phase 6–7 descriptive work does not approve a final KPI, additive financial cohort, statistical method, new source, or public-release strategy.
 
 ## Phase 2 acceptance evidence
 
@@ -121,3 +122,19 @@ The accepted `data/manifests/financial_phase6_2026-12-10_v2.json` hashes the Pha
 5. Record code, source/output hashes, commands, tests, discrepancies, limitations, and an explicit Phase 7 gate verdict. Stop for owner review before causal/statistical modeling, final KPI publication, Phase 8, Power BI, or external release.
 
 These are proposed acceptance criteria for planning only. D-0017 authorizes this documentation handover, not Phase 7 implementation or a final outcome-rate methodology.
+
+## Phase 7 result and next gate
+
+D-0019 approved the dispute-parent, directional-denominator, include-and-stratify-defaults, and period-observation choices above. The accepted `data/manifests/outcomes_phase7_2026-12-10_v2.json` hashes three Phase 4 inputs, six versioned SQL files, and five ignored exports. `src.validate_outcomes_phase7` passed full aggregate accounting, source-label and publisher checks, rates and default-stratum arithmetic, and the retained -41 gap. Findings and limits are in [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md). The earlier "not authorized" heading above is historical.
+
+**Next recommended task:** Owner review of the Phase 7 gate, then a separately authorized Phase 8 operations/prioritization plan. Before implementation, choose which publisher period measures and business-day duration cohorts are comparable, define the priority matrix population and thresholds, and keep any financial axis within the independent QPA/offers population unless a validated common key exists. No final KPI, statistical model, dashboard, or external release is approved by D-0019.
+
+## Proposed Phase 8 operations and prioritization acceptance criteria — not authorized
+
+1. Obtain owner approval of the exact operational questions and whether Phase 8 includes a priority matrix or only a feasibility verdict. Record each measure's publisher population, period basis, category scope, denominator, and interpretation before implementation. Use the accepted period-summary `Total Federal IDR disputes initiated`, `Total Closed Disputes`, and `Payment Determination Reached` values only where their published definitions align; do not sum `total` with category scopes or call a period closure-to-initiation ratio a cohort resolution probability.
+2. Recheck archived CMS supplemental documentation before using additional Table 5 closure reasons such as ineligibility. These are not among the three measures in the accepted Phase 4 period-summary model; extract and validate a new source-labeled measure only if the owner approves it. Do not infer it from a residual or PUF outcomes.
+3. Decide whether to analyze the published business-day duration field. If approved, validate its dispute-parent consistency, numeric/missing coverage, and the 2025 definition break; report periods under separate definitions, not as one pooled series. Do not derive a calendar-day duration or official backlog from unavailable paired dates or an unvalidated stock reconciliation.
+4. Before constructing a priority matrix, demonstrate both axes describe the **same validated category and grain**. The Phase 6 QPA/offers rows have no public dispute/DLI key or service/geography linkage to Phase 5/7 detail, so no service- or geography-level financial matrix is currently supported. If no common population exists, document the matrix as deferred or propose a separately approved nonfinancial alternative; do not fabricate a join, additive dollars, predicted savings, or causal root causes.
+5. Produce versioned queries and outputs only for approved, feasible measures. Show complete period/category row ledgers, missing and coverage counts, zero-denominator handling, thresholds and unranked groups if prioritization is authorized. Reconcile publisher values to the accepted model and any newly extracted supplemental source rows; independently verify consequential calculations, record hashes/tests/limitations, and issue an explicit Phase 8 gate verdict. Stop before Phase 9 Power BI, final KPI release, or external publication.
+
+These are proposed exit checks for owner review. D-0020 authorizes a handover, not Phase 8 implementation or any new analytical methodology.

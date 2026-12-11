@@ -1,0 +1,45 @@
+{
+  "rules_version": "phase7-v1",
+  "built_utc": "2026-12-11T00:43:00.165040+00:00",
+  "model_manifest": "data/manifests/model_phase4_2026-12-09_v3.json",
+  "model_manifest_sha256": "1db6df29de5ee9b514e82e506cf42f20865d6442b4e58f62e95b856f1715a5c0",
+  "inputs": {
+    "determination_line": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_line.parquet",
+      "sha256": "efcd8c364bad3753584f763a5837c3f1eb8194654a27bbbd40492303a729dc5a"
+    },
+    "determination_parent": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_parent.parquet",
+      "sha256": "1d8df76077ca0e2b48dec3bfbf7a564a0541e9e430b3d24d8d03e5a8a786c415"
+    },
+    "period_summary": {
+      "path": "data/processed/phase4_2026-12-09_v2/period_summary.parquet",
+      "sha256": "04a65e46a07da6647bda1f2e9fcaa83f30c41488d5b4f4d8c227165da83d0cdc"
+    }
+  },
+  "output_root": "reports/phase7_2026-12-10_v2",
+  "sql_sha256": {
+    "parent_audit": "66ae73866873f681c8d6a86b548d9a8bf81c85557b6e9378834403facf976033",
+    "source_labels": "80937151664295bc1d39afdb2150f3301b66005d9eee771777503687978262ef",
+    "population": "84ce61af2124ff848bdfb47eae2fac3fe765232f9d290c028f42a161484cb590",
+    "outcome_ledger": "345eb68dad3089e4308e9dae6153819f9b1267b8e0e936425cfa1dc4a4c99016",
+    "rates": "8953576837497dc08c7adaae6a9b89b9139a37a06548b0de0b76e1f8afc20d22",
+    "default_rates": "89ad9d5fb2f5be0625bafe0cdf684d1d858deec0e476e8b95d0fcb71edfe9e4c"
+  },
+  "output_sha256": {
+    "source_labels": "7572162f70a13987904feb69c24c63cc0b3907f9d6314ecc6aec211cc94c2399",
+    "population": "5750216798c91dd0d64cfbc298b1a94e40d8d8a3a4ce10d5a0648cbaada39508",
+    "outcome_ledger": "4c6898b19cb1117b12713576079d73a3a1e97e53a5b37bc914d7915704c432cc",
+    "rates": "babd6ed6b38bd2b7cb49693436a79af9904f162a5c98b6303755c00359d7c180",
+    "default_rates": "166104f896e037e5c830bd18393989a9e4f478d3092fdca1b9513e42f7ca739b"
+  },
+  "rows": {
+    "source_labels": 217,
+    "population": 24,
+    "outcome_ledger": 198,
+    "rates": 27,
+    "default_rates": 78
+  },
+  "grain": "One period/category/dispute parent observation; repeated cross-quarter IDs retained",
+  "denominator": "Recognized payer or provider parent outcomes; split/other/conflict excluded and shown"
+}

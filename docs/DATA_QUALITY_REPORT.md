@@ -1,5 +1,11 @@
 # Phase 2 data-quality and feasibility audit
 
+## Phase 7 outcome audit
+
+The accepted Phase 7 parent audit covers all 8,338,286 service-detail lines and 3,484,166 quarter/category parents. It found 0 parents with conflicting `Payment Determination Outcome` labels across their lines and 5 with conflicting `Default Decision` labels. The latter remain in the primary directional outcome rate but appear in the unknown/inconsistent default stratum. The source-label export records outcome, line-level selected side, and default labels by quarter/category; its counts reconcile to all lines. The complete parent outcome ledger and quarter/category rates are in the accepted `data/manifests/outcomes_phase7_2026-12-10_v2.json` output. The PUF remains 41 determinations below the published Table 5 total. Cross-quarter reuse, historical revisions, and individual reasons for the gap remain unresolved; this descriptive audit does not certify a final KPI or causal interpretation.
+
+**Next-phase feasibility limit:** The accepted `period_summary` contains only published initiations, total closures, and payment determinations by period/scope. Ineligibility and other closure reasons require a new, source-validated supplemental extraction if approved. The QPA/offers population still has no validated dispute, service, or geography join, so a service- or geography-level volume/financial priority matrix cannot be built from the current models. The published business-day duration changes definition in 2025; Phase 7 did not audit it as a measure. These are constraints for the proposed Phase 8 gate, not new findings or approved calculations.
+
 **As of:** 2026-12-09  
 **Scope:** Archived CMS 2023 Q1–2025 Q4 core PUFs and supplemental tables. This is source profiling, not a cleaned dataset or analytical finding.  
 **Reproducible method:** [`PROFILE_RUNBOOK.md`](PROFILE_RUNBOOK.md). Machine evidence is under `data/manifests/` in `profile_2026-12-09.json`, `supplemental_profile_2026-12-09.json`, `reconciliation_2026-12-09.json`, `count_reconciliation_2026-12-09.json`, and `amount_feasibility_2026-12-09.json`.

@@ -1,5 +1,24 @@
 # Validation report
 
+## Phase 7 descriptive dispute outcomes on 2026-12-10
+
+**Authority:** D-0019. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/outcomes_phase7_2026-12-10_v2.json` and five ignored aggregate CSVs under `reports/phase7_2026-12-10_v2/`. The preliminary v1 output is retained locally; v2's SQL and CSV hashes match v1.
+
+| Check | Result and evidence |
+|---|---|
+| Build | `python -u -B -m src.outcomes_phase7 --model-manifest data/manifests/model_phase4_2026-12-09_v3.json --output-root reports/phase7_2026-12-10_v2 --manifest data/manifests/outcomes_phase7_2026-12-10_v2.json` completed. It wrote 217 source-label, 24 population, 198 outcome-ledger, 27 rate, and 78 default-rate rows. The builder checked unique parent keys and source-line accounting before export. |
+| Independent validator | `python -B -m src.validate_outcomes_phase7 --manifest data/manifests/outcomes_phase7_2026-12-10_v2.json` **PASS**: 3,484,166 parents, 8,338,286 lines, 24 quarter/categories, 27 rate scopes, 0 outcome conflicts, 5 default conflicts, and retained -41 PUF/publisher gap. It checks input/SQL/output hashes, Phase 2 profile counts, source-label totals against a separate Parquet query, period-summary values, ledger partitions, pooled scopes, denominators, rates, and default strata. |
+| Fixtures and syntax | `python -B -m unittest discover -s tests -v` **23/23 PASS**. The new fixture covers a multi-line parent, split decision, missing outcome, conflicting default labels, and directional denominator. `python -B -m py_compile src/outcomes_phase7.py src/validate_outcomes_phase7.py tests/test_outcomes_phase7.py` **PASS**. |
+| Git and documentation | `git diff --check` and `git diff --exit-code -- codex.md` **PASS**. A read-only check found 86 relative Markdown links and 0 broken targets. Phase 7 code, SQL, both metadata manifests, findings, and documentation are local and uncommitted; generated CSVs remain ignored. |
+
+**Gate verdict:** Phase 7 descriptive dispute outcomes **PASS** for the selected snapshot. Its rates are period-observation descriptions, not a final KPI or unique-lifetime-dispute probability. The QPA/offers population remains separate. This run did not rehash raw CMS files, repeat full source-row profiling, classify cross-quarter corrections, or resolve the 41-record gap. Owner review is required before Phase 8, final KPI publication, statistical modeling, Power BI, or external release. The Phase 6 sections below describe earlier gates.
+
+### D-0020 next-session handover recheck
+
+`python -B -m src.validate_outcomes_phase7 --manifest data/manifests/outcomes_phase7_2026-12-10_v2.json` **PASS** again for 24 quarter/category populations, 8,338,286 lines, 3,484,166 parents, 27 rate scopes, 0 outcome conflicts, 5 default conflicts, and the retained -41 gap. `python -B -m unittest discover -s tests -q` **PASS: 23/23**; `python -B -m py_compile src/outcomes_phase7.py src/validate_outcomes_phase7.py tests/test_outcomes_phase7.py` **PASS**. A read-only Markdown-link check found **89 relative links and 0 broken targets**. Local file-stat review found **39 raw files totaling 4,496,271,597 bytes** and all five accepted v2 CSVs present; no raw SHA-256 audit or source-row reprofiling was repeated. The Phase 7 validator verified the three accepted model-input hashes and all six SQL/five export hashes.
+
+`git diff --check` and `git diff --exit-code -- codex.md` **PASS**. `main` and `origin/main` both resolved to `ae8c5e4e96f266ba0ed0cd41d1ed0050b4df164e`; seven tracked files were edited, and `git ls-files --others --exclude-standard` identified 12 new nonignored files. Raw/interim/processed data and generated reports remain ignored. No commit, push, Phase 8 implementation, or external publication occurred. Proposed Phase 8 checks in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) are not an implementation authorization.
+
 ## Phase 6 financial distributions on 2026-12-10
 
 **Authority:** D-0016. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/financial_phase6_2026-12-10_v2.json` and ignored CSVs in `reports/phase6_2026-12-10_v2/`. Preliminary v1 remains local for audit; v2 adds explicit coverage rows.
