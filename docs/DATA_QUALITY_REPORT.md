@@ -1,5 +1,13 @@
 # Phase 2 data-quality and feasibility audit
 
+## Phase 8 operations and duration audit
+
+The accepted `data/manifests/operations_phase8_2026-12-10_v3.json` reconciles 36 publisher period/scope rows to the Phase 4 108-row period summary. The 24-row duration audit accounts for all 8,338,286 detail lines and 3,484,166 dispute parents. All duration lines are numeric in the selected snapshot, with zero blank, marked, negative, or fractional values; all parents have one consistent numeric value and the expected period-era definition label. This establishes source-field coverage and parent consistency, **not** comparability across the 2025 definition break or an approved duration KPI. Preliminary v1 and v2 manifests are retained. The validator retained the 41-record PUF/publisher determination difference. See [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+The current QPA/offers population still has no validated link to service/geography detail, so a financial priority matrix on those categories remains unsupported. Additional Table 5 closure reasons were not extracted. The Phase 7 sections below are historical; the current Phase 8 verdict is above.
+
+The archived CMS PUF General Information (`cms-b07d51fdb6d98c50`) explicitly says the pre-2025 duration began at certified IDR entity assignment, whereas 2025 Q1 onward begins at dispute initiation. The generic current-data-dictionary wording describes initiation-to-closure; it must not be applied retroactively to earlier quarters.
+
 ## Phase 7 outcome audit
 
 The accepted Phase 7 parent audit covers all 8,338,286 service-detail lines and 3,484,166 quarter/category parents. It found 0 parents with conflicting `Payment Determination Outcome` labels across their lines and 5 with conflicting `Default Decision` labels. The latter remain in the primary directional outcome rate but appear in the unknown/inconsistent default stratum. The source-label export records outcome, line-level selected side, and default labels by quarter/category; its counts reconcile to all lines. The complete parent outcome ledger and quarter/category rates are in the accepted `data/manifests/outcomes_phase7_2026-12-10_v2.json` output. The PUF remains 41 determinations below the published Table 5 total. Cross-quarter reuse, historical revisions, and individual reasons for the gap remain unresolved; this descriptive audit does not certify a final KPI or causal interpretation.

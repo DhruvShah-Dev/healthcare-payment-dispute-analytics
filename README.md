@@ -6,9 +6,9 @@ The [canonical project contract](codex.md) defines the business scope, analytica
 
 ## Current state
 
-Phases 0–7 are complete for the selected CMS portal snapshot. Official source files remain under ignored `data/raw/`; validated Phase 3 staging remains under ignored `data/interim/`, Phase 4 structural models under ignored `data/processed/`, and Phase 5–7 aggregate exports under ignored `reports/`. Phase 5 documents descriptive volume and line-item mix; Phase 6 documents per-row offer-gap and QPA-relative distributions; Phase 7 documents dispute-parent outcome rates. No final KPIs, additive financial total, dashboard, or public release have been produced. See [project status](docs/PROJECT_STATUS.md), [Phase 7 findings](docs/OUTCOME_FINDINGS.md), [validation report](docs/VALIDATION_REPORT.md), and the [decision log](docs/DECISION_LOG.md).
+Phases 0–8 are complete for the selected CMS portal snapshot. Official source files remain under ignored `data/raw/`; validated Phase 3 staging remains under ignored `data/interim/`, Phase 4 structural models under ignored `data/processed/`, and Phase 5–8 aggregate exports under ignored `reports/`. Phase 5 documents descriptive volume and line-item mix; Phase 6 documents per-row offer-gap and QPA-relative distributions; Phase 7 documents dispute-parent outcome rates; Phase 8 documents publisher throughput and duration/prioritization feasibility. No final KPIs, additive financial total, dashboard, or public release have been produced. See [project status](docs/PROJECT_STATUS.md), [Phase 8 findings](docs/OPERATIONS_FINDINGS.md), [validation report](docs/VALIDATION_REPORT.md), and the [decision log](docs/DECISION_LOG.md).
 
-For the next session, start with the [project plan and handover](docs/PROJECT_PLAN.md), [Phase 7 findings](docs/OUTCOME_FINDINGS.md), [KPI feasibility gate](docs/KPI_DEFINITIONS.md), and [validation report](docs/VALIDATION_REPORT.md). Phase 8 requires owner review and a separate request.
+For the next session, start with the [project plan and handover](docs/PROJECT_PLAN.md), [Phase 8 findings](docs/OPERATIONS_FINDINGS.md), [KPI feasibility gate](docs/KPI_DEFINITIONS.md), and [validation report](docs/VALIDATION_REPORT.md). Phase 9 requires owner review and a separate request.
 
 ## Planned scope
 

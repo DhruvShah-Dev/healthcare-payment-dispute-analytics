@@ -1,5 +1,24 @@
 # Validation report
 
+## Phase 8 operations and prioritization feasibility on 2026-12-10
+
+**Authority:** D-0022. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/operations_phase8_2026-12-10_v3.json`, three hashed SQL files, and two ignored CSVs under `reports/phase8_2026-12-10_v3/`. The v1 and v2 manifests and ignored exports are retained as preliminary evidence; v2 added explicit wrong-era duration-label accounting, and v3 limits duration exports to audit counts.
+
+| Check | Result and evidence |
+|---|---|
+| Build | `python -u -B -m src.operations_phase8 --model-manifest data/manifests/model_phase4_2026-12-09_v3.json --output-root reports/phase8_2026-12-10_v3 --manifest data/manifests/operations_phase8_2026-12-10_v3.json` **PASS**: 36 operations period/scope rows and 24 duration quarter/category rows. The builder checked publisher key coverage, unique source measures/scopes, model parent/line accounting, and parent linkage before export. |
+| Independent validator | `python -B -m src.validate_operations_phase8 --manifest data/manifests/operations_phase8_2026-12-10_v3.json` **PASS**: 36 publisher scopes, 24 duration scopes, 3,484,166 parents, 8,338,286 lines, 0 duration conflicts, 0 wrong-era labels, retained -41 gap. It checked input/SQL/output hashes, 108 publisher values with source IDs and rows, total/category overlap, ratio arithmetic, Phase 2 profile counts, and a separate direct Parquet duration aggregation. |
+| Fixtures and syntax | `python -B -m unittest tests.test_operations_phase8 -v` **2/2 PASS** for same-scope/zero-denominator throughput and consistent, missing, marked, mixed, conflicting, negative, fractional duration cases. `python -B -m unittest discover -s tests -q` **25/25 PASS**. `python -B -m py_compile src/operations_phase8.py src/validate_operations_phase8.py tests/test_operations_phase8.py` **PASS**. |
+| Documentation and Git scope | `git diff --check` and `git diff --exit-code -- codex.md` **PASS**; 100 relative Markdown links had 0 broken targets. `git status --short` shows only local Phase 8 code, SQL, tests, metadata manifests, findings, and documentation changes. Raw/interim/processed data and generated CSVs remain ignored. No commit or push was run. |
+
+**Gate verdict:** Phase 8 **PASS** for the approved descriptive throughput, duration feasibility audit, and priority-matrix feasibility verdict. Every modeled duration line is numeric and every parent is internally consistent in this snapshot, but 2023–24 and 2025 have different publisher definitions. No duration KPI, ranking, new closure-reason extraction, financial linkage, final KPI, dashboard, or publication was validated. The raw CMS files were not rehashed or reprofiled in this phase; the accepted Phase 4 inputs were hashed and independently queried. Historical source revisions, cross-quarter correction identity, QPA reliability, full 2025 CSV/XLSX cell equality, and the 41-record gap remain open. Owner review is the next gate before Phase 9.
+
+### D-0023 next-session handover recheck
+
+`python -B -m src.validate_operations_phase8 --manifest data/manifests/operations_phase8_2026-12-10_v3.json` **PASS** again for 36 publisher scopes, 24 duration scopes, 3,484,166 parents, 8,338,286 lines, 0 duration conflicts, and the retained -41 gap. `python -B -m unittest discover -s tests -q` **PASS: 25/25**; `python -B -m py_compile src/operations_phase8.py src/validate_operations_phase8.py tests/test_operations_phase8.py` **PASS**. A read-only documentation check found **103 relative Markdown links and 0 broken targets**. Both accepted v3 aggregate CSVs are present. A file-stat check found **39 raw files totaling 4,496,271,597 bytes**; it did not recompute their SHA-256 hashes.
+
+`git diff --check` and `git diff --exit-code -- codex.md` **PASS**. The review covered eight modified tracked files and ten new nonignored files; `git diff --cached --stat` was empty. `main` and `origin/main` both resolved to `052b4db44edee68da7c26ec7cc94c21984578ac9`. Raw/interim/processed files and generated reports remain ignored. No commit, push, Phase 9 work, or public publication occurred. The proposed Phase 9 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) are not an implementation authorization.
+
 ## Phase 7 descriptive dispute outcomes on 2026-12-10
 
 **Authority:** D-0019. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/outcomes_phase7_2026-12-10_v2.json` and five ignored aggregate CSVs under `reports/phase7_2026-12-10_v2/`. The preliminary v1 output is retained locally; v2's SQL and CSV hashes match v1.

@@ -1,9 +1,31 @@
 # Project status
 
 **As of:** 2026-12-10
-**Current phase:** Phase 7 descriptive dispute outcomes complete for the selected portal snapshot; owner review gate before Phase 8
+**Current phase:** Phase 8 operations and prioritization feasibility complete for the selected portal snapshot; owner review gate before Phase 9
 **Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–7, the six Phase 2 review choices, and private Git publication are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 8 has not been authorized.
+**Owner approvals:** Phases 0–8, the six Phase 2 review choices, and private Git publication through Phase 7 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 9 has not been authorized.
+
+## Current Phase 8 handover
+
+D-0022 authorized publisher counts and same-quarter throughput, a business-day duration feasibility audit, and a priority-matrix feasibility verdict. The accepted local evidence is `data/manifests/operations_phase8_2026-12-10_v3.json`, three SQL files under `sql/phase8/`, and two ignored CSVs under `reports/phase8_2026-12-10_v3/`. The v1 and v2 manifests and outputs remain preliminary audit evidence. [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md) states the definitions, observations, and limits. The independent validator passed 36 publisher period/scope rows and 24 duration quarter/category rows. It reconciled 3,484,166 parents and 8,338,286 lines, found 0 duration conflicts or wrong-era labels, and retained the -41 PUF/publisher determination gap. The full suite passed 25 tests; see [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+**Git state at this Phase 8 handover:** `main` and `origin/main` matched at `052b4db44edee68da7c26ec7cc94c21984578ac9` before Phase 8 edits. Phase 8 code, SQL, test, manifest, findings, and documentation are local uncommitted work; generated CSVs remain ignored. D-0021's Phase 7 private push is complete. No commit, push, public release, final KPI, additive financial total, duration KPI, ranking, or dashboard was made under D-0022. The older Phase 7 sections below retain their historical pre-push wording.
+
+**Next gate:** owner review of Phase 8 evidence and a separate Phase 9 plan. The dashboard proposal needs explicit decisions about which descriptive measures may be shown, final KPI labels and denominators, and how to represent unavailable duration and priority views. Historical source revisions, cross-quarter correction identity, QPA reliability, full 2025 CSV/XLSX cell equality, and the 41-record difference remain unresolved.
+
+### D-0023 next-session documentation and Git handover
+
+**Completed in this session:** D-0022 implemented a 36-row publisher period/scope ledger with same-quarter closure-to-initiation throughput, a 24-row dispute-parent duration coverage/consistency audit, and a documented feasibility verdict deferring a financial service/geography priority matrix. The source-aligned duration interpretation was clarified from the archived CMS general information: before 2025 the measure starts at certified IDR entity assignment; from 2025 Q1 it starts at dispute initiation. The accepted v3 export contains audit counts only. D-0023 authorizes this handover and Git review, not Phase 9 work.
+
+**Created:** `src/operations_phase8.py`, `src/validate_operations_phase8.py`, `tests/test_operations_phase8.py`, three `sql/phase8/*.sql` files, `docs/OPERATIONS_FINDINGS.md`, and `data/manifests/operations_phase8_2026-12-10_v1.json`, `_v2.json`, and `_v3.json`. The v1/v2 manifests and ignored exports are preliminary audit artifacts; v3 is accepted. Two aggregate CSVs per version remain local under ignored `reports/phase8_2026-12-10_v*/`. **Modified:** `README.md`; `docs/PROJECT_STATUS.md`, `DECISION_LOG.md`, `PROJECT_PLAN.md`, `DATA_DICTIONARY.md`, `DATA_QUALITY_REPORT.md`, `KPI_DEFINITIONS.md`, and `VALIDATION_REPORT.md`. `AGENTS.md`, `codex.md`, raw files, prior accepted manifests/SQL, and the accepted Phase 4 model inputs were not edited.
+
+**Verified evidence and assumptions:** The accepted v3 manifest hashes the three Phase 4 Parquet inputs, three SQL files, and two CSV outputs. Its independent validator passed all 36 publisher scopes and 24 duration scopes, 3,484,166 parents, 8,338,286 lines, 0 duration conflicts or wrong-era labels, and the retained -41 determination gap. All 25 tests and Phase 8 syntax checks passed. The selected portal-linked snapshot remains the input; published `total` overlaps category scopes; throughput is a period-flow ratio, not an initiated-cohort probability. The duration audit covers closed PUF determinations and establishes field/parent consistency, not cross-era comparability or a final metric. The financial priority matrix remains deferred because QPA/offers has no validated join to service/geography detail.
+
+**Git review:** Current `HEAD` and `origin/main` both resolve to `052b4db44edee68da7c26ec7cc94c21984578ac9`. `git diff --stat` covers eight modified tracked files; `git ls-files --others --exclude-standard` identifies ten new nonignored Phase 8 files that ordinary `git diff` omits. Raw, interim, processed, and report data remain ignored. `git diff --check` and `git diff --exit-code -- codex.md` passed. No commit or push was run. Check Git status again before any later publication action.
+
+**Unresolved and next step:** The source-specific reason for each of the 41 PUF/publisher differences, unlinked historical revisions, reused cross-quarter IDs, QPA reliability and monetary additivity, full 2025 CSV/XLSX cell equivalence, additional closure reasons, and final KPI/duration definitions remain open. Phase 8 did not rehash all raw files or reprofile source rows. Review [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md) and the proposed Phase 9 criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md); choose the dashboard scope and measure labels before authorizing implementation. The older Phase 7 handover below is historical.
+
+**Later Git authorization:** D-0024 separately authorizes committing and pushing the reviewed Phase 8 project scope directly to the existing private `main`. The uncommitted-state paragraphs above describe the D-0023 handover before that authorization. Check Git for the resulting commit and remote tip. D-0024 does not authorize Phase 9 or public release.
 
 ## Current Phase 7 handover
 

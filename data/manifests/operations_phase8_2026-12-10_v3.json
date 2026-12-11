@@ -1,0 +1,36 @@
+{
+  "rules_version": "phase8-v1",
+  "built_utc": "2026-12-11T01:05:57.032506+00:00",
+  "model_manifest": "data/manifests/model_phase4_2026-12-09_v3.json",
+  "model_manifest_sha256": "1db6df29de5ee9b514e82e506cf42f20865d6442b4e58f62e95b856f1715a5c0",
+  "inputs": {
+    "determination_line": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_line.parquet",
+      "sha256": "efcd8c364bad3753584f763a5837c3f1eb8194654a27bbbd40492303a729dc5a"
+    },
+    "determination_parent": {
+      "path": "data/processed/phase4_2026-12-09_v2/determination_parent.parquet",
+      "sha256": "1d8df76077ca0e2b48dec3bfbf7a564a0541e9e430b3d24d8d03e5a8a786c415"
+    },
+    "period_summary": {
+      "path": "data/processed/phase4_2026-12-09_v2/period_summary.parquet",
+      "sha256": "04a65e46a07da6647bda1f2e9fcaa83f30c41488d5b4f4d8c227165da83d0cdc"
+    }
+  },
+  "output_root": "reports/phase8_2026-12-10_v3",
+  "sql_sha256": {
+    "operations_period": "d12d7fb69d5cb2322a50198666098460a48e792cb05a603dd5083754fa4ff6e4",
+    "duration_parent_audit": "4391b32a371b8c2a95027352a9fc44645ef1f641c7dee5cc817b1a0ee3eab13f",
+    "duration_audit": "f6ddd700593f24373eae946456dfc4409544f19f62d1683147817e2048826166"
+  },
+  "output_sha256": {
+    "operations_period": "bafff102f425d645bafa35f711a5dd9b077be0ec2a2ffb0b71e039ca986b1e28",
+    "duration_audit": "a7741163ae9d6b10b96de99de5e67498ec42190c68c970ef58764a28b1462fbb"
+  },
+  "rows": {
+    "operations_period": 36,
+    "duration_audit": 24
+  },
+  "population_note": "Publisher quarter/scope counts; total overlaps categories. Duration audit uses period/category dispute parents.",
+  "interpretation": "Closure-to-initiation is period throughput, not a cohort resolution probability. Duration is a feasibility audit, not a KPI."
+}

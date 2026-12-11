@@ -1,5 +1,9 @@
 # Phase 2 KPI feasibility assessment
 
+## Phase 8 operational description; not final KPIs
+
+D-0022 approved an exploratory same-quarter closure-to-initiation **period throughput ratio** from the accepted publisher period-summary population. `operations_period.csv` has 36 quarter/scope rows, with initiations as the denominator and null reserved for a zero/missing denominator. This is not a cohort resolution probability or an approved final KPI. The Phase 8 duration audit found full numeric line coverage and consistent values within all 3,484,166 dispute parents, but the source's starting-event definition changes in 2025; no duration summary KPI or cross-era comparison was approved. The financial priority matrix is deferred because QPA/offers cannot be linked to service or geography detail. Additional closure reasons remain outside the accepted model. See [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md).
+
 ## Phase 7 descriptive outcome measure; not a final KPI
 
 D-0019 approved dispute-parent **period-observation** rates from the accepted service-detail model. One parent is `(period, tab, dispute_number)`. The provider and payer numerators are parents whose consistent `Payment Determination Outcome` is respectively `In Favor of Provider/Facility/AA Provider` or `In Favor of Plan/Issuer`; each divides by their sum. Split, missing/other, and inconsistent outcomes are excluded from that directional denominator and shown against all parents. Default decisions are included and separately stratified as yes/no/unknown or inconsistent. Cross-quarter reused IDs remain period observations. The 41-record published-count gap remains. The Phase 7 output is documented in [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md); a final KPI definition and publication remain pending owner review.
