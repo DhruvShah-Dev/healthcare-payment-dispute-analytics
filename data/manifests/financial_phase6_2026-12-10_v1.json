@@ -1,0 +1,37 @@
+{
+  "built_utc": "2026-12-10T23:37:22.531466+00:00",
+  "rules_version": "phase6-v1",
+  "model_manifest": "data/manifests/model_phase4_2026-12-09_v3.json",
+  "model_manifest_sha256": "1db6df29de5ee9b514e82e506cf42f20865d6442b4e58f62e95b856f1715a5c0",
+  "qpa_model_path": "data/processed/phase4_2026-12-09_v2/qpa_offers.parquet",
+  "qpa_model_sha256": "6c8c011bb8b82ec8a470ae63d1da90732e4a7b6ec817a4897858ac3fa8d6740c",
+  "output_root": "reports/phase6_2026-12-10_v1",
+  "sql_sha256": {
+    "eligibility": "9a1d7fccd121108359d28259f352a9cf5bea52bded03da73bbb18dd17cc1938c",
+    "diagnostics": "94473c17a47d219c757e39fc9925e1f9fcbb01be1823602bcae821d728ce5b65",
+    "markers": "ff5356b8463fb0b37caf3184f0cc2b49be52d9540f85ff71c0ed7dcdf25d19a4",
+    "distributions": "986a97caff363d013797414e16c1cf727411c4478a7e75420e5d06815a6cba11",
+    "sensitivity": "d00709810859a911030ff08e5e0ad08bdb19d4ea56379ef8c2aa1d12b1031426"
+  },
+  "output_sha256": {
+    "eligibility.csv": "2f96ef610e0ddc52f78ab21ac2d11d1bf44ae6825cff23a37d867b876356b690",
+    "diagnostics.csv": "143e31cc6246799288813baf33b7534729f96b1980f80c825d65e808ab1e22ef",
+    "markers.csv": "b546039d6a872b9c60bbf23aef934063d8d8db9d633f62777fdd92f9ae1a63aa",
+    "distributions.csv": "6a814b493fad711b5a971449cbca8d0b43567855b12673933eb9164955b896a6",
+    "sensitivity.csv": "c37fde35dbf96086d08a7b639086f68b25e059f7a8756f0622dd93e3b5230420"
+  },
+  "rows": {
+    "eligibility": 112,
+    "diagnostics": 42,
+    "markers": 524,
+    "distributions": 22,
+    "sensitivity": 30
+  },
+  "grain": "one independent QPA/offers source row; no service-detail join",
+  "primary_population": "published Single line items, 2023 Q3 through 2025 Q4",
+  "measures": [
+    "absolute provider-minus-plan offer gap, USD",
+    "prevailing offer divided by positive QPA, unitless"
+  ],
+  "release_status": "descriptive only; no additive dollars or final KPI"
+}

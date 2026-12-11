@@ -1,9 +1,33 @@
 # Project status
 
 **As of:** 2026-12-10
-**Current phase:** Phase 5 descriptive volume and mix exploration complete for the selected portal snapshot; owner review gate before Phase 6
+**Current phase:** Phase 6 per-row financial distributions complete for the selected portal snapshot; owner review gate before Phase 7
 **Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–5, the six Phase 2 review choices, and private Git publication under D-0012 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 6 has not been authorized.
+**Owner approvals:** Phases 0–6, the six Phase 2 review choices, and private Git publication are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 7 has not been authorized.
+
+## Current Phase 6 handover
+
+D-0016 authorized descriptive financial distributions from the independent QPA/offers model, with published `Single` rows from 2023 Q3 onward as the primary population. The accepted manifest is `data/manifests/financial_phase6_2026-12-10_v2.json`; its hashed SQL is under `sql/phase6/`, and six aggregate CSVs are under ignored `reports/phase6_2026-12-10_v2/`. The v1 manifest and ignored exports are retained as preliminary audit artifacts; v2 adds explicit quarter-level coverage. [`FINANCIAL_FINDINGS.md`](FINANCIAL_FINDINGS.md) records the measures, denominators, observations, QPA sensitivity, and limits.
+
+The independent validator passed accounting for all 8,338,286 QPA rows, the retained 1,641,118 Phase 3 candidate flags, 1,707,963 eligible offer-gap rows, 1,979,423 eligible prevailing-to-QPA rows, 22 distribution rows, marker-state partitions, output hashes, and direct source checks. All 22 fixture tests and Python syntax checks passed. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md). No additive total, final KPI, outcome rate, duration measure, Power BI report, or public release was made. QPA reliability and extreme recorded values remain material limitations.
+
+The working tree contains local, uncommitted Phase 6 code, SQL, manifest, test, findings, and documentation changes. No commit or push was authorized by D-0016. `data/raw/`, `data/interim/`, `data/processed/`, and `reports/` remain ignored. The accepted Phase 4 model and raw sources were not rewritten. **Next gate:** owner review of Phase 6 before a separately authorized Phase 7 outcome-analysis plan. Prior handover sections below are historical and retain their original gate language.
+
+## Next-session handover and Git review under D-0017
+
+**Created during Phase 6:** `src/financial_phase6.py`, `src/validate_financial_phase6.py`, `tests/test_financial_phase6.py`, six `sql/phase6/*.sql` queries, `docs/FINANCIAL_FINDINGS.md`, and `data/manifests/financial_phase6_2026-12-10_v1.json` and `_v2.json`. Generated aggregate CSVs under ignored `reports/phase6_2026-12-10_v1/` and `_v2/` remain local. The v1 export is preliminary; v2 is the accepted evidence with explicit coverage rows.
+
+**Modified during Phase 6 and this handover:** `README.md`; `docs/PROJECT_STATUS.md`, `DECISION_LOG.md`, `PROJECT_PLAN.md`, `DATA_QUALITY_REPORT.md`, `KPI_DEFINITIONS.md`, and `VALIDATION_REPORT.md`. The added Phase 6 quality section preserves the earlier phase audits. `AGENTS.md`, `codex.md`, accepted Phase 0–5 manifests and SQL, and raw source files were not intentionally modified.
+
+**Evidence and assumptions:** D-0016 approved only the independent QPA/offers Single-item descriptive population and two measure-specific distributions. The accepted v2 manifest hashes the Phase 4 QPA Parquet, six SQL queries, and six CSVs. The 2,312,486-row primary population, eligible counts, observed medians, extreme-value diagnostics, and QPA sensitivity are documented in [`FINANCIAL_FINDINGS.md`](FINANCIAL_FINDINGS.md). The selected portal-linked snapshot remains the input; cross-quarter source corrections are not classified, and QPA values are not individually certified as reliable. No additive total, final KPI, outcome rate, duration measure, statistical model, dashboard, or public result exists.
+
+**Git scope:** At the handover review, `main` and `origin/main` both resolved to `f462cf48551d358c9994788650e658858d026e42`. Tracked edits and all untracked Phase 6 files were reviewed; ordinary `git diff` omits the untracked files listed above. Raw, interim, processed, and report directories are ignored. The Phase 6 work remains local; no commit or push was performed. Check `git status` again before any later Git action.
+
+**Later publication authorization:** D-0018 separately authorizes committing and pushing the reviewed Phase 6 scope directly to the existing private `main`. The handover statement above describes the earlier D-0017 review. Verify the resulting commit, remote tip, and working-tree state in Git; D-0018 does not authorize Phase 7 or public release.
+
+**Handover verification:** The accepted Phase 6 validator passed again; all 22 tests, Phase 6 Python syntax checks, and `git diff --check` passed. `codex.md` has no Git diff. A read-only check found 79 relative Markdown links with 0 broken targets and 39 raw files totaling 4,496,271,597 bytes. This handover did not repeat the raw SHA-256 audit or source-row profiling. Exact commands and limits are in [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+
+**Unresolved and next gate:** QPA reliability, the very large recorded offer gap, whether monetary records can ever support non-overlapping sums, historical source revision completeness, full 2025 CSV/XLSX cell equality, reused cross-quarter identifiers, and the 41-record PUF/publisher difference remain open. Review the Phase 6 gate, then decide whether to approve a Phase 7 outcome-analysis plan. The proposed criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) require owner choices about grain, denominator, ambiguous outcomes, and correction counting before implementation. D-0017 authorizes this handover only.
 
 ## Current Phase 5 handover
 

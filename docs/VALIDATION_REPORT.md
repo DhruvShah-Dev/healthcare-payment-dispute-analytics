@@ -1,7 +1,24 @@
 # Validation report
 
+## Phase 6 financial distributions on 2026-12-10
+
+**Authority:** D-0016. **Input:** accepted Phase 4 `data/manifests/model_phase4_2026-12-09_v3.json`. **Accepted output:** `data/manifests/financial_phase6_2026-12-10_v2.json` and ignored CSVs in `reports/phase6_2026-12-10_v2/`. Preliminary v1 remains local for audit; v2 adds explicit coverage rows.
+
+| Check | Result and evidence |
+|---|---|
+| Versioned build | `python -u -B -m src.financial_phase6 --model-manifest data/manifests/model_phase4_2026-12-09_v3.json --output-root reports/phase6_2026-12-10_v2 --manifest data/manifests/financial_phase6_2026-12-10_v2.json` **PASS**: six hashed SQL queries and six aggregate CSVs. Existing paths are refused. |
+| Independent validator | `python -B -m src.validate_financial_phase6 --manifest data/manifests/financial_phase6_2026-12-10_v2.json` **PASS**: 8,338,286 source rows partitioned for each measure; 1,641,118 Phase 3 candidates; 1,707,963 eligible offer-gap rows; 1,979,423 eligible ratio rows; 22 coverage and 22 distribution rows. It checks source/model, SQL and export hashes; field-marker partitions; period/type row ledgers; eligible denominators and coverage fractions; QPA sensitivity bands; direct source counts for 2023 Q3 and 2025 Q4; and an independently queried overall gap median. |
+| Source diagnostics | All 8,338,286 QPA/offers rows scanned. The primary Single population is 2,312,486 rows. No negative provider/plan/prevailing offers were observed; 86 nonpositive QPAs, 10,651 positive QPAs below $1, and 54 QPAs above $1 million were counted across all rows. No row with three numeric offer amounts had a prevailing offer different from both submitted offers by more than one cent. These are source observations, not a publisher certification of validity. |
+| Fixture and syntax tests | `python -B -m unittest discover -s tests -v`: **22/22 PASS**, including a new synthetic fixture for separate denominators, zero offer inclusion, missing values, and type/period exclusions. `python -B -m py_compile src/financial_phase6.py src/validate_financial_phase6.py`: **PASS**. |
+
+**Gate verdict:** Phase 6 descriptive distributions **PASS** for the selected portal snapshot. The extreme recorded offer gaps and QPA-relative ratios remain in the primary distributions; sensitivity bands are separate diagnostics. No additive sum, final KPI, Phase 7 analysis, dashboard, or publication was run. The Phase 6 build did not rehash raw CMS files or reprofile raw source rows; it hashed and scanned the accepted Phase 4 QPA Parquet. Historical revision completeness, QPA reliability, and the unrelated 41-record service-detail/publisher gap remain unresolved. Owner review is the next gate.
+
+### D-0017 next-session handover recheck
+
+`python -B -m src.validate_financial_phase6 --manifest data/manifests/financial_phase6_2026-12-10_v2.json` **PASS** again for 8,338,286 QPA rows, 1,641,118 Phase 3 candidates, 1,707,963 gap-eligible rows, 1,979,423 ratio-eligible rows, and 22 distribution rows. `python -B -m unittest discover -s tests -q` **PASS: 22/22**; `python -B -m py_compile src/financial_phase6.py src/validate_financial_phase6.py` **PASS**. `git diff --check` and `git diff --exit-code -- codex.md` passed. A read-only documentation check found **79 relative links and 0 broken targets**. A file-stat check found **39 raw files totaling 4,496,271,597 bytes**; it did **not** recompute raw SHA-256 hashes or rescan source rows. The validator did verify the accepted Phase 4 QPA Parquet hash and all Phase 6 SQL/output hashes. `main` and `origin/main` matched at `f462cf48551d358c9994788650e658858d026e42`; all Phase 6 changes remain local. The Git review included untracked files, which ordinary `git diff` omits. No commit, push, Phase 7 execution, or external publication occurred.
+
 **As of:** 2026-12-10
-**Scope:** Historical sections record Phase 0/1 acquisition, Phase 2 profiling, Phase 3 staging, and Phase 4 modeling. The final section records Phase 5 descriptive validation. Final KPI implementation, financial/statistical analysis, and release validation are **NOT RUN**.
+**Scope:** The current Phase 6 gate is recorded above. Historical sections below record Phases 0–5. Final KPI implementation, additive financial totals, inferential analysis, and release validation are **NOT RUN**.
 
 ## Checks actually performed
 

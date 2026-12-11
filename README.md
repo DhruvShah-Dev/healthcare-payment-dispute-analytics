@@ -6,9 +6,9 @@ The [canonical project contract](codex.md) defines the business scope, analytica
 
 ## Current state
 
-Phases 0–5 are complete for the selected CMS portal snapshot. Official source files remain under ignored `data/raw/`; validated Phase 3 staging remains under ignored `data/interim/`, Phase 4 structural models under ignored `data/processed/`, and Phase 5 aggregate exports under ignored `reports/`. Phase 5 documents descriptive volume and line-item mix findings; no final KPIs, financial findings, dashboard, or public release have been produced. See [project status](docs/PROJECT_STATUS.md), [Phase 5 findings](docs/EDA_FINDINGS.md), [validation report](docs/VALIDATION_REPORT.md), and the [decision log](docs/DECISION_LOG.md).
+Phases 0–6 are complete for the selected CMS portal snapshot. Official source files remain under ignored `data/raw/`; validated Phase 3 staging remains under ignored `data/interim/`, Phase 4 structural models under ignored `data/processed/`, and Phase 5–6 aggregate exports under ignored `reports/`. Phase 5 documents descriptive volume and line-item mix; Phase 6 documents per-row offer-gap and QPA-relative distributions. No final KPIs, additive financial total, dashboard, or public release have been produced. See [project status](docs/PROJECT_STATUS.md), [Phase 6 findings](docs/FINANCIAL_FINDINGS.md), [validation report](docs/VALIDATION_REPORT.md), and the [decision log](docs/DECISION_LOG.md).
 
-For the next session, start with the [project plan and handover](docs/PROJECT_PLAN.md), [Phase 5 findings](docs/EDA_FINDINGS.md), [KPI feasibility gate](docs/KPI_DEFINITIONS.md), and [validation report](docs/VALIDATION_REPORT.md). Phase 6 requires owner review and a separate request.
+For the next session, start with the [project plan and handover](docs/PROJECT_PLAN.md), [Phase 6 findings](docs/FINANCIAL_FINDINGS.md), [KPI feasibility gate](docs/KPI_DEFINITIONS.md), and [validation report](docs/VALIDATION_REPORT.md). Phase 7 requires owner review and a separate request.
 
 ## Planned scope
 
