@@ -1,88 +1,45 @@
 # Healthcare Payment Disputes & Reimbursement Analytics
 
-**Federal Independent Dispute Resolution (IDR) analysis using official CMS public data.** This independent project studies reported dispute activity, observed service mix, payment determinations, and comparable reimbursement offers under the No Surprises Act. It is designed for payer reimbursement, claims operations, and healthcare business intelligence audiences.
+*An independent study of U.S. Federal Independent Dispute Resolution (IDR) data, 2023 Q1–2025 Q4.*
 
-**Focus:** Federal IDR · No Surprises Act · healthcare payment disputes · reimbursement analytics · CMS public use files · DuckDB · Python · SQL · Power BI · interactive dashboards
+**Data:** [CMS Federal IDR public use files and supplemental reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) · **Tools:** Python, DuckDB, SQL, Power BI, React
 
-> **Project status:** Descriptive analysis and local dashboards are available for owner review. Final KPI definitions, independent release validation, and public publication are separate pending decisions. The dashboards are not live CMS feeds.
+## Situation
 
-## What the project answers
+Out-of-network payment disputes create uncertainty for healthcare plans and providers. The No Surprises Act's Federal IDR process publishes records of payment determinations and separate reports of dispute activity, but those sources measure different populations. Treating every row as a dispute—or every selected offer as a payment—would produce misleading conclusions.
 
-- How have CMS-reported Federal IDR starts, closures, and payment determinations changed by quarter?
-- Which published service codes and categories account for observed PUF service lines?
-- How often do recorded determinations favor the provider or payer among decisions with a recognized side?
-- What are the distributions and coverage of comparable Single-item offer gaps and selected-offer-to-QPA ratios?
-- Which operational or financial questions cannot yet be answered defensibly from the published fields?
+## Task
 
-The analysis covers the selected **2023 Q1–2025 Q4** CMS portal snapshot. Publisher summary counts, PUF service-detail records, and the independent QPA/offers file are kept as separate populations. The [CMS Federal IDR reports portal](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) provides the public use files, supplemental tables, dictionary, and disclaimer; the exact selected files and retrieval evidence are in the [source register](docs/SOURCE_REGISTER.md).
+Build an evidence-based view of **where disputes occur, how recorded offers compare, and which side's offer is selected**. The analysis needed to be useful to reimbursement and claims teams while keeping counts, denominators, and monetary units defensible.
 
-## Verified scope at a glance
+## Action
 
-| Population | Selected-snapshot accounting | Interpretation |
-|---|---:|---|
-| Publisher-reported starts, 12 quarters | 4,702,403 | Sum of quarterly reported flows, not unique lifetime disputes |
-| Publisher-reported closures, 12 quarters | 4,482,968 | Closures can come from earlier initiation periods |
-| Publisher-reported payment determinations | 3,484,207 | Publisher-defined total |
-| PUF dispute-parent period observations | 3,484,166 | 41 fewer than the publisher total; the difference remains unresolved |
-| PUF service-detail lines | 8,338,286 | Item/service lines, not dispute counts |
+- Archived and verified the selected official CMS releases with source manifests and file hashes.
+- Modeled publisher period counts, PUF service-detail observations, and identifier-free QPA/offers records separately to prevent invalid joins and double counting.
+- Used SQL and DuckDB to calculate descriptive trends, recognized-side determination shares, Single-item offer distributions, and eligible-record coverage. Reconciled outputs before building a [Power BI report](powerbi/README.md) and an [interactive web dashboard](web-dashboard/README.md).
 
-These counts come from the accepted [Phase 5](docs/EDA_FINDINGS.md), [Phase 7](docs/OUTCOME_FINDINGS.md), and [Phase 8](docs/OPERATIONS_FINDINGS.md) analyses. They describe the selected reporting snapshot, not all healthcare claims or all out-of-network disputes. The [validation record](docs/VALIDATION_REPORT.md) documents the executed reconciliations.
+## Result
 
-## Explore the dashboards
-
-| Interface | What it contains | Local entry point |
-|---|---|---|
-| Interactive web dashboard | Four views for activity, service mix, outcomes, and reimbursement distributions; quarter, category, scope, and measure controls | [Web dashboard guide](web-dashboard/README.md) |
-| Power BI Desktop report | Five pages with publisher trends, service mix, reimbursement distributions, determination outcomes, and operational activity | [Power BI guide](powerbi/README.md) · [PBIP project](powerbi/HealthcareIDR/HealthcareIDR.pbip) |
-
-Both use accepted Phase 5–8 aggregate exports. They present **descriptive measures**, not approved final KPIs. Generated data and compiled web assets stay local, so a fresh clone needs the documented CMS acquisition and build steps before either dashboard can refresh. Neither interface is publicly hosted by this repository.
-
-## Analytical design
-
-1. **Acquire and verify:** archive official CMS bytes immutably; record source URLs, retrieval times, sizes, and SHA-256 hashes.
-2. **Profile and standardize:** document field availability, suppression markers, release changes, grain, and parsing rules.
-3. **Model without fan-out:** retain publisher period summaries, service-detail parent/line observations, and identifier-free QPA/offers records in separate structures.
-4. **Analyze with explicit denominators:** report observed counts, distributions, eligible-row coverage, and recognized-side outcome shares.
-5. **Validate and present:** reconcile accepted outputs to source manifests and test dashboard labels, filters, and population boundaries.
-
-The implemented local stack is **Python 3.11, DuckDB, Parquet, SQL, and Power BI Desktop**; the browser dashboard uses the Data app React runtime. PostgreSQL, dbt, statistical modeling, and a financial priority matrix remain proposals rather than implemented dependencies. The [grain contract](docs/DATA_GRAIN.md), [model contract](docs/MODEL_CONTRACT.md), [data dictionary](docs/DATA_DICTIONARY.md), and [KPI feasibility record](docs/KPI_DEFINITIONS.md) explain the distinctions behind each measure.
-
-## Reproduce the work
-
-1. Use Python 3.11 and install the pinned packages in [`requirements-profile.txt`](requirements-profile.txt).
-2. Follow the [source acquisition plan](docs/SOURCE_ACQUISITION_PLAN.md) and [source register](docs/SOURCE_REGISTER.md) to retrieve the selected official files. Raw files belong under ignored `data/raw/` and must retain their original bytes.
-3. Run the phase-specific commands in the [profiling](docs/PROFILE_RUNBOOK.md), [staging](docs/STAGING_RUNBOOK.md), and [model](docs/MODEL_RUNBOOK.md) runbooks. Use new versioned output paths; the builders protect accepted outputs from overwrite.
-4. Recreate or validate the descriptive exports with the commands in the [Phase 5](docs/EDA_FINDINGS.md), [Phase 6](docs/FINANCIAL_FINDINGS.md), [Phase 7](docs/OUTCOME_FINDINGS.md), and [Phase 8](docs/OPERATIONS_FINDINGS.md) findings files.
-5. Open the [Power BI](powerbi/README.md) or [web dashboard](web-dashboard/README.md) guide for local refresh and build details.
-
-Fixture and regression checks can be run from the repository root with:
-
-```powershell
-python -B -m unittest discover -s tests -q
-```
-
-The repository does not contain the large raw downloads, staged Parquet, processed models, generated report CSVs, or compiled dashboard. Their local paths are excluded by [`.gitignore`](.gitignore); accepted metadata manifests remain versioned under `data/manifests/`.
-
-## Repository map
-
-| Path | Purpose |
+| Observed result | Defined population |
 |---|---|
-| [`src/`](src/) and [`sql/`](sql/) | Reproducible acquisition, profiling, modeling, analysis, and validation logic |
-| [`tests/`](tests/) | Focused fixture and regression tests |
-| [`data/manifests/`](data/manifests/) | Versioned source, transformation, and accepted-output provenance |
-| [`docs/`](docs/) | Source definitions, methods, quality checks, findings, decisions, and status |
-| [`powerbi/`](powerbi/) | Local Power BI project and usage guide |
-| [`web-dashboard/`](web-dashboard/) | Interactive web dashboard source and local build guide |
-| `data/raw/`, `data/interim/`, `data/processed/`, `reports/` | Ignored local source and generated data |
+| **4,702,403** disputes started; **4,482,968** closed; **3,484,207** payment determinations | Sums of CMS-reported quarterly flows across 2023 Q1–2025 Q4; not unique lifetime disputes |
+| **85.76%** provider-favoring decisions | PUF dispute-parent period observations with a recognized provider or payer outcome; excludes split and missing/other outcomes |
+| **$763.59** pooled row-level median absolute submitted-offer gap | 1,707,963 eligible Single-item QPA/offers rows, 2023 Q3–2025 Q4; not an amount paid or insurer loss |
 
-## Interpretation and current limits
+The PUF contains **3,484,166** dispute-parent period observations, **41 fewer** than the published payment-determination total. That difference remains visible rather than being forced to match. The dashboards show descriptive evidence for investigation; they do not claim savings, causality, or final KPIs. See the [validation record](docs/VALIDATION_REPORT.md) and [findings](docs/EDA_FINDINGS.md) for the underlying queries and limits.
 
-Federal IDR is a specific administrative process, not a sample of all insurance claims. A selected offer is not an insurer loss; the qualifying payment amount (QPA) is a regulatory benchmark, not proof of an appropriate payment. Single, batched, and bundled monetary records cannot be pooled without verified comparability. The public QPA/offers rows have no validated identifier linking them to service-detail outcomes or geography, so this project does **not** calculate service-level financial exposure or a priority ranking.
+### Figures
 
-Historical source revisions, cross-quarter correction identity, QPA reliability, full 2025 CSV/XLSX cell equivalence, and the 41-record publisher/PUF difference remain open. The published duration field changes its starting event in 2025; no pooled duration KPI is presented. See [data quality](docs/DATA_QUALITY_REPORT.md), [operations findings](docs/OPERATIONS_FINDINGS.md), and [project status](docs/PROJECT_STATUS.md) for the current evidence and gates.
+![Quarterly Federal IDR starts, closures, and payment determinations in the interactive dashboard](docs/images/idr-activity.png)
 
-## Project governance
+*Figure 1. Publisher-reported quarterly activity. Closures may arise from disputes started in earlier periods.*
 
-This is an independent portfolio study, not a CMS or insurer product. The [canonical analytical contract](codex.md) sets scope and guardrails; the [decision log](docs/DECISION_LOG.md) records owner approvals. Revisions to final KPI definitions, source inclusion, statistical methods, and public release require separate review.
+![Provider share of recognized directional payment determinations by quarter](docs/images/idr-outcomes.png)
 
-**Suggested GitHub topics:** `healthcare-analytics`, `federal-idr`, `no-surprises-act`, `payment-disputes`, `reimbursement-analytics`, `cms-open-data`, `duckdb`, `power-bi`, `data-visualization`.
+*Figure 2. Observed provider share among recognized payer/provider outcomes. The screenshot shows emergency/non-emergency disputes and a 2025 Q4 headline.*
+
+![Single-item absolute submitted-offer gap and eligible-record coverage](docs/images/idr-reimbursement.png)
+
+*Figure 3. Single-item submitted-offer gaps. The headline is 2025 Q4; quarter medians use separate eligible rows and are not additive.*
+
+**Scope:** Federal IDR data do not cover all healthcare claims or all payment disputes. QPA/offers records have no validated identifier linking them to service-detail outcomes or geography, so no service-level financial exposure is estimated. Raw CMS downloads and generated datasets remain outside Git; the [source register](docs/SOURCE_REGISTER.md) and [project documentation](docs/PROJECT_STATUS.md) preserve provenance and open limitations.

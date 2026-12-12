@@ -1,5 +1,9 @@
 # Project status
 
+## STAR README and dashboard figures (2026-12-12)
+
+The owner requested a concise, paper-style root README using Situation, Task, Action, and Result without implementation-phase narration. `README.md` now centers the business question, method, three population-qualified observations, and limitations. Three screenshots captured from the existing local web dashboard were added under `docs/images/` for published activity, recognized-side outcomes, and Single-item offer gaps. No analytical calculation, source, raw file, dashboard code, or core methodology was changed. This was initially a local presentation edit; the owner subsequently authorized a scoped push to private `main` under D-0031. No deployment or public release was authorized.
+
 ## GitHub README and ignore audit (2026-12-12)
 
 The owner requested a complete professional README and a lean Git scope. The root `README.md` now documents the verified analytical scope, separate source populations, observed accounting, dashboard entry points, reproduction path, limitations, source links, and suggested GitHub topics. `.gitignore` now excludes the web dashboard's aggregate data snapshot, unused starter content helpers, local offline exports, Node dependencies, caches, coverage, and logs in addition to already ignored raw/processed/report data. The web dashboard snapshot builder records a stable app ID, so `web-dashboard/src/data.json` can be regenerated from the accepted CSVs after its hash checks. No tracked raw or generated report artifact was found in the Git audit; no tracked file was removed. Existing Power BI and Phase 10 work was left untouched. No commit, push, or public release was performed.
