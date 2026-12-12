@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "outcome_table",
+  "position": {
+    "x": 840,
+    "y": 216,
+    "z": 1,
+    "height": 276,
+    "width": 408,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutcomeRates"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "OutcomeRates.period",
+              "nativeQueryRef": "period",
+              "displayName": "Quarter"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutcomeRates"
+                    }
+                  },
+                  "Property": "Provider share of clear decisions"
+                }
+              },
+              "queryRef": "OutcomeRates.Provider share of clear decisions",
+              "nativeQueryRef": "Provider share of clear decisions"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

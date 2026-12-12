@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "provider_trend",
+  "position": {
+    "x": 32,
+    "y": 216,
+    "z": 1,
+    "height": 276,
+    "width": 780,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutcomeRates"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "OutcomeRates.period",
+              "nativeQueryRef": "period",
+              "displayName": "Quarter"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OutcomeRates"
+                    }
+                  },
+                  "Property": "Provider share of clear decisions"
+                }
+              },
+              "queryRef": "OutcomeRates.Provider share of clear decisions",
+              "nativeQueryRef": "Provider share of clear decisions"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#087E8B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

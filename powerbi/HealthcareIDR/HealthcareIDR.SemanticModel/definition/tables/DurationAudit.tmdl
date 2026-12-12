@@ -1,0 +1,57 @@
+table DurationAudit
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column expected_definition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: expected_definition
+
+	column parent_rows
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: parent_rows
+
+	column line_rows
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: line_rows
+
+	column consistent_numeric_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: consistent_numeric_parents
+
+	column conflicting_numeric_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: conflicting_numeric_parents
+
+	column wrong_definition_lines
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: wrong_definition_lines
+
+	measure 'Duration records checked' = SUM('DurationAudit'[parent_rows])
+		formatString: #,##0
+
+	measure 'Conflicting durations' = SUM('DurationAudit'[conflicting_numeric_parents])
+		formatString: #,##0
+
+	partition DurationAudit = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\duration_audit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"period", "category", "expected_definition", "parent_rows", "line_rows", "consistent_numeric_parents", "conflicting_numeric_parents", "wrong_definition_lines"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"expected_definition", type text}, {"parent_rows", Int64.Type}, {"line_rows", Int64.Type}, {"consistent_numeric_parents", Int64.Type}, {"conflicting_numeric_parents", Int64.Type}, {"wrong_definition_lines", Int64.Type}}, "en-US")
+			in
+			    Typed

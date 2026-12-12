@@ -1,0 +1,55 @@
+table PublisherTotal
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scope
+
+	column initiations
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: initiations
+
+	column closures
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: closures
+
+	column payment_determinations
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payment_determinations
+
+	column closure_to_initiation_throughput
+		dataType: double
+		summarizeBy: none
+		sourceColumn: closure_to_initiation_throughput
+		formatString: 0.0%
+
+	measure 'Disputes started' = SUM('PublisherTotal'[initiations])
+		formatString: #,##0
+
+	measure 'Disputes closed' = SUM('PublisherTotal'[closures])
+		formatString: #,##0
+
+	measure 'Payment decisions' = SUM('PublisherTotal'[payment_determinations])
+		formatString: #,##0
+
+	measure 'Closed / started' = DIVIDE([Disputes closed], [Disputes started])
+		formatString: 0.0%
+
+	partition PublisherTotal = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Filtered0 = Table.SelectRows(Promoted, each [scope] = "total"),
+			    Selected = Table.SelectColumns(Filtered0, {"period", "scope", "initiations", "closures", "payment_determinations", "closure_to_initiation_throughput"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"initiations", Int64.Type}, {"closures", Int64.Type}, {"payment_determinations", Int64.Type}, {"closure_to_initiation_throughput", type number}}, "en-US")
+			in
+			    Typed

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "category_table",
+  "position": {
+    "x": 570,
+    "y": 128,
+    "z": 1,
+    "height": 326,
+    "width": 678,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherCategory"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "PublisherCategory.period",
+              "nativeQueryRef": "period",
+              "displayName": "Quarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherCategory"
+                    }
+                  },
+                  "Property": "scope"
+                }
+              },
+              "queryRef": "PublisherCategory.scope",
+              "nativeQueryRef": "scope",
+              "displayName": "Dispute type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherCategory"
+                    }
+                  },
+                  "Property": "Category throughput"
+                }
+              },
+              "queryRef": "PublisherCategory.Category throughput",
+              "nativeQueryRef": "Category throughput",
+              "displayName": "Closed/start"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

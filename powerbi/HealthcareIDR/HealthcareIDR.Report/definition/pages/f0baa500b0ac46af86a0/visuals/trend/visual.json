@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "trend",
+  "position": {
+    "x": 32,
+    "y": 278,
+    "z": 1,
+    "height": 314,
+    "width": 1216,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherTotal"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "PublisherTotal.period",
+              "nativeQueryRef": "period"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherTotal"
+                    }
+                  },
+                  "Property": "Disputes started"
+                }
+              },
+              "queryRef": "PublisherTotal.Disputes started",
+              "nativeQueryRef": "Disputes started"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherTotal"
+                    }
+                  },
+                  "Property": "Disputes closed"
+                }
+              },
+              "queryRef": "PublisherTotal.Disputes closed",
+              "nativeQueryRef": "Disputes closed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PublisherTotal"
+                    }
+                  },
+                  "Property": "Payment decisions"
+                }
+              },
+              "queryRef": "PublisherTotal.Payment decisions",
+              "nativeQueryRef": "Payment decisions"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

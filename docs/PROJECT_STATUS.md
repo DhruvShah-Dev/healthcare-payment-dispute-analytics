@@ -1,11 +1,31 @@
 # Project status
 
-**As of:** 2026-12-10
-**Current phase:** Phase 8 operations and prioritization feasibility complete for the selected portal snapshot; owner review gate before Phase 9
-**Canonical contract:** [`codex.md`](../codex.md)  
-**Owner approvals:** Phases 0–8, the six Phase 2 review choices, and private Git publication through Phase 7 are recorded in [`DECISION_LOG.md`](DECISION_LOG.md). Phase 9 has not been authorized.
+## Phase 9 local Power BI implementation (2026-12-12)
 
-## Current Phase 8 handover
+**Current phase:** Phase 9 local report complete for owner review under D-0025 and D-0026. The accepted build is `data/manifests/powerbi_phase9_2026-12-12_v18.json`; v1-v17 are preliminary build/rendering iterations. The [PBIP](../powerbi/HealthcareIDR/HealthcareIDR.pbip) has five pages, 46 visuals, and nine disconnected import tables sourced from accepted Phase 5-8 aggregate CSVs. Page headings and table labels use plain language; compact cards, ranked bars, trend lines, and a restrained navy/teal/blue/amber palette support quick reading. These are descriptive measures, not final KPIs.
+
+`python -B -m src.validate_phase9_pbip` passed accepted source and artifact hashes, separate-population visual bindings, complete service-mix accounting, financial eligibility/coverage, outcome-rate arithmetic, and the retained 41-record gap. It reconciled 4,702,403 published starts, 4,482,968 closures, 3,484,207 payment decisions, 3,484,166 PUF parent observations, and 8,338,286 service lines. The PBIP structural validator found 0 errors and 0 warnings; 25 repository tests and the accepted Phase 8 validator also passed. A fresh cache-free Desktop copy refreshed and rendered all five pages. Selecting Air ambulance on the outcomes page changed 2023 Q1 provider share from 73.7% to 89.3%, while the fixed full-period default table stayed unchanged. Exact commands and evidence are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
+**Limits and next gate:** The first Desktop open needs Refresh now and Apply changes. Large tables scroll, and arbitrary empty filter combinations and accessibility were not independently exercised; those belong in Phase 10 release checks. The report has no final KPI, additive financial total, duration KPI, service/geography financial ranking, or cross-population join. At the D-0027 handover, no commit, push, public release, or Phase 10 work had occurred. `codex.md` and raw source files were not edited. Owner review of this local report is the next gate.
+
+### D-0027 next-session handover
+
+**Completed local scope:** The accepted v18 PBIP, `powerbi/README.md`, Phase 9 builder and independent validator under `src/`, and 18 Phase 9 manifests are present. Manifests v1-v17 document preliminary iterations; only v18 is the accepted build. The tracked documentation edits are `README.md`, `docs/DECISION_LOG.md`, `docs/KPI_DEFINITIONS.md`, `docs/PROJECT_PLAN.md`, `docs/PROJECT_STATUS.md`, and `docs/VALIDATION_REPORT.md`; this handover also updates `docs/DATA_QUALITY_REPORT.md`. Git reports 94 untracked nonignored files: 18 manifests, 74 files under `powerbi/` (including its README), and two Python files. Ordinary `git diff` excludes those untracked files. At this review, local `main` and `origin/main` both point to `5f7ee0e4a0adfc9c2b1369141fc1fb0f7a900b96`; Phase 9 remains uncommitted.
+
+**Verified boundary:** Accepted Phase 5-8 aggregate hashes, v18 PBIP hashes, displayed population alignment, the five-page Desktop render, and regression checks are recorded in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). No raw-source rehash or new source-quality certification was performed in Phase 9. The 41-record determination difference, QPA reliability, historical revision completeness, cross-quarter correction identity, and full 2025 CSV/XLSX cell equality remain unresolved. `DataRoot` is a local path that must be changed if the repository moves; ignored aggregate CSVs must be available for refresh.
+
+**Proposed next task, not started:** Obtain owner review of the local report and evidence. If approved separately, define a Phase 10 independent release-validation scope using the acceptance criteria in [PROJECT_PLAN.md](PROJECT_PLAN.md). Final KPI definitions, a duration measure, financial prioritization, and public publication remain separate owner decisions.
+
+**Later Git authorization:** D-0028 separately authorizes the reviewed Phase 9 project files to be committed and pushed directly to the existing private `main`. The uncommitted Git inventory above describes the D-0027 handover before that authorization; check Git for the resulting commit and remote tip. D-0028 does not authorize Phase 10, public release, or final KPI definitions.
+
+## Historical Phase 8 handover
+
+**As of:** 2026-12-10
+**At that handover:** Phase 8 operations and prioritization feasibility was complete for the selected portal snapshot; owner review preceded Phase 9.
+**Canonical contract:** [`codex.md`](../codex.md)  
+**At that handover:** Prior approvals through Phase 8 were recorded in `DECISION_LOG.md`; Phase 9 authorization came later under D-0025.
+
+## Historical Phase 8 handover
 
 D-0022 authorized publisher counts and same-quarter throughput, a business-day duration feasibility audit, and a priority-matrix feasibility verdict. The accepted local evidence is `data/manifests/operations_phase8_2026-12-10_v3.json`, three SQL files under `sql/phase8/`, and two ignored CSVs under `reports/phase8_2026-12-10_v3/`. The v1 and v2 manifests and outputs remain preliminary audit evidence. [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md) states the definitions, observations, and limits. The independent validator passed 36 publisher period/scope rows and 24 duration quarter/category rows. It reconciled 3,484,166 parents and 8,338,286 lines, found 0 duration conflicts or wrong-era labels, and retained the -41 PUF/publisher determination gap. The full suite passed 25 tests; see [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 
@@ -27,7 +47,7 @@ D-0022 authorized publisher counts and same-quarter throughput, a business-day d
 
 **Later Git authorization:** D-0024 separately authorizes committing and pushing the reviewed Phase 8 project scope directly to the existing private `main`. The uncommitted-state paragraphs above describe the D-0023 handover before that authorization. Check Git for the resulting commit and remote tip. D-0024 does not authorize Phase 9 or public release.
 
-## Current Phase 7 handover
+## Historical Phase 7 handover
 
 D-0019 authorized descriptive dispute-parent outcomes. The accepted manifest is `data/manifests/outcomes_phase7_2026-12-10_v2.json`; its hashed SQL is under `sql/phase7/`, with five ignored aggregate CSVs under `reports/phase7_2026-12-10_v2/`. The v1 export is retained as a preliminary audit artifact; v2 adds explicit builder parent-key and line-accounting checks and has identical SQL/CSV hashes. [`OUTCOME_FINDINGS.md`](OUTCOME_FINDINGS.md) documents the grain, denominator, observed counts, default strata, and limitations. The independent validator passed all 24 quarter/category populations, 3,484,166 parents, 8,338,286 source lines, 27 rate scopes, 0 outcome conflicts, 5 default-label conflicts, and the retained -41 published gap. The fixture and full test suite passed 23 tests. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 
@@ -49,7 +69,7 @@ The current local Phase 7 code, SQL, manifest, findings, and documentation are u
 
 **Later Git authorization:** D-0021 separately authorizes committing and pushing the reviewed Phase 7 project scope directly to the existing private `main`. The uncommitted-state paragraphs above describe the D-0020 handover before that authorization. Check Git for the final commit and remote tip. D-0021 does not authorize Phase 8 or public release.
 
-## Current Phase 6 handover
+## Historical Phase 6 handover
 
 D-0016 authorized descriptive financial distributions from the independent QPA/offers model, with published `Single` rows from 2023 Q3 onward as the primary population. The accepted manifest is `data/manifests/financial_phase6_2026-12-10_v2.json`; its hashed SQL is under `sql/phase6/`, and six aggregate CSVs are under ignored `reports/phase6_2026-12-10_v2/`. The v1 manifest and ignored exports are retained as preliminary audit artifacts; v2 adds explicit quarter-level coverage. [`FINANCIAL_FINDINGS.md`](FINANCIAL_FINDINGS.md) records the measures, denominators, observations, QPA sensitivity, and limits.
 
@@ -73,7 +93,7 @@ The working tree contains local, uncommitted Phase 6 code, SQL, manifest, test, 
 
 **Unresolved and next gate:** QPA reliability, the very large recorded offer gap, whether monetary records can ever support non-overlapping sums, historical source revision completeness, full 2025 CSV/XLSX cell equality, reused cross-quarter identifiers, and the 41-record PUF/publisher difference remain open. Review the Phase 6 gate, then decide whether to approve a Phase 7 outcome-analysis plan. The proposed criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) require owner choices about grain, denominator, ambiguous outcomes, and correction counting before implementation. D-0017 authorizes this handover only.
 
-## Current Phase 5 handover
+## Historical Phase 5 handover
 
 D-0013 authorized descriptive volume and mix exploration, with QPA/offers deferred. The accepted evidence is `data/manifests/eda_phase5_2026-12-10_v2.json`, versioned SQL under `sql/phase5/`, and ignored aggregate CSVs under `reports/phase5_2026-12-10_v2/`. The preliminary v1 export is retained locally; v2 adds output hashes and distinct recorded/other/missing bucket kinds. [`EDA_FINDINGS.md`](EDA_FINDINGS.md) states the questions, denominators, observations, and limits.
 
@@ -113,7 +133,7 @@ D-0012 authorized committing and pushing the reviewed project files. Initial com
 
 **Recommended next task:** Review the Phase 4 gate and proposed Phase 5 acceptance criteria in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Authorize a narrowly scoped exploratory-analysis task separately; do not silently finalize KPIs or financial totals. A public release remains a separate decision from the completed private push.
 
-## Current Phase 4 handover
+## Historical Phase 4 handover
 
 D-0010 authorized local DuckDB modeling. The accepted model manifest is `data/manifests/model_phase4_2026-12-09_v3.json`, with generated Parquet under ignored `data/processed/phase4_2026-12-09_v2/`. `python -u -B -m src.validate_model --manifest data/manifests/model_phase4_2026-12-09_v3.json` passed: 8,338,286 DLI lines, 3,484,166 quarter/tab dispute parents, 8,338,286 separate QPA/offers rows, 108 publisher measure/scope rows, 1,641,118 candidate-screen rows, and the retained -41 published-determination gap. An independent read-only calculation from the Phase 2 profile matched the model line and parent counts. `python -B -m unittest discover -s tests -v` passed 19 tests; Phase 4 Python syntax checks passed. See `MODEL_CONTRACT.md`, `MODEL_RUNBOOK.md`, and the Phase 4 section of `VALIDATION_REPORT.md`.
 

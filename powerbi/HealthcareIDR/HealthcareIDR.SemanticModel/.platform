@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HealthcareIDR"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4b5ed0d-ea37-4bd1-a524-4804b32e0564"
+  }
+}

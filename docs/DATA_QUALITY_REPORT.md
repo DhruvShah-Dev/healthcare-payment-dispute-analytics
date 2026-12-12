@@ -1,10 +1,16 @@
 # Phase 2 data-quality and feasibility audit
 
+## Phase 9 report data-quality boundary
+
+The accepted `data/manifests/powerbi_phase9_2026-12-12_v18.json` verifies four accepted Phase 5-8 source-manifest hashes, the aggregate CSV hashes, nine import-table row counts, and 73 PBIP artifact hashes. The nine report tables are disconnected so publisher periods, PUF service-detail parents/lines, and independent QPA/offers rows cannot be joined inside the report. The Phase 9 validator checks visual population bindings, service-line bucket accounting, financial eligibility/coverage, outcome arithmetic, publisher throughput, duration-era labels, and the retained -41 PUF/publisher determination difference. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
+These are report-lineage and calculation checks, not a fresh raw-source quality audit. Phase 9 did not rehash the 39 raw files, rescan source rows, prove full 2025 CSV/XLSX cell equality, resolve historical revision or cross-quarter correction identity, certify QPA reliability, or explain individual records in the 41-count difference. Ignored aggregate CSVs must remain available for a local Desktop refresh. The report's `DataRoot` parameter points to this checkout and needs updating if it moves.
+
 ## Phase 8 operations and duration audit
 
 The accepted `data/manifests/operations_phase8_2026-12-10_v3.json` reconciles 36 publisher period/scope rows to the Phase 4 108-row period summary. The 24-row duration audit accounts for all 8,338,286 detail lines and 3,484,166 dispute parents. All duration lines are numeric in the selected snapshot, with zero blank, marked, negative, or fractional values; all parents have one consistent numeric value and the expected period-era definition label. This establishes source-field coverage and parent consistency, **not** comparability across the 2025 definition break or an approved duration KPI. Preliminary v1 and v2 manifests are retained. The validator retained the 41-record PUF/publisher determination difference. See [`OPERATIONS_FINDINGS.md`](OPERATIONS_FINDINGS.md) and [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
 
-The current QPA/offers population still has no validated link to service/geography detail, so a financial priority matrix on those categories remains unsupported. Additional Table 5 closure reasons were not extracted. The Phase 7 sections below are historical; the current Phase 8 verdict is above.
+The QPA/offers population still has no validated link to service/geography detail, so a financial priority matrix on those categories remains unsupported. Additional Table 5 closure reasons were not extracted. The Phase 7 sections below are historical; the Phase 8 verdict is above.
 
 The archived CMS PUF General Information (`cms-b07d51fdb6d98c50`) explicitly says the pre-2025 duration began at certified IDR entity assignment, whereas 2025 Q1 onward begins at dispute initiation. The generic current-data-dictionary wording describes initiation-to-closure; it must not be applied retroactively to earlier quarters.
 

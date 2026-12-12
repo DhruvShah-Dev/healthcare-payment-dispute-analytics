@@ -1,0 +1,101 @@
+table OutcomeRates
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column all_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: all_parents
+
+	column provider_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: provider_parents
+
+	column payer_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payer_parents
+
+	column split_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: split_parents
+
+	column missing_or_other_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: missing_or_other_parents
+
+	column inconsistent_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: inconsistent_parents
+
+	column directional_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: directional_parents
+
+	column provider_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: provider_rate
+		formatString: 0.0%
+
+	column payer_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: payer_rate
+		formatString: 0.0%
+
+	column directional_coverage
+		dataType: double
+		summarizeBy: none
+		sourceColumn: directional_coverage
+		formatString: 0.0%
+
+	column split_share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: split_share
+		formatString: 0.0%
+
+	measure 'Provider parents' = SUM('OutcomeRates'[provider_parents])
+		formatString: #,##0
+
+	measure 'Payer parents' = SUM('OutcomeRates'[payer_parents])
+		formatString: #,##0
+
+	measure 'Directional parents' = SUM('OutcomeRates'[directional_parents])
+		formatString: #,##0
+
+	measure 'All parents' = SUM('OutcomeRates'[all_parents])
+		formatString: #,##0
+
+	measure 'Provider share of clear decisions' = DIVIDE([Provider parents], [Directional parents])
+		formatString: 0.0%
+
+	measure 'Directional coverage' = DIVIDE([Directional parents], [All parents])
+		formatString: 0.0%
+
+	partition OutcomeRates = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL_PERIODS"),
+			    Filtered1 = Table.SelectRows(Filtered0, each [category] <> "all_categories"),
+			    Selected = Table.SelectColumns(Filtered1, {"period", "category", "all_parents", "provider_parents", "payer_parents", "split_parents", "missing_or_other_parents", "inconsistent_parents", "directional_parents", "provider_rate", "payer_rate", "directional_coverage", "split_share"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"split_parents", Int64.Type}, {"missing_or_other_parents", Int64.Type}, {"inconsistent_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}, {"payer_rate", type number}, {"directional_coverage", type number}, {"split_share", type number}}, "en-US"),
+			    LabeledCategory = Table.TransformColumns(Typed, {{"category", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}})
+			in
+			    LabeledCategory

@@ -1,0 +1,50 @@
+table PUFPopulation
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column line_rows
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: line_rows
+
+	column parent_rows
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: parent_rows
+
+	column published_determinations
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: published_determinations
+
+	column puf_minus_published
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: puf_minus_published
+
+	measure 'PUF parents' = SUM('PUFPopulation'[parent_rows])
+		formatString: #,##0
+
+	measure 'PUF lines' = SUM('PUFPopulation'[line_rows])
+		formatString: #,##0
+
+	measure 'PUF publisher gap' = SUM('PUFPopulation'[puf_minus_published])
+		formatString: +#,##0;-#,##0;0
+
+	partition PUFPopulation = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase5_2026-12-10_v2\population.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"period", "category", "line_rows", "parent_rows", "published_determinations", "puf_minus_published"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"line_rows", Int64.Type}, {"parent_rows", Int64.Type}, {"published_determinations", Int64.Type}, {"puf_minus_published", Int64.Type}}, "en-US")
+			in
+			    Typed

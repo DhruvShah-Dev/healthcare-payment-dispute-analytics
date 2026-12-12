@@ -1,0 +1,68 @@
+table FinancialDistribution
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column metric
+		dataType: string
+		summarizeBy: none
+		sourceColumn: metric
+
+	column eligible_rows
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: eligible_rows
+
+	column minimum
+		dataType: double
+		summarizeBy: none
+		sourceColumn: minimum
+
+	column p25
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p25
+
+	column median
+		dataType: double
+		summarizeBy: none
+		sourceColumn: median
+
+	column p75
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p75
+
+	column p90
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p90
+
+	column p95
+		dataType: double
+		summarizeBy: none
+		sourceColumn: p95
+
+	column maximum
+		dataType: double
+		summarizeBy: none
+		sourceColumn: maximum
+
+	measure 'Quarter gap median USD' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "offer_gap_abs_usd"))
+		formatString: $#,##0.00
+
+	measure 'Quarter prevailing to QPA median' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "prevailing_to_qpa_ratio"))
+		formatString: 0.000
+
+	partition FinancialDistribution = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\distributions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL"),
+			    Selected = Table.SelectColumns(Filtered0, {"period", "metric", "eligible_rows", "minimum", "p25", "median", "p75", "p90", "p95", "maximum"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"eligible_rows", Int64.Type}, {"minimum", type number}, {"p25", type number}, {"median", type number}, {"p75", type number}, {"p90", type number}, {"p95", type number}, {"maximum", type number}}, "en-US")
+			in
+			    Typed

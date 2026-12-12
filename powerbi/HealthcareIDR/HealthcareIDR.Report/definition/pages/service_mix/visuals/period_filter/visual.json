@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "period_filter",
+  "position": {
+    "x": 32,
+    "y": 122,
+    "z": 1,
+    "height": 86,
+    "width": 270,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceMix"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "ServiceMix.period",
+              "nativeQueryRef": "period",
+              "displayName": "Quarter"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

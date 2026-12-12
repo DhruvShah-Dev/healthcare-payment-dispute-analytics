@@ -1,0 +1,45 @@
+table DefaultRatesAll
+	column default_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: default_status
+
+	column all_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: all_parents
+
+	column provider_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: provider_parents
+
+	column payer_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payer_parents
+
+	column directional_parents
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: directional_parents
+
+	column provider_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: provider_rate
+		formatString: 0.0%
+
+	partition DefaultRatesAll = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\default_rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Filtered0 = Table.SelectRows(Promoted, each [period] = "ALL_PERIODS"),
+			    Filtered1 = Table.SelectRows(Filtered0, each [category] = "all_categories"),
+			    Selected = Table.SelectColumns(Filtered1, {"default_status", "all_parents", "provider_parents", "payer_parents", "directional_parents", "provider_rate"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"default_status", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}}, "en-US"),
+			    LabeledStatus = Table.TransformColumns(Typed, {{"default_status", each if _ = "yes" then "Yes" else if _ = "no" then "No" else "Unknown / inconsistent", type text}})
+			in
+			    LabeledStatus

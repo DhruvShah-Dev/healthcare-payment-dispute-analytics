@@ -154,3 +154,17 @@ D-0022 subsequently approved a narrow subset of the proposal: the three accepted
 4. Validate all displayed totals, rates, filters, no-data states, and interactions against accepted SQL/CSV outputs with reproducible checks. Record report version, source hashes, commands or manual Power BI test steps, discrepancies, limitations, and an explicit Phase 9 gate verdict. Keep raw records and embedded sensitive extracts out of Git; stop before Phase 10 independent release validation or public publication.
 
 These are proposed exit checks for owner review. D-0023 authorizes a handover only; it does not approve a dashboard, final KPI, new source, or publication.
+
+## Phase 9 implementation and next gate
+
+D-0025 approved the descriptive five-page PBIP plan, using only accepted Phase 5-8 aggregate exports and no final KPI labels. D-0026 approved a plain-language design pass. `powerbi/HealthcareIDR/HealthcareIDR.pbip` now contains five pages, 46 visuals, and nine disconnected source tables. `data/manifests/powerbi_phase9_2026-12-12_v18.json` is the accepted local build; v1-v17 are preliminary iterations. The independent source/artifact validator and PBIP structural validator pass, and a fresh Power BI Desktop copy rendered all five pages. A category slicer was checked against the accepted outcome CSV. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for precise evidence and limits.
+
+**Next task:** Owner review of the Phase 9 report and evidence. A separate Phase 10 plan should specify independent visual, accessibility, filter/no-data, and source-to-display checks before any release. Final KPI definitions, duration metric, financial priority matrix, commit/push, and public publication remain separate decisions.
+
+### Proposed Phase 10 acceptance criteria — not authorized
+
+1. Freeze the reviewed v18 report, its four accepted source manifests, and its 73 PBIP artifact hashes as the validation baseline. Record any later report change as a new version and rerun the applicable checks.
+2. Independently reconcile each displayed number, denominator, period, category, unit, and eligible financial coverage to the accepted aggregate CSVs. Check publisher totals separately from PUF parents/lines and independent QPA/offers rows; retain the -41 determination difference and avoid adding overlapping `total` and category scopes.
+3. In a fresh Power BI Desktop copy, verify all five pages at practical display sizes, chart reading order, color contrast, labels/tooltips, keyboard and screen-reader behavior where supported, scrolling tables, filter interactions, and empty/no-data combinations. Record screenshots, tested states, discrepancies, and fixes. Recheck Refresh now and Apply changes after changing `DataRoot` on a moved copy.
+4. Rerun source/artifact, PBIP structure, Phase 8 regression, repository test, and Git safeguard checks. Confirm raw and generated aggregate datasets remain ignored and that no row-level data or unsupported cross-population relation entered the PBIP.
+5. Issue an explicit independent release-validation verdict with remaining limits and owner sign-off. These checks do not approve final KPIs, a duration KPI, additive financial totals, a priority matrix, private Git publication, or public release; each needs a separate decision.

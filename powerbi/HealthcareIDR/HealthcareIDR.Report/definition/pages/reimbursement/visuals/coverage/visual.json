@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "coverage",
+  "position": {
+    "x": 32,
+    "y": 476,
+    "z": 1,
+    "height": 154,
+    "width": 1216,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FinancialCoverage"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "FinancialCoverage.period",
+              "nativeQueryRef": "period",
+              "displayName": "Quarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FinancialCoverage"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "FinancialCoverage.metric",
+              "nativeQueryRef": "metric",
+              "displayName": "Measure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FinancialCoverage"
+                    }
+                  },
+                  "Property": "denominator_rows"
+                }
+              },
+              "queryRef": "FinancialCoverage.denominator_rows",
+              "nativeQueryRef": "denominator_rows",
+              "displayName": "Records reviewed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FinancialCoverage"
+                    }
+                  },
+                  "Property": "eligible_rows"
+                }
+              },
+              "queryRef": "FinancialCoverage.eligible_rows",
+              "nativeQueryRef": "eligible_rows",
+              "displayName": "Usable records"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FinancialCoverage"
+                    }
+                  },
+                  "Property": "coverage"
+                }
+              },
+              "queryRef": "FinancialCoverage.coverage",
+              "nativeQueryRef": "coverage",
+              "displayName": "Share usable"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

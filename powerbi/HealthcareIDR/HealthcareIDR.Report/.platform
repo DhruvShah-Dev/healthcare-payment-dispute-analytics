@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HealthcareIDR"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eca987d2-44a9-4129-b27c-b813aebc7501"
+  }
+}

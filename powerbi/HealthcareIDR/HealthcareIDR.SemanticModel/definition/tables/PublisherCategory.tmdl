@@ -1,0 +1,53 @@
+table PublisherCategory
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scope
+
+	column initiations
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: initiations
+
+	column closures
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: closures
+
+	column payment_determinations
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payment_determinations
+
+	column closure_to_initiation_throughput
+		dataType: double
+		summarizeBy: none
+		sourceColumn: closure_to_initiation_throughput
+		formatString: 0.0%
+
+	measure 'Category initiations' = SUM('PublisherCategory'[initiations])
+		formatString: #,##0
+
+	measure 'Category closures' = SUM('PublisherCategory'[closures])
+		formatString: #,##0
+
+	measure 'Category throughput' = DIVIDE([Category closures], [Category initiations])
+		formatString: 0.0%
+
+	partition PublisherCategory = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Filtered0 = Table.SelectRows(Promoted, each [scope] <> "total"),
+			    Selected = Table.SelectColumns(Filtered0, {"period", "scope", "initiations", "closures", "payment_determinations", "closure_to_initiation_throughput"}, MissingField.Error),
+			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"initiations", Int64.Type}, {"closures", Int64.Type}, {"payment_determinations", Int64.Type}, {"closure_to_initiation_throughput", type number}}, "en-US"),
+			    LabeledScope = Table.TransformColumns(Typed, {{"scope", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}})
+			in
+			    LabeledScope

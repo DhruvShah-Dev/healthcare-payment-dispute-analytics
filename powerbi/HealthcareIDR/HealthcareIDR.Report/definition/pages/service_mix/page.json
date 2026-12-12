@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "service_mix",
+  "displayName": "Observed service mix",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "bars_0",
+      "target": "period_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_0",
+      "target": "category_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_0",
+      "target": "other_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_0",
+      "target": "missing_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_0",
+      "target": "bars_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_0",
+      "target": "bars_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "period_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "category_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "other_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "missing_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "bars_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_1",
+      "target": "bars_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "period_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "category_filter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "other_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "missing_code",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "bars_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bars_2",
+      "target": "bars_1",
+      "type": "NoFilter"
+    }
+  ]
+}

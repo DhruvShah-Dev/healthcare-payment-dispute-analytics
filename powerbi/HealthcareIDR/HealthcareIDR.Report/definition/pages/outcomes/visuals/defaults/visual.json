@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "defaults",
+  "position": {
+    "x": 32,
+    "y": 540,
+    "z": 1,
+    "height": 160,
+    "width": 780,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DefaultRatesAll"
+                    }
+                  },
+                  "Property": "default_status"
+                }
+              },
+              "queryRef": "DefaultRatesAll.default_status",
+              "nativeQueryRef": "default_status",
+              "displayName": "Default status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DefaultRatesAll"
+                    }
+                  },
+                  "Property": "directional_parents"
+                }
+              },
+              "queryRef": "DefaultRatesAll.directional_parents",
+              "nativeQueryRef": "directional_parents",
+              "displayName": "Clear decisions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DefaultRatesAll"
+                    }
+                  },
+                  "Property": "provider_rate"
+                }
+              },
+              "queryRef": "DefaultRatesAll.provider_rate",
+              "nativeQueryRef": "provider_rate",
+              "displayName": "Provider share"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
