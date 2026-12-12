@@ -1,5 +1,17 @@
 # Project status
 
+## GitHub README and ignore audit (2026-12-12)
+
+The owner requested a complete professional README and a lean Git scope. The root `README.md` now documents the verified analytical scope, separate source populations, observed accounting, dashboard entry points, reproduction path, limitations, source links, and suggested GitHub topics. `.gitignore` now excludes the web dashboard's aggregate data snapshot, unused starter content helpers, local offline exports, Node dependencies, caches, coverage, and logs in addition to already ignored raw/processed/report data. The web dashboard snapshot builder records a stable app ID, so `web-dashboard/src/data.json` can be regenerated from the accepted CSVs after its hash checks. No tracked raw or generated report artifact was found in the Git audit; no tracked file was removed. Existing Power BI and Phase 10 work was left untouched. No commit, push, or public release was performed.
+
+## Local interactive web dashboard (2026-12-12)
+
+The owner requested an interactive dashboard outside Power BI with restrained text. A local four-view web dashboard now lives under [`web-dashboard/`](../web-dashboard/README.md), using only the accepted Phase 5–8 aggregate exports. It covers publisher activity, observed service codes, dispute-parent outcomes, and independent Single-item reimbursement distributions. It does not introduce final KPIs, a cross-population join, financial ranking, or publication. The snapshot builder verifies all five input CSV hashes against their accepted manifests. Existing Power BI and Phase 10 working-tree changes were left in place.
+
+**Verification:** The Data app split build passed. A local Chromium preview rendered all four views without page errors. Selecting Air ambulance changed 2025 Q4 starts to 11,617 and the outcome view to 94.3% provider share; selecting 2023 Q1 service mix showed 65,271 emergency/non-emergency lines. The reimbursement measure selector showed a 4.65× 2025 Q4 median selected-offer/QPA ratio. A 390px mobile preview had no horizontal page overflow. These are interaction checks of the local artifact, not Phase 10 independent release certification.
+
+**Limits:** The app is local and descriptive. The accepted source caveats and 41-record gap remain. Core methodology, `codex.md`, and raw files were not changed. No commit, push, or public release was made for this dashboard.
+
 ## Phase 9 local Power BI implementation (2026-12-12)
 
 **Current phase:** Phase 9 local report complete for owner review under D-0025 and D-0026. The accepted build is `data/manifests/powerbi_phase9_2026-12-12_v18.json`; v1-v17 are preliminary build/rendering iterations. The [PBIP](../powerbi/HealthcareIDR/HealthcareIDR.pbip) has five pages, 46 visuals, and nine disconnected import tables sourced from accepted Phase 5-8 aggregate CSVs. Page headings and table labels use plain language; compact cards, ranked bars, trend lines, and a restrained navy/teal/blue/amber palette support quick reading. These are descriptive measures, not final KPIs.
