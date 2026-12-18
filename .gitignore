@@ -57,3 +57,6 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# Generated standalone dashboard (derived CMS aggregates); rebuild with src.build_dashboard.
+/dashboard/index.html

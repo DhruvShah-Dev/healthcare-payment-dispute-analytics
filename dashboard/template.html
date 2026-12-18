@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal IDR Payment Disputes — Dashboard</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f5f7; --card:#fff; --ink:#191919; --ink2:#5b6470; --line:#e2e5ea; --grid:#eceef1;
+  --prov:#257de0; --payer:#f47230;
+  --init:#6a4ce2; --close:#6b7785; --det:#00b894;
+  --neutral:#2b3440; --muted:#7d8896;
+  --s1:#3d4a5a; --s2:#6b7a8c; --s3:#9aa7b6; --s4:#c6cfd9;
+  --warn:#b36b00; --warn-bg:#fff6e0; --warn-line:#f2c96b;
+  --shadow:0 1px 2px rgba(20,25,35,.05);
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --bg:#0f1114; --card:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#2c2f34; --grid:#25282c;
+  --prov:#338ced; --payer:#e76624; --init:#9887ef; --close:#9aa5b1; --det:#00a888;
+  --neutral:#d6dde5; --muted:#8b97a6;
+  --s1:#c6cfd9; --s2:#9aa7b6; --s3:#6b7a8c; --s4:#445063;
+  --warn:#fbb315; --warn-bg:#2a2210; --warn-line:#6b5516; --shadow:none;}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1114; --card:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#2c2f34; --grid:#25282c;
+  --prov:#338ced; --payer:#e76624; --init:#9887ef; --close:#9aa5b1; --det:#00a888;
+  --neutral:#d6dde5; --muted:#8b97a6;
+  --s1:#c6cfd9; --s2:#9aa7b6; --s3:#6b7a8c; --s4:#445063;
+  --warn:#fbb315; --warn-bg:#2a2210; --warn-line:#6b5516; --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 48px}
+header{padding:28px 0 16px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+h1{font-size:26px;line-height:1.2;margin:6px 0 8px;font-weight:700;letter-spacing:-.01em}
+.lede{max-width:880px;color:var(--ink2);margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.tab{border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+.tab:hover{background:var(--grid)} .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.seg{max-width:100%;overflow-x:auto;display:flex;background:var(--grid);border-radius:8px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--prov);outline-offset:2px}
+.scopeNote{font-size:12px;color:var(--ink2);margin:10px 0 0}
+h2.headline{font-size:20px;line-height:1.3;margin:22px 0 4px;font-weight:700;max-width:960px;letter-spacing:-.005em}
+.sub{color:var(--ink2);margin:0 0 16px}
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:1fr 1fr} .g21{grid-template-columns:2fr 1fr} .g12{grid-template-columns:1fr 2fr}
+@media(max-width:980px){.k4{grid-template-columns:1fr 1fr}.g2,.g21,.g12{grid-template-columns:1fr}}
+@media(max-width:520px){.k4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:14px;margin:0;font-weight:650}
+.card .csub{font-size:12px;color:var(--ink2);margin:2px 0 10px}
+.chead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tbtn{border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:11px;padding:2px 8px;border-radius:6px;cursor:pointer;flex:none}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kpi .lab{font-size:12px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.kpi .val{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .ks{font-size:12px;color:var(--ink2)}
+.kpi .def{font-size:11px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:11px -apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink2)}
+svg text.lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.callout{display:flex;gap:10px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:16px}
+.callout b{color:var(--warn)} .callout svg{width:16px;flex:none;margin-top:2px}
+.take{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:16px}
+@media(max-width:980px){.take{grid-template-columns:1fr}}
+.take div{border-left:3px solid var(--line);padding:2px 0 2px 12px;font-size:13px;color:var(--ink2)} .take b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap} th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600;position:sticky;top:0;background:var(--card)}
+.tw{max-height:300px;overflow:auto}
+.hb{display:grid;grid-template-columns:minmax(90px,190px) 1fr 56px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.hb .n{color:var(--ink);line-height:1.2} .hb .n small{color:var(--ink2);display:block;font-size:11px;line-height:1.2}
+.hb .t{background:var(--grid);border-radius:4px;height:14px;position:relative} .hb .f{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ref{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1.5px dashed var(--ink2)}
+.stack{display:flex;height:22px;gap:2px;border-radius:5px;overflow:hidden;margin:8px 0}
+.stack span{display:block;height:100%}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--bg);font-size:12px;padding:8px 10px;border-radius:8px;max-width:280px;display:none;line-height:1.4}
+#tip b{display:block;margin-bottom:2px} #tip .r{display:flex;justify-content:space-between;gap:16px} #tip .r span:last-child{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--grid);color:var(--ink2)}
+footer{margin-top:32px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:14px}
+.pop{width:100%} .pop td,.pop th{white-space:normal;text-align:left;vertical-align:top}
+ul.plain{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:13px} ul.plain li{margin:3px 0}
+.sr{position:absolute;left:-9999px}
+@media print{.bar{position:static}.tbtn,.ghost,.seg{display:none}section.panel{display:block!important;break-after:page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">CMS Federal Independent Dispute Resolution · 2023 Q1 – 2025 Q4</div>
+  <h1>Out-of-network payment disputes: how many, who wins, and how far apart the offers are</h1>
+  <p class="lede">Federal IDR is the arbitration step for out-of-network bills under the No Surprises Act. This dashboard shows where disputes concentrate, which side's offer is selected, and how submitted offers compare with the benchmark (QPA) — so reimbursement and claims teams know where to look first. Descriptive evidence only; not savings, causality or final KPIs.</p>
+</header>
+
+<div class="bar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="seg" id="scope" role="group" aria-label="Service category"></div>
+  <button class="ghost" id="theme" aria-label="Toggle dark mode">Theme</button>
+</div>
+<p class="scopeNote" id="scopeNote"></p>
+<main id="main"></main>
+<footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+</script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const nf = new Intl.NumberFormat("en-US");
+const n0 = v => v==null ? "—" : nf.format(Math.round(v));
+const cmp = v => { const a=Math.abs(v); return a>=1e6 ? (v/1e6).toFixed(a>=1e7?1:2)+"M" : a>=1e3 ? (v/1e3).toFixed(a>=1e5?0:1)+"K" : String(Math.round(v)); };
+const usd = v => v==null ? "—" : "$"+(v>=100 ? nf.format(Math.round(v)) : v.toFixed(2));
+const usdc = v => "$"+cmp(v);
+const pct = (v,d=1) => v==null ? "—" : (v*100).toFixed(d)+"%";
+const x_ = v => v.toFixed(v>=10 ? 1 : 2)+"×";
+const sum = a => a.reduce((x,y)=>x+y,0);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const P = D.periods;
+const SCOPES = {all:"All Federal IDR", emerg:"Emergency / non-emergency", air:"Air ambulance"};
+const SCOPE_KEY = {all:"total", emerg:"emergency_nonemergency", air:"air_ambulance"};
+const state = {tab:"overview", scope:"all"};
+{const h=new URLSearchParams(location.hash.slice(1)); if(h.get("tab"))state.tab=h.get("tab"); if(h.get("theme"))document.documentElement.dataset.theme=h.get("theme"); if(h.get("scope")&&["all","emerg","air"].includes(h.get("scope")))state.scope=h.get("scope");}
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))); const f=v/p; return (f<=1?1:f<=2?2:f<=3?3:f<=4?4:f<=5?5:f<=6?6:f<=8?8:10)*p; }
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, ev){
+  tip.innerHTML = html; tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY - h - 10;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y < 8) y = ev.clientY + 16;
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+const hideTip = () => tip.style.display = "none";
+const row = (k,v,c) => `<div class="r"><span>${c?`<i class="dot" style="background:${c};margin-right:6px"></i>`:""}${k}</span><span>${v}</span></div>`;
+
+/* ---------- SVG chart builders (return {html, bind(el)}) ---------- */
+const M = {l:46, r:12, t:10, b:26};
+function frame(w, h, labels, ymax, yfmt, opts={}) {
+  const r = opts.r ?? M.r, l = opts.l ?? M.l;
+  const iw = w - l - r, ih = h - M.t - M.b, n = labels.length;
+  const X = i => l + (i+.5)*iw/n, Y = v => M.t + ih - v/ymax*ih;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opts.aria||"chart")}">`;
+  const ticks = 5;
+  for (let k=0;k<=ticks;k++){ const v = ymax*k/ticks, y = Y(v);
+    s += `<line x1="${l}" x2="${w-r}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${l-6}" y="${y+4}" text-anchor="end">${yfmt(v)}</text>`; }
+  const every = n>8 ? (w<560?3:2) : 1;
+  labels.forEach((t,i)=>{ if((n-1-i)%every===0) s += `<text x="${X(i)}" y="${h-8}" text-anchor="middle">${t.replace(" ","\u00a0")}</text>`; });
+  return {s, X, Y, iw, ih, l, r, n, h, w};
+}
+function hitLayer(F, tipFn){
+  let s = `<line class="cross" y1="${M.t}" y2="${F.h-M.b}" stroke="var(--ink2)" stroke-width="1" style="display:none"/>`;
+  const bw = F.iw/F.n;
+  for (let i=0;i<F.n;i++) s += `<rect class="hit" data-i="${i}" x="${F.X(i)-bw/2}" y="${M.t}" width="${bw}" height="${F.ih}" fill="transparent"/>`;
+  return s;
+}
+function bind(el, F, tipFn){
+  const cross = el.querySelector(".cross");
+  el.querySelectorAll(".hit").forEach(r => {
+    r.addEventListener("mousemove", ev => { const i=+r.dataset.i; cross.setAttribute("x1",F.X(i)); cross.setAttribute("x2",F.X(i)); cross.style.display=""; showTip(tipFn(i), ev); });
+    r.addEventListener("mouseleave", ()=>{ cross.style.display="none"; hideTip(); });
+  });
+}
+function lineChart({w,h=290,labels,series,band,ref,yfmt=cmp,ymax,aria,tipFn,endLabels=true}){
+  const all = series.flatMap(s=>s.vals.filter(v=>v!=null)).concat(band? band.hi:[]);
+  const ym = ymax ?? niceMax(Math.max(...all)*1.05);
+  const F = frame(w,h,labels,ym,yfmt,{r: endLabels?96:12, aria});
+  let s = F.s;
+  if (band){ const up = band.hi.map((v,i)=>`${F.X(i)},${F.Y(v)}`), dn = band.lo.map((v,i)=>`${F.X(i)},${F.Y(v)}`).reverse();
+    s += `<polygon points="${up.concat(dn).join(" ")}" fill="${band.color}" opacity=".16"/>`; }
+  if (ref) s += `<line x1="${F.l}" x2="${F.w-F.r}" y1="${F.Y(ref.v)}" y2="${F.Y(ref.v)}" stroke="var(--ink2)" stroke-dasharray="4 4"/><text x="${F.l+4}" y="${F.Y(ref.v)-5}">${ref.label}</text>`;
+  const ends = [];
+  series.forEach(se => {
+    const pts = se.vals.map((v,i)=>v==null?null:`${F.X(i)},${F.Y(v)}`).filter(Boolean).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.width||2}" ${se.dash?`stroke-dasharray="${se.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last = se.vals.length-1; if (se.vals[last]!=null){ s += `<circle cx="${F.X(last)}" cy="${F.Y(se.vals[last])}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`; ends.push({y:F.Y(se.vals[last]), t:se.name, c:se.color}); }
+  });
+  if (endLabels){ ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<13) ends[i].y=ends[i-1].y+13;
+    ends.forEach(e=> s += `<text class="lab" x="${F.X(labels.length-1)+9}" y="${e.y+4}">${e.t}</text>`); }
+  s += hitLayer(F) + "</svg>";
+  return {html:s, bind:el=>bind(el,F,tipFn)};
+}
+function columnChart({w,h=290,labels,vals,colors,yfmt=cmp,aria,tipFn,ymin,ymax,ref}){
+  const hi = Math.max(0,...vals), lo = Math.min(0,...vals);
+  const top = niceMax(hi*1.08||1), bot = lo<0 ? -niceMax(-lo*1.08) : 0;
+  const F = {w,h}; const l=M.l, r=M.r, iw=w-l-r, ih=h-M.t-M.b, n=labels.length;
+  const X=i=>l+(i+.5)*iw/n, Y=v=>M.t+ih-(v-bot)/(top-bot)*ih;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(aria||"chart")}">`;
+  for (let k=0;k<=5;k++){ const v=bot+(top-bot)*k/5, y=Y(v); s+=`<line x1="${l}" x2="${w-r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${l-6}" y="${y+4}" text-anchor="end">${yfmt(v)}</text>`; }
+  const every = n>8 ? (w<560?3:2):1;
+  labels.forEach((t,i)=>{ if((n-1-i)%every===0) s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${t.replace(" ","\u00a0")}</text>`; });
+  const bw = Math.min(34, iw/n*.62);
+  vals.forEach((v,i)=>{ const y0=Y(0), y1=Y(v), y=Math.min(y0,y1), hh=Math.max(1,Math.abs(y1-y0));
+    s+=`<rect x="${X(i)-bw/2}" y="${y}" width="${bw}" height="${hh}" rx="3" fill="${colors[i]}"/>`; });
+  s+=`<line x1="${l}" x2="${w-r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink2)"/>`;
+  const FF={X,Y,iw,ih,n,h,w}; s+=hitLayer(FF)+"</svg>";
+  return {html:s, bind:el=>bind(el,FF,tipFn)};
+}
+function stackPct({w,h=290,labels,parts,aria,tipFn}){ // parts: [{name,color,vals(share 0..1)}] bottom→top
+  const F = frame(w,h,labels,1,v=>Math.round(v*100)+"%",{aria}); let s=F.s;
+  const bw = Math.min(40, F.iw/F.n*.66);
+  labels.forEach((_,i)=>{ let acc=0; parts.forEach(p=>{ const v=p.vals[i]; const y1=F.Y(acc+v), y0=F.Y(acc);
+    s+=`<rect x="${F.X(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1-1.5)}" fill="${p.color}"/>`; acc+=v; }); });
+  s+=`<line x1="${F.l}" x2="${F.w-F.r}" y1="${F.Y(.5)}" y2="${F.Y(.5)}" stroke="var(--card)" stroke-width="2"/><line x1="${F.l}" x2="${F.w-F.r}" y1="${F.Y(.5)}" y2="${F.Y(.5)}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
+  s+=`<text x="${F.l+3}" y="${F.Y(.5)-4}" class="lab" style="fill:var(--ink)">50% line</text>`;
+  s+=hitLayer(F)+"</svg>"; return {html:s, bind:el=>bind(el,F,tipFn)};
+}
+
+/* ---------- card + table toggle ---------- */
+function chartCard(parent, {title, sub, h, render, table, legend, note, cls=""}){
+  const c = document.createElement("div"); c.className = "card "+cls;
+  c.innerHTML = `<div class="chead"><div><h3>${title}</h3><div class="csub">${sub||""}</div></div>${table?`<button class="tbtn" aria-pressed="false">Table</button>`:""}</div><div class="viz"></div><div class="tbl tw" hidden></div>${legend?`<div class="legend">${legend}</div>`:""}${note?`<div class="csub" style="margin:8px 0 0">${note}</div>`:""}`;
+  parent.appendChild(c);
+  const viz = c.querySelector(".viz"), tb = c.querySelector(".tbl");
+  let last = 0;
+  const draw = () => { const w = Math.max(280, Math.floor(viz.clientWidth||c.clientWidth-36)); if (w===last) return; last=w; const r = render(w); viz.innerHTML = r.html; r.bind && r.bind(viz); };
+  draw(); new ResizeObserver(draw).observe(viz);
+  if (table){ tb.innerHTML = `<table><thead><tr>${table.cols.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${table.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const b = c.querySelector(".tbtn"); b.onclick = () => { const on = b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); tb.hidden=!on; viz.hidden=on; last=0; if(!on) draw(); }; }
+  return c;
+}
+function kpi(label, color, value, sub, def){
+  return `<div class="card kpi"><div class="lab">${color?`<i class="dot" style="background:${color}"></i>`:""}${label}</div><div class="val">${value}</div><div class="ks">${sub}</div><div class="def">${def}</div></div>`;
+}
+const callout = (html) => `<div class="callout"><svg viewBox="0 0 16 16" fill="none" stroke="var(--warn)" stroke-width="1.6"><path d="M8 1.8 15 14H1z" stroke-linejoin="round"/><path d="M8 6.5v3.4M8 11.8v.1" stroke-linecap="round"/></svg><div>${html}</div></div>`;
+function hbars(items, color, {scale, refAt, fmt}={}){ // items [name, value(share 0..1), count, hint]
+  const max = scale || Math.max(...items.map(i=>i[1]));
+  return items.map(i=>`<div class="hb" title="${esc(i[3]||i[0])}: ${n0(i[2])} lines"><div class="n">${i[0]}${i[3]?` <small>${i[3]}</small>`:""}</div><div class="t"><div class="f" style="width:${i[1]/max*100}%;background:${color}"></div>${refAt!=null?`<div class="ref" style="left:${refAt*100}%"></div>`:""}</div><div class="v">${fmt?fmt(i[1]):pct(i[1])}</div></div>`).join("");
+}
+
+/* ---------- derived series ---------- */
+const flow = () => D.flows[SCOPE_KEY[state.scope]];
+const oc = () => D.outcomes[state.scope];
+const provShare = a => a[1]/(a[1]+a[2]);
+const idx = p => P.indexOf(p);
+const firstOverBy = (arr, test) => arr.map((v,i)=>test(v)?P[i]:null).filter(Boolean);
+
+/* ---------- panels ---------- */
+const PANELS = {
+overview(m){
+  const f = flow(), ini = f.map(r=>r[0]), clo = f.map(r=>r[1]), det = f.map(r=>r[2]);
+  const o = oc().pooled, last = P.length-1;
+  const closeOver = firstOverBy(f, r=>r[1]>r[0]);
+  const share = f.map(r=>r[2]/r[1]);
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">Quarterly starts grew ${x_(ini[last]/ini[0])} from ${P[0]} to ${P[last]}, and about ${pct(o.provider_parents/(o.provider_parents+o.payer_parents),0)} of decided disputes went the provider's way.</h2>
+  <p class="sub">${SCOPES[state.scope]} · publisher-reported quarterly flows, plus PUF payment-determination outcomes.</p>
+  <div class="grid k4" id="k"></div>`);
+  $("#k").innerHTML =
+    kpi("Disputes started", "var(--init)", n0(sum(ini)), `Q4 2025: ${n0(ini[last])} · ${x_(ini[last]/ini[0])} vs 2023 Q1`, "Sum of 12 quarterly CMS counts. Not unique lifetime disputes.") +
+    kpi("Disputes closed", "var(--close)", n0(sum(clo)), `Q4 2025: ${n0(clo[last])}`, "Closures can come from disputes started in earlier quarters.") +
+    kpi("Payment determinations", "var(--det)", n0(sum(det)), `${pct(sum(det)/sum(clo),0)} of closures reached a determination`, "An arbitrator selected one party’s offer. Other closures are not determinations.") +
+    kpi("Provider share of decisions", "var(--prov)", pct(o.provider_parents/(o.provider_parents+o.payer_parents)), `Payer: ${pct(o.payer_parents/(o.provider_parents+o.payer_parents))} · n = ${n0(o.provider_parents+o.payer_parents)}`, "Dispute observations with a recognized provider or payer outcome; split decisions excluded.");
+  const g = document.createElement("div"); g.className="grid g21"; g.style.marginTop="16px"; m.appendChild(g);
+  chartCard(g, {title:"Quarterly dispute activity", sub:"Published counts per reporting quarter", legend:`<span><i style="background:var(--init)"></i>Started</span><span><i style="background:var(--close)"></i>Closed</span><span><i style="background:var(--det)"></i>Payment determination</span>`,
+    note:"Quarters are flows, not a cohort: a dispute started in one quarter is usually closed in a later one.",
+    render:w=>lineChart({w, labels:P, aria:"Quarterly starts, closures and determinations",
+      series:[{name:"Started",color:"var(--init)",vals:ini},{name:"Closed",color:"var(--close)",vals:clo},{name:"Determined",color:"var(--det)",vals:det}],
+      tipFn:i=>`<b>${P[i]}</b>`+row("Started",n0(ini[i]),"var(--init)")+row("Closed",n0(clo[i]),"var(--close)")+row("Determined",n0(det[i]),"var(--det)")}),
+    table:{cols:["Quarter","Started","Closed","Determined"], rows:P.map((p,i)=>[p,n0(ini[i]),n0(clo[i]),n0(det[i])])}});
+  chartCard(g, {title:"Share of closures ending in a payment determination", sub:"Determinations ÷ closures, same quarter", note:"The remainder closed without a determination; closure reasons (e.g. ineligible) were not extracted in this project phase.",
+    render:w=>lineChart({w, labels:P, ymax:1, yfmt:v=>Math.round(v*100)+"%", endLabels:false, aria:"Determination share of closures",
+      series:[{name:"Share",color:"var(--det)",vals:share}], tipFn:i=>`<b>${P[i]}</b>`+row("Determinations / closures",pct(share[i]),"var(--det)")+row("Determinations",n0(det[i]))+row("Closures",n0(clo[i]))}),
+    table:{cols:["Quarter","Determinations ÷ closures"], rows:P.map((p,i)=>[p,pct(share[i])])}});
+  m.insertAdjacentHTML("beforeend", `<div class="take">
+    <div><b>Closures caught up, then slipped</b>${closeOver.length?`Closed exceeded started in ${closeOver.length} quarters (${closeOver[0]} → ${closeOver[closeOver.length-1]}).`:"Closures never exceeded starts."} ${clo[last]<ini[last]?`In ${P[last]} starts again exceeded closures.`:""}</div>
+    <div><b>2023 Q3 → Q4 jump in starts</b>Starts rose from ${n0(f[2][0])} to ${n0(f[3][0])} in one quarter for ${SCOPES[state.scope]}. The data do not explain why; check CMS reporting notes before attributing it to real demand.</div>
+    <div><b>Determinations lag, then dominate</b>Only ${pct(det[0]/clo[0],0)} of closures in 2023 Q1 ended in a determination, vs ${pct(det[last]/clo[last],0)} in ${P[last]}.</div></div>`);
+},
+
+outcomes(m){
+  const o = oc(), q = o.q, pooled = o.pooled;
+  const ps = q.map(provShare), pa = ps.map(v=>1-v);
+  const dsrc = D.default_strata[state.scope] || {};
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">Providers' offers are selected in roughly ${pct(provShare([0,pooled.provider_parents,pooled.payer_parents]),0)} of decided disputes — ${pct(ps[ps.length-1],0)} in ${P[P.length-1]} vs ${pct(ps[0],0)} in ${P[0]}.</h2>
+  <p class="sub">${SCOPES[state.scope]} · share of provider vs payer selections, by determination quarter. Denominator: dispute observations with a recognized provider or payer outcome.</p><div class="grid k4" id="k"></div>`);
+  const dir = pooled.provider_parents+pooled.payer_parents;
+  $("#k").innerHTML =
+    kpi("Provider offer selected","var(--prov)",pct(pooled.provider_parents/dir),`${n0(pooled.provider_parents)} observations`,"Provider / facility / air-ambulance provider side.") +
+    kpi("Payer offer selected","var(--payer)",pct(pooled.payer_parents/dir),`${n0(pooled.payer_parents)} observations`,"Health plan / issuer side.") +
+    kpi("Split or other outcome",null,n0(pooled.split_parents+pooled.missing_or_other_parents),`${n0(pooled.split_parents)} split · ${n0(pooled.missing_or_other_parents)} missing/other`,"Excluded from the provider/payer share denominator.") +
+    kpi("Decisions with a clear winner",null,pct(pooled.directional_coverage,2),`${n0(dir)} of ${n0(pooled.all_parents)}`,"Coverage of the headline share. Rows are period observations, not unique disputes.");
+  const g = document.createElement("div"); g.className="grid g21"; g.style.marginTop="16px"; m.appendChild(g);
+  chartCard(g,{title:"Who wins, by quarter", h:380, sub:"Provider vs payer share of directional decisions", legend:`<span><i style="background:var(--prov)"></i>Provider selected</span><span><i style="background:var(--payer)"></i>Payer selected</span>`,
+    render:w=>stackPct({w,h:400,labels:P,aria:"Provider and payer share by quarter",
+      parts:[{name:"Provider",color:"var(--prov)",vals:ps},{name:"Payer",color:"var(--payer)",vals:pa}],
+      tipFn:i=>`<b>${P[i]}</b>`+row("Provider selected",pct(ps[i]),"var(--prov)")+row("Payer selected",pct(pa[i]),"var(--payer)")+row("Decisions (n)",n0(q[i][1]+q[i][2]))}),
+    table:{cols:["Quarter","Provider","Payer","Split","Missing/other","Provider share"], rows:P.map((p,i)=>[p,n0(q[i][1]),n0(q[i][2]),n0(q[i][3]),n0(q[i][4]),pct(ps[i])])}});
+  const right = document.createElement("div"); right.className="grid"; g.appendChild(right);
+  // default strata
+  const labels = {yes:"Default decision: yes", no:"Default decision: no", unknown_or_inconsistent:"Unknown / inconsistent"};
+  const items = ["yes","no","unknown_or_inconsistent"].filter(k=>dsrc[k]).map(k=>{ const [a,p,y]=dsrc[k]; return [labels[k], p/(p+y), p+y, `n = ${n0(p+y)} decisions`]; });
+  const dc = document.createElement("div"); dc.className="card";
+  dc.innerHTML = `<h3>Provider share by default-decision flag</h3><div class="csub">Dashed line = 50%. Strata differ in case mix; a gap is not proof of cause.</div>${hbars(items,"var(--prov)",{refAt:.5,scale:1})}`;
+  right.appendChild(dc);
+  // category comparison
+  chartCard(right,{title:"Provider share: the two categories", sub:"Always shown for both categories", legend:`<span><i style="background:var(--prov)"></i>Emergency / non-emergency</span><span><i style="background:var(--prov);opacity:.45"></i>Air ambulance</span>`,
+    render:w=>{const e=D.outcomes.emerg.q.map(provShare), a=D.outcomes.air.q.map(provShare);
+      return lineChart({w,h:250,labels:P,ymax:1,yfmt:v=>Math.round(v*100)+"%",endLabels:false,aria:"Provider share by category",
+        series:[{name:"Emergency / non-emergency",color:"var(--prov)",vals:e},{name:"Air ambulance",color:"var(--prov)",vals:a,dash:"5 4"}],
+        tipFn:i=>`<b>${P[i]}</b>`+row("Emergency / non-emergency",pct(e[i]))+row("Air ambulance",pct(a[i]))+row("Air-ambulance n",n0(D.outcomes.air.q[i][1]+D.outcomes.air.q[i][2]))});},
+    table:{cols:["Quarter","Emerg / non-emerg","Air ambulance"], rows:P.map((p,i)=>[p,pct(provShare(D.outcomes.emerg.q[i])),pct(provShare(D.outcomes.air.q[i]))])}});
+  m.insertAdjacentHTML("beforeend", callout(`<b>Read as observed outcomes, not payer loss.</b> A selected offer is not an amount paid, and case mix, service type and process rules differ by quarter. Early air-ambulance quarters rest on small counts (2023 Q1: ${n0(D.outcomes.air.q[0][1]+D.outcomes.air.q[0][2])}).`));
+},
+
+reimb(m){
+  const F = D.finance, p = F.periods, g = F.gap, r = F.ratio, ga = F.gap_all, ra = F.ratio_all, L = p.length-1;
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">The typical gap between the two submitted offers grew from ${usd(g[0].median)} to ${usd(g[L].median)} — ${x_(g[L].median/g[0].median)} — between ${p[0]} and ${p[L]}.</h2>
+  <p class="sub">Single-item QPA/offers records, 2023 Q3 – 2025 Q4. These records have no key linking them to service, geography or outcomes, so this tab ignores the category filter. The 2025 Q4 level is a median of independent records, not a total.</p><div class="grid k4" id="k"></div>`);
+  $("#k").innerHTML =
+    kpi("Median offer gap","var(--neutral)",usd(ga.median),`IQR ${usd(ga.p25)} – ${usd(ga.p75)} · P90 ${usd(ga.p90)}`,"|provider offer − payer offer| per record, USD. Not an amount paid.") +
+    kpi("Median offer ÷ QPA","var(--neutral)",x_(ra.median),`IQR ${x_(ra.p25)} – ${x_(ra.p75)} · P90 ${x_(ra.p90)}`,"Selected (prevailing) offer relative to the QPA benchmark. Not “overpayment”.") +
+    kpi("Records behind the gap",null,cmp(ga.eligible_rows),`${n0(ga.eligible_rows)} of 2,312,486 Single rows (${pct(ga.eligible_rows/2312486,0)})`,"Rows with both offers numeric and ≥ 0. Others are excluded, not zero-filled.") +
+    kpi("Records behind the ratio",null,cmp(ra.eligible_rows),`${n0(ra.eligible_rows)} (${pct(ra.eligible_rows/2312486,0)})`,"Rows with a numeric prevailing offer and QPA > 0.");
+  const grid = document.createElement("div"); grid.className="grid g2"; grid.style.marginTop="16px"; m.appendChild(grid);
+  const leg = `<span><i style="background:var(--neutral)"></i>Median</span><span><i style="background:var(--neutral);opacity:.25"></i>Middle 50% (P25–P75)</span><span><i style="background:none;border-top:2px dashed var(--neutral);height:0;width:12px;border-radius:0"></i>90th percentile</span>`;
+  const mk = (arr, fmt, name, unit) => w => lineChart({w,labels:p,yfmt:fmt,aria:name,endLabels:false,
+    band:{lo:arr.map(v=>v.p25),hi:arr.map(v=>v.p75),color:"var(--neutral)"},
+    series:[{name:"P90",color:"var(--neutral)",vals:arr.map(v=>v.p90),dash:"4 4",width:1.5},{name:"Median",color:"var(--neutral)",vals:arr.map(v=>v.median),width:2.5}],
+    tipFn:i=>`<b>${p[i]}</b>`+row("Median",unit(arr[i].median))+row("P25 – P75",unit(arr[i].p25)+" – "+unit(arr[i].p75))+row("P90",unit(arr[i].p90))+row("Records",n0(arr[i].eligible_rows))});
+  const tb = (arr, unit) => ({cols:["Quarter","Records","P25","Median","P75","P90"], rows:p.map((q,i)=>[q,n0(arr[i].eligible_rows),unit(arr[i].p25),unit(arr[i].median),unit(arr[i].p75),unit(arr[i].p90)])});
+  chartCard(grid,{title:"Absolute offer gap (USD)", sub:"Quarterly distribution of |provider offer − payer offer|", legend:leg, render:mk(g,usdc,"Offer gap",usd), table:tb(g,usd)});
+  chartCard(grid,{title:"Selected offer relative to QPA", sub:"Quarterly distribution of prevailing offer ÷ QPA", legend:leg, render:mk(r,v=>v.toFixed(0)+"×","Offer to QPA ratio",x_), table:tb(r,x_)});
+  const cg = document.createElement("div"); cg.className="grid g12"; cg.style.marginTop="16px"; m.appendChild(cg);
+  chartCard(cg,{title:"How much of each quarter is usable?", sub:"Eligible records ÷ Single-item records", legend:`<span><i style="background:var(--neutral)"></i>Offer gap</span><span><i style="background:var(--muted)"></i>Offer ÷ QPA</span>`,
+    render:w=>{const a=F.cov_gap.map(v=>v[0]/v[1]), b=F.cov_ratio.map(v=>v[0]/v[1]);
+      return lineChart({w,h:220,labels:p,ymax:1,yfmt:v=>Math.round(v*100)+"%",endLabels:false,aria:"Eligible record coverage",
+        series:[{name:"Gap",color:"var(--neutral)",vals:a},{name:"Ratio",color:"var(--muted)",vals:b,dash:"5 4"}],
+        tipFn:i=>`<b>${p[i]}</b>`+row("Offer gap",pct(a[i]))+row("Offer ÷ QPA",pct(b[i]))});},
+    table:{cols:["Quarter","Gap eligible","Gap total","Ratio eligible","Ratio total"], rows:p.map((q,i)=>[q,n0(F.cov_gap[i][0]),n0(F.cov_gap[i][1]),n0(F.cov_ratio[i][0]),n0(F.cov_ratio[i][1])])}});
+  const c = document.createElement("div"); c.className="card";
+  c.innerHTML = `<h3>Handle with care</h3><ul class="plain">
+   <li><b>Heavy right tail.</b> The upper quarter of gaps is several times the median, so medians and percentiles are shown, never averages or totals.</li>
+   <li><b>Extremes retained, not corrected.</b> The largest recorded gap is $750,006,148 (2024 Q3); plausibility is unverified. Some QPA values below $1 inflate the top of the ratio distribution.</li>
+   <li><b>Not additive.</b> Quarterly medians come from different record sets; do not sum them or multiply by volume to estimate dollar exposure.</li>
+   <li><b>Cause unknown.</b> The rise may reflect changes in service mix, offer levels or reporting; these records cannot separate them. Treat it as a prompt to investigate, not a finding about payer or provider behavior.</li></ul>`;
+  cg.appendChild(c);
+},
+
+mix(m){
+  const cats = state.scope==="all" ? ["emerg","air"] : [state.scope];
+  const CODE = {"99281":"ED visit, minimal","99282":"ED visit, low","99283":"ED visit, moderate","99284":"ED visit, mod-high","99285":"ED visit, high","99291":"Critical care, first 30–74 min","71045":"Chest X-ray, 1 view","71046":"Chest X-ray, 2 views","74177":"CT abdomen/pelvis w/ contrast","70450":"CT head w/o contrast","85025":"Complete blood count","77067":"Screening mammography","77063":"Screening breast tomosynthesis","A0430":"Fixed-wing air transport","A0431":"Rotary-wing air transport","A0435":"Fixed-wing air mileage","A0436":"Rotary-wing air mileage"};
+  const tot = cats.map(c=>D.mix[c].lines);
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">What the lines look like: ${cats.length===2?`emergency / non-emergency lines outnumber air-ambulance lines ${Math.round(D.mix.emerg.lines/D.mix.air.lines)} to 1, with entirely different code sets`:cats[0]==="emerg"?`the top three codes (emergency-department visit levels ${D.mix.emerg.codes.slice(0,3).map(c=>c[0]).join(", ")}) make up ${pct(sum(D.mix.emerg.codes.slice(0,3).map(c=>c[1]))/D.mix.emerg.lines,0)} of all lines`:`the top two codes (${D.mix.air.codes.slice(0,2).map(c=>c[0]).join(" and ")}) make up ${pct(sum(D.mix.air.codes.slice(0,2).map(c=>c[1]))/D.mix.air.lines,0)} of all lines`}.</h2>
+  <p class="sub">${cats.length===2?"Both categories shown separately — they have different code sets and are never pooled. ":""}Counts are <b>service lines</b> in the PUF, not disputes: one dispute can hold many lines (batched disputes). Shares use all lines in the category as the denominator.</p>`);
+  cats.forEach(c=>{
+    const d = D.mix[c], L = d.lines, name = SCOPES[c];
+    const sec = document.createElement("div"); sec.style.marginTop="12px"; m.appendChild(sec);
+    sec.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin:12px 0 8px"><h3 style="margin:0;font-size:15px">${name}</h3><span class="pill">${n0(L)} lines</span></div>`;
+    const g = document.createElement("div"); g.className="grid g2"; sec.appendChild(g);
+    const mkb = (title, sub, items, color) => { const card=document.createElement("div"); card.className="card"; card.innerHTML=`<h3>${title}</h3><div class="csub">${sub}</div>${hbars(items,color)}`; g.appendChild(card); };
+    mkb("Top 10 service codes","Share of lines; codes as published", d.codes.map(([k,v])=>[k,v/L,v,CODE[k]||""]), "var(--s2)");
+    const col = document.createElement("div"); col.className="grid"; g.appendChild(col);
+    const t = document.createElement("div"); t.className="card"; const shades=["--s1","--s2","--s3","--s4"];
+    t.innerHTML = `<h3>Line-item type</h3><div class="csub">Single = one item; Batched = grouped items; Bundled/Component = one bundled payment and its parts</div><div class="stack" role="img" aria-label="Line-item type shares">${d.types.map(([k,v],i)=>`<span title="${esc(k)}: ${pct(v/L)}" style="width:${v/L*100}%;background:var(${shades[i%4]})"></span>`).join("")}</div><div class="legend">${d.types.map(([k,v],i)=>`<span><i style="background:var(${shades[i%4]})"></i>${esc(k.replace(" Item or Service",""))} ${pct(v/L)}</span>`).join("")}</div>`;
+    col.appendChild(t);
+    const lc = document.createElement("div"); lc.className="card"; lc.innerHTML=`<h3>Top 10 service locations</h3><div class="csub">State of service; share of lines</div>${hbars(d.locations.map(([k,v])=>[k,v/L,v]),"var(--s2)")}`; col.appendChild(lc);
+  });
+  m.insertAdjacentHTML("beforeend", callout(`<b>Composition, not risk.</b> A large share of lines is workload, not proof of payer performance or state-level dispute rates (total claims are unknown). Missing or marked locations: 1.04% of emergency / non-emergency and 0.05% of air-ambulance lines. Code descriptions are shortened CPT/HCPCS labels added for readability; they are not in the CMS file.`));
+},
+
+ops(m){
+  const f = flow(), ini=f.map(r=>r[0]), clo=f.map(r=>r[1]);
+  const thr = f.map(r=>r[1]/r[0]), net = f.map(r=>r[0]-r[1]), L=P.length-1;
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">Closures have run ${thr.filter(v=>v>1).length>0?`above starts in ${thr.filter(v=>v>1).length} of ${P.length} quarters`:"below starts in every quarter"}, but ${P[L]} flipped back: ${n0(Math.abs(net[L]))} more disputes were ${net[L]>0?"started than closed":"closed than started"}.</h2>
+  <p class="sub">${SCOPES[state.scope]} · period throughput and a flow proxy. Neither is an official backlog nor a cohort resolution rate.</p>`);
+  const g = document.createElement("div"); g.className="grid g2"; m.appendChild(g);
+  chartCard(g,{title:"Throughput: closures ÷ starts, same quarter", sub:"Above the dashed line, closures outpaced new starts", note:"Can exceed 100% because closures include earlier cohorts.",
+    render:w=>lineChart({w,labels:P,endLabels:false,yfmt:v=>Math.round(v*100)+"%",ymax:Math.max(1.4,niceMax(Math.max(...thr)*1.05)),ref:{v:1,label:"100%"},aria:"Closure to initiation throughput",
+      series:[{name:"Throughput",color:"var(--close)",vals:thr}],tipFn:i=>`<b>${P[i]}</b>`+row("Closures ÷ starts",pct(thr[i],0))+row("Closed",n0(clo[i]))+row("Started",n0(ini[i]))}),
+    table:{cols:["Quarter","Started","Closed","Closed ÷ started"],rows:P.map((p,i)=>[p,n0(ini[i]),n0(clo[i]),pct(thr[i],0)])}});
+  chartCard(g,{title:"Net flow: started − closed", sub:"Flow proxy; positive = more disputes entered than left",
+    legend:`<span><i style="background:var(--init)"></i>More started than closed</span><span><i style="background:var(--close)"></i>More closed than started</span>`,
+    render:w=>columnChart({w,labels:P,vals:net,colors:net.map(v=>v>=0?"var(--init)":"var(--close)"),yfmt:cmp,aria:"Net flow by quarter",tipFn:i=>`<b>${P[i]}</b>`+row("Started − closed",(net[i]>0?"+":"")+n0(net[i]),net[i]>=0?"var(--init)":"var(--close)")}),
+    table:{cols:["Quarter","Started − closed"],rows:P.map((p,i)=>[p,(net[i]>0?"+":"")+n0(net[i])])}});
+  const gaps = D.gaps, tg = sum(gaps.map(r=>r[5])), bad = gaps.filter(r=>r[5]!==0);
+  const g2 = document.createElement("div"); g2.className="grid g2"; g2.style.marginTop="16px"; m.appendChild(g2);
+  const dq = document.createElement("div"); dq.className="card";
+  dq.innerHTML = `<h3>Data integrity: PUF records vs published determinations</h3><div class="csub">Dispute observations in the PUF minus CMS’s published count. Gaps are shown, not forced to zero.</div>
+    <div class="kpi"><div class="val">${tg}</div><div class="ks">net difference over ${gaps.length} quarter × category populations (${bad.length} with a non-zero gap; largest ${Math.min(...gaps.map(r=>r[5]))} in 2023 Q1 emergency / non-emergency)</div></div>
+    <div class="tw" style="margin-top:8px"><table><thead><tr><th>Quarter</th><th>Category</th><th>PUF</th><th>Published</th><th>Diff</th></tr></thead><tbody>${bad.map(r=>`<tr><td>${r[0]}</td><td>${r[1]==="air"?"Air ambulance":"Emerg / non-emerg"}</td><td>${n0(r[3])}</td><td>${n0(r[4])}</td><td>${r[5]}</td></tr>`).join("")}</tbody></table></div>`;
+  g2.appendChild(dq);
+  const du = document.createElement("div"); du.className="card"; const d=D.duration;
+  du.innerHTML = `<h3>Resolution time: available, but not yet summarized</h3><div class="csub">Every dispute observation has a numeric "length of time" value, but the field changed meaning.</div>
+    <div class="grid" style="gap:10px">
+    <div><span class="pill">2023–2024 PUFs</span> <b>${n0(d["2023_2024_definition"][0])}</b> observations — time from certified IDR entity <i>assignment</i> to closure</div>
+    <div><span class="pill">2025 PUFs</span> <b>${n0(d["2025_definition"][0])}</b> observations — time from dispute <i>initiation</i> to closure</div></div>
+    <p class="csub" style="margin-top:12px">The two periods must not be pooled into one trend. Durations also cover only closed determinations. A median/P90 duration view needs owner sign-off on population and wording first.</p>`;
+  g2.appendChild(du);
+},
+
+limits(m){
+  m.insertAdjacentHTML("beforeend", `<h2 class="headline">Three populations, three questions. Each is answered only by its own source.</h2>
+  <p class="sub">Central question: how can payers use historical Federal IDR data to understand reimbursement outcomes and decide which payment-dispute areas to investigate? These populations cannot be joined, so each number carries its own denominator.</p>
+  <div class="card"><table class="pop"><thead><tr><th>Population</th><th>Size</th><th>Answers</th><th>Cannot answer</th></tr></thead><tbody>
+   <tr><td><b>CMS publisher period counts</b><br>started, closed, determined per quarter</td><td>${n0(sum(D.flows.total.map(r=>r[0])))} started<br>${n0(sum(D.flows.total.map(r=>r[2])))} determinations</td><td>How much is happening and how fast it is processed</td><td>Unique disputes; cohort resolution; backlog</td></tr>
+   <tr><td><b>PUF service-detail lines → dispute observations</b></td><td>${n0(D.mix.emerg.lines+D.mix.air.lines)} lines<br>${n0(D.outcomes.all.pooled.all_parents)} observations</td><td>Which services and states appear; who wins</td><td>Dollar amounts; unique lifetime disputes</td></tr>
+   <tr><td><b>QPA / offers records</b> (Single-item, identifier-free)</td><td>2,312,486 rows<br>1,707,963 with usable gap</td><td>How far apart offers are; offers vs QPA</td><td>Which service, state or outcome a gap belongs to</td></tr></tbody></table></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Not supported by the data (and so not shown)</h3><ul class="plain">
+   <li>Dollar exposure by service or state — offers cannot be linked to service detail.</li>
+   <li>A volume × financial-gap priority matrix — deferred until a validated common population exists.</li>
+   <li>Savings, payer loss, or ‘overpayment’ — the selected offer is not an amount paid, and the QPA is a benchmark, not a fair price.</li>
+   <li>Causes of the 2023 Q4 jump or the rising offer gap — associations only.</li>
+   <li>Ranking any payer, provider or arbitration entity.</li></ul></div>
+   <div class="card"><h3>Where to investigate next (hypotheses)</h3><ul class="plain">
+   <li>High-volume emergency codes (99284, 99285, 99283) — largest share of lines and decisions.</li>
+   <li>Quarters where the provider share moved most (2023 Q1 → Q4) — test case mix against outcomes.</li>
+   <li>The rising offer gap and QPA ratio — check unit conventions and service mix before concluding.</li>
+   <li>Air ambulance — small but distinct: higher provider share and a separate code set.</li></ul></div></div>
+  <div class="card" style="margin-top:16px"><h3>Accepted source files (SHA-256 verified at build)</h3><div class="tw"><table><thead><tr><th>File</th><th>SHA-256 (first 16)</th></tr></thead><tbody>${Object.entries(D.sources).map(([k,v])=>`<tr><td>${k}</td><td>${v.slice(0,16)}…</td></tr>`).join("")}</tbody></table></div></div>`);
+}
+};
+
+/* ---------- shell ---------- */
+const TABS = [["overview","Overview"],["outcomes","Who wins"],["reimb","Offer gaps"],["mix","Service mix"],["ops","Operations"],["limits","Scope & limits"]];
+const SCOPED = {overview:true,outcomes:true,reimb:false,mix:true,ops:true,limits:false};
+function render(){
+  $("#tabs").innerHTML = TABS.map(([k,t])=>`<button class="tab" role="tab" aria-selected="${k===state.tab}" data-t="${k}">${t}</button>`).join("");
+  $("#scope").innerHTML = Object.entries(SCOPES).map(([k,t])=>`<button aria-pressed="${state.scope===k}" data-s="${k}" ${SCOPED[state.tab]?"":"disabled"}>${t}</button>`).join("");
+  $("#scopeNote").textContent = SCOPED[state.tab] ? "" : (state.tab==="reimb" ? "Category filter unavailable here: offer records carry no service or category identifier." : "");
+  const m = $("#main"); m.innerHTML = ""; PANELS[state.tab](m);
+  $("#foot").innerHTML = `Source: CMS Federal IDR public use files and supplemental tables, 2023 Q1 – 2025 Q4 (selected portal snapshot). Independent portfolio analysis, not commissioned by CMS or any insurer. Descriptive only: no causal claims, savings, or legal advice. Amounts nominal USD. See docs/KPI_DEFINITIONS.md and docs/VALIDATION_REPORT.md.`;
+}
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-t]"); if (t){ state.tab=t.dataset.t; hideTip(); render(); scrollTo(0,0); return; }
+  const s = e.target.closest("[data-s]"); if (s && !s.disabled){ state.scope=s.dataset.s; render(); }
+});
+$("#theme").onclick = () => { const d = document.documentElement; const dark = d.dataset.theme ? d.dataset.theme==="dark" : matchMedia("(prefers-color-scheme:dark)").matches; d.dataset.theme = dark?"light":"dark"; };
+render();
+</script>
+</body>
+</html>

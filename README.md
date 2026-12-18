@@ -2,7 +2,7 @@
 
 *An independent study of U.S. Federal Independent Dispute Resolution (IDR) data, 2023 Q1–2025 Q4.*
 
-**Data:** [CMS Federal IDR public use files and supplemental reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) · **Tools:** Python, DuckDB, SQL, Power BI, React
+**Data:** [CMS Federal IDR public use files and supplemental reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) · **Tools:** Python, DuckDB, SQL, Power BI, HTML/SVG
 
 ## Situation
 
@@ -16,7 +16,7 @@ Build an evidence-based view of **where disputes occur, how recorded offers comp
 
 - Archived and verified the selected official CMS releases with source manifests and file hashes.
 - Modeled publisher period counts, PUF service-detail observations, and identifier-free QPA/offers records separately to prevent invalid joins and double counting.
-- Used SQL and DuckDB to calculate descriptive trends, recognized-side determination shares, Single-item offer distributions, and eligible-record coverage. Reconciled outputs before building a [Power BI report](powerbi/README.md) and an [interactive web dashboard](web-dashboard/README.md).
+- Used SQL and DuckDB to calculate descriptive trends, recognized-side determination shares, Single-item offer distributions, and eligible-record coverage. Reconciled outputs before building a [Power BI report](powerbi/README.md) and a [standalone interactive dashboard](dashboard/README.md) that opens as a single HTML file.
 
 ## Result
 
@@ -28,18 +28,20 @@ Build an evidence-based view of **where disputes occur, how recorded offers comp
 
 The PUF contains **3,484,166** dispute-parent period observations, **41 fewer** than the published payment-determination total. That difference remains visible rather than being forced to match. The dashboards show descriptive evidence for investigation; they do not claim savings, causality, or final KPIs. See the [validation record](docs/VALIDATION_REPORT.md) and [findings](docs/EDA_FINDINGS.md) for the underlying queries and limits.
 
-### Figures
+### Dashboard
 
-![Quarterly Federal IDR starts, closures, and payment determinations in the interactive dashboard](docs/images/idr-activity.png)
+Six views — Overview, Who wins, Offer gaps, Service mix, Operations, Scope & limits — with a service-category filter, light/dark themes and a table view for every chart. Colour carries meaning only: provider is blue and payer is orange throughout; started/closed/determined use violet/grey/teal; caveats are amber; distribution and composition charts stay neutral. Build it with `python -B -m src.build_dashboard` (see [dashboard/README.md](dashboard/README.md)).
 
-*Figure 1. Publisher-reported quarterly activity. Closures may arise from disputes started in earlier periods.*
+![Overview: quarterly starts, closures and payment determinations, with the determination share of closures](docs/images/dashboard-overview.png)
 
-![Provider share of recognized directional payment determinations by quarter](docs/images/idr-outcomes.png)
+*Figure 1. Publisher-reported quarterly activity. Closures may arise from disputes started in earlier periods; totals are sums of quarterly flows, not unique disputes.*
 
-*Figure 2. Observed provider share among recognized payer/provider outcomes. The screenshot shows emergency/non-emergency disputes and a 2025 Q4 headline.*
+![Who wins: provider vs payer share of recognized directional payment determinations by quarter](docs/images/dashboard-outcomes.png)
 
-![Single-item absolute submitted-offer gap and eligible-record coverage](docs/images/idr-reimbursement.png)
+*Figure 2. Observed provider share among recognized payer/provider outcomes (85.8% pooled). Split and missing outcomes are excluded from the denominator and counted separately.*
 
-*Figure 3. Single-item submitted-offer gaps. The headline is 2025 Q4; quarter medians use separate eligible rows and are not additive.*
+![Offer gaps: quarterly distribution of the absolute submitted-offer gap and the selected offer relative to QPA](docs/images/dashboard-offer-gaps.png)
+
+*Figure 3. Single-item submitted-offer gaps and offer-to-QPA ratios, with coverage. Quarterly medians come from separate eligible rows and are not additive; this population cannot be split by service or state.*
 
 **Scope:** Federal IDR data do not cover all healthcare claims or all payment disputes. QPA/offers records have no validated identifier linking them to service-detail outcomes or geography, so no service-level financial exposure is estimated. Raw CMS downloads and generated datasets remain outside Git; the [source register](docs/SOURCE_REGISTER.md) and [project documentation](docs/PROJECT_STATUS.md) preserve provenance and open limitations.
