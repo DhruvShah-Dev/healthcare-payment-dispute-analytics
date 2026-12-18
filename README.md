@@ -1,8 +1,14 @@
 # Healthcare Payment Disputes & Reimbursement Analytics
 
-*An independent study of U.S. Federal Independent Dispute Resolution (IDR) data, 2023 Q1–2025 Q4.*
+> **An independent analysis of 4.7 million reported U.S. out-of-network payment dispute initiations under the No Surprises Act — who files, which side wins, and how far apart the offers are.** Python · DuckDB · SQL · Power BI · interactive HTML dashboard
 
-**Data:** [CMS Federal IDR public use files and supplemental reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) · **Tools:** Python, DuckDB, SQL, Power BI, HTML/SVG
+*Real CMS Federal Independent Dispute Resolution (IDR) data, 2023 Q1 – 2025 Q4. Descriptive evidence for investigation — not savings, causality, or legal advice.*
+
+**Who it's for:** payer reimbursement, claims-operations and financial-analytics teams; providers and revenue-cycle teams; regulatory analysts; anyone evaluating healthcare analytics work.
+
+**Start here:** see the [dashboard](#dashboard) screenshots · read the [findings](docs/EDA_FINDINGS.md) · browse the [Power BI report](powerbi/README.md) · check the [validation record](docs/VALIDATION_REPORT.md)
+
+**Data:** [CMS Federal IDR public use files and supplemental reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports)
 
 ## Situation
 
@@ -44,4 +50,43 @@ Six views — Overview, Who wins, Offer gaps, Service mix, Operations, Scope & l
 
 *Figure 3. Single-item submitted-offer gaps and offer-to-QPA ratios, with coverage. Quarterly medians come from separate eligible rows and are not additive; this population cannot be split by service or state.*
 
-**Scope:** Federal IDR data do not cover all healthcare claims or all payment disputes. QPA/offers records have no validated identifier linking them to service-detail outcomes or geography, so no service-level financial exposure is estimated. Raw CMS downloads and generated datasets remain outside Git; the [source register](docs/SOURCE_REGISTER.md) and [project documentation](docs/PROJECT_STATUS.md) preserve provenance and open limitations.
+## Explore the project
+
+| Deliverable | What it is | Where |
+|---|---|---|
+| **Interactive dashboard** | Six views with category filter, light/dark themes and a table view for every chart. One self-contained HTML file, built locally from the accepted aggregates (not committed). | [dashboard/](dashboard/README.md) |
+| **Power BI report** | Six-page PBIP over the same accepted aggregates (open in Power BI Desktop). | [powerbi/](powerbi/README.md) |
+| **Findings** | Volume and mix, financial distributions, outcomes, operations. | [EDA](docs/EDA_FINDINGS.md) · [Financial](docs/FINANCIAL_FINDINGS.md) · [Outcomes](docs/OUTCOME_FINDINGS.md) · [Operations](docs/OPERATIONS_FINDINGS.md) |
+| **Definitions & grain** | KPI contracts, data grain, dictionary, transformation rules. | [KPIs](docs/KPI_DEFINITIONS.md) · [Grain](docs/DATA_GRAIN.md) · [Dictionary](docs/DATA_DICTIONARY.md) |
+| **Provenance & QA** | Source register with file hashes, data-quality and validation reports, decision log. | [Sources](docs/SOURCE_REGISTER.md) · [Quality](docs/DATA_QUALITY_REPORT.md) · [Validation](docs/VALIDATION_REPORT.md) · [Decisions](docs/DECISION_LOG.md) |
+
+## How it was built
+
+```text
+CMS releases ──► acquire + hash ──► profile ──► stage (Parquet) ──► model (DuckDB/SQL)
+                                                                        │
+         dashboard · Power BI ◄── accepted aggregates ◄── Phase 5–8 analyses (SQL + validators)
+```
+
+| Folder | Contents |
+|---|---|
+| `src/` | Acquisition, profiling, staging, modelling, phase analyses, validators, dashboard builder |
+| `sql/` | Versioned queries for each phase (hashed in the manifests) |
+| `data/manifests/` | Source inventory, acquisition log and per-phase manifests with SHA-256 hashes |
+| `docs/` | Findings, definitions, quality and validation reports, decision log |
+| `dashboard/`, `powerbi/` | The two presentation layers |
+| `tests/` | `unittest` safety checks for acquisition, staging, modelling and phases 5–8 |
+
+**Reproduce.** Raw CMS downloads and generated datasets are not in Git. With Python 3.11 and `pip install -r requirements-profile.txt`, follow the runbooks in order — [profiling](docs/PROFILE_RUNBOOK.md), [staging](docs/STAGING_RUNBOOK.md), [modelling](docs/MODEL_RUNBOOK.md) — then the phase commands at the end of each findings document. Run the checks with `python -m unittest discover tests`; build the dashboard with `python -B -m src.build_dashboard`. Each builder refuses to overwrite earlier versioned outputs.
+
+## Limits worth knowing
+
+- Federal IDR data do not cover all healthcare claims or all payment disputes, and counts are sums of quarterly flows, not unique lifetime disputes.
+- QPA/offers records have no validated identifier linking them to service-detail outcomes or geography, so **no service-level financial exposure is estimated** and no volume × dollar priority matrix is shown.
+- A selected offer is not an amount paid; the QPA is a benchmark, not a fair price. The reported gaps are investigation prompts, not payer loss or overpayment.
+- The Federal IDR "length of time" field changed definition in 2025, so durations are not pooled.
+- Open items (41-record count gap, cross-quarter corrections, QPA reliability) are tracked in [PROJECT_STATUS](docs/PROJECT_STATUS.md).
+
+This is an independent portfolio study, not work commissioned by CMS or any insurer. Review CMS's [data disclaimer and user agreement](docs/SOURCE_REGISTER.md) before reusing the source data. No software license has been added yet; all rights reserved by the author until one is.
+
+**Keywords:** healthcare analytics · No Surprises Act · Independent Dispute Resolution (IDR) · out-of-network billing · qualifying payment amount (QPA) · reimbursement · payment disputes · CMS public use files · DuckDB · SQL · Power BI · data visualization · KPI definition · data validation

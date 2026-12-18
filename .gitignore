@@ -6,12 +6,6 @@
 /data/tmp/
 /reports/
 
-# Dashboard data snapshots contain derived CMS aggregates; regenerate locally.
-/web-dashboard/src/data.json
-/web-dashboard/src/content/shared/
-/data/manifests/web_dashboard_snapshot_*.json
-**/.data-app-offline/
-
 # Keep acquisition metadata under data/manifests/ versionable.
 
 # Credentials and local configuration.
