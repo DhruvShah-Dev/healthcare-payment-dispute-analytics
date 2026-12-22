@@ -1,4 +1,14 @@
-# Healthcare Payment Disputes & Reimbursement Analytics
+# Healthcare Cost Analytics: Payment Disputes & Readmissions
+
+This repository holds two CMS-data views of the same cost problem. The main project below analyses No Surprises Act payment disputes. The [readmissions view](lenses/readmissions/README.md) analyses Medicare hospital readmission penalties. A [state-level link](docs/STATE_LINK_READMISSIONS_DISPUTES.md) compares the two.
+
+| View | Question | Start here |
+|---|---|---|
+| **Payment disputes** (main project, this page) | Who files, which side wins, how far apart are the offers? | [Dashboard](#dashboard) |
+| **Hospital readmissions** | Which hospitals, conditions and markets offer the most room to cut 30-day readmissions? | [lenses/readmissions](lenses/readmissions/README.md) |
+| **Cross-view link** | Do states with more disputes also have worse readmission performance? | [State link](docs/STATE_LINK_READMISSIONS_DISPUTES.md) |
+
+## Payment Disputes & Reimbursement Analytics
 
 > **An independent analysis of 4.7 million reported U.S. out-of-network payment dispute initiations under the No Surprises Act — who files, which side wins, and how far apart the offers are.** Python · DuckDB · SQL · Power BI · interactive HTML dashboard
 
@@ -50,6 +60,12 @@ Six views — Overview, Who wins, Offer gaps, Service mix, Operations, Scope & l
 
 *Figure 3. Single-item submitted-offer gaps and offer-to-QPA ratios, with coverage. Quarterly medians come from separate eligible rows and are not additive; this population cannot be split by service or state.*
 
+## Companion view: hospital readmissions
+
+The CMS Hospital Readmissions Reduction Program analysis lives in [lenses/readmissions](lenses/readmissions/README.md) (Streamlit app, Excel workbook, SQL layer, statistical report). The two datasets cannot be joined by hospital, because disputes carry NPIs and readmissions carry CMS Certification Numbers with no crosswalk. They can be compared by state: across 51 states, dispute volume per hospital and mean excess readmission ratio have a Spearman rho of about 0.53. That is an ecological screen, not a causal finding; see [the note](docs/STATE_LINK_READMISSIONS_DISPUTES.md).
+
+![State-level scatter of readmission performance and dispute volume](docs/images/state_link_readmissions_disputes.png)
+
 ## Explore the project
 
 | Deliverable | What it is | Where |
@@ -86,6 +102,7 @@ CMS releases ──► acquire + hash ──► profile ──► stage (Parquet
 - A selected offer is not an amount paid; the QPA is a benchmark, not a fair price. The reported gaps are investigation prompts, not payer loss or overpayment.
 - The Federal IDR "length of time" field changed definition in 2025, so durations are not pooled.
 - Open items (41-record count gap, cross-quarter corrections, QPA reliability) are tracked in [PROJECT_STATUS](docs/PROJECT_STATUS.md).
+- **Procedure codes.** The service codes come from the CMS file. Four are HCPCS Level II (A0430, A0431, A0435, A0436; public domain) and thirteen are CPT codes. The dashboard's code labels are plain-language descriptions written for this project, not official CPT descriptors. CPT® is a registered trademark of the American Medical Association.
 
 This is an independent portfolio study, not work commissioned by CMS or any insurer. Review CMS's [data disclaimer and user agreement](docs/SOURCE_REGISTER.md) before reusing the source data. No software license has been added yet; all rights reserved by the author until one is.
 
