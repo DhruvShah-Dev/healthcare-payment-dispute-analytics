@@ -1,12 +1,21 @@
-# Healthcare Cost Analytics: Payment Disputes & Readmissions
+# Healthcare Cost Analytics
 
-This repository holds two CMS-data views of the same cost problem. The main project below analyses No Surprises Act payment disputes. The [readmissions view](lenses/readmissions/README.md) analyses Medicare hospital readmission penalties. A [state-level link](docs/STATE_LINK_READMISSIONS_DISPUTES.md) compares the two.
+This repository holds a main project on No Surprises Act payment disputes and a set of independent lenses on U.S. healthcare cost, quality and access, each built from official public data. Every lens has its own README, hashed source manifest, SQL models, generated findings and tests. The first lens, [readmissions](lenses/readmissions/README.md), is linked to the main project by a [state-level comparison](docs/STATE_LINK_READMISSIONS_DISPUTES.md).
 
 | View | Question | Start here |
 |---|---|---|
 | **Payment disputes** (main project, this page) | Who files, which side wins, how far apart are the offers? | [Dashboard](#dashboard) |
 | **Hospital readmissions** | Which hospitals, conditions and markets offer the most room to cut 30-day readmissions? | [lenses/readmissions](lenses/readmissions/README.md) |
+| **Part D drug spending** | Where does Medicare drug spending concentrate, and how big is the brand-vs-generic price gap? | [lenses/part_d_spending](lenses/part_d_spending/README.md) |
+| **Nursing home quality** | Do staffing, ownership and chain affiliation line up with inspection results and fines? | [lenses/nursing_home_quality](lenses/nursing_home_quality/README.md) |
+| **Hospital charge variation** | How far do hospital list prices vary for the same care, versus what Medicare pays? | [lenses/hospital_charge_variation](lenses/hospital_charge_variation/README.md) |
+| **Industry payments and prescribing** | Do clinicians who receive industry payments prescribe more brand drugs? | [lenses/open_payments_prescribing](lenses/open_payments_prescribing/README.md) |
+| **Access gaps** | Where do high disease burden and primary-care shortage designations overlap? | [lenses/access_gaps](lenses/access_gaps/README.md) |
+| **FDA adverse event signals** | Which adverse events are disproportionately reported for the top Part D drugs? | [lenses/faers_safety_signals](lenses/faers_safety_signals/README.md) |
+| **Medicare Advantage stars** | How are plans rated, who holds the enrollment, and do higher-rated contracts grow faster? | [lenses/medicare_advantage_stars](lenses/medicare_advantage_stars/README.md) |
 | **Cross-view link** | Do states with more disputes also have worse readmission performance? | [State link](docs/STATE_LINK_READMISSIONS_DISPUTES.md) |
+
+Lens dependencies, shared download helper and pinned packages: [lenses/requirements.txt](lenses/requirements.txt), [lenses/_common/download.py](lenses/_common/download.py). Raw and processed data are git-ignored; each lens regenerates them from its manifest.
 
 ## Payment Disputes & Reimbursement Analytics
 

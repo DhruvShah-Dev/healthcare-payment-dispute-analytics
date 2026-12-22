@@ -1,0 +1,96 @@
+{
+  "sources": [
+    {
+      "source_id": "open_payments_general_2024_physicians",
+      "publisher": "Centers for Medicare & Medicaid Services (Open Payments)",
+      "landing_url": "https://openpaymentsdata.cms.gov/dataset/e6b17c6a-2534-4207-a4a1-6746a14911ff",
+      "direct_url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0/download",
+      "reporting_period": "Program year 2024 (published 2026-06-30)",
+      "retrieved_utc": "2026-12-22T15:25:53+00:00",
+      "http_status": 200,
+      "media_type": "text/csv; charset=UTF-8",
+      "filename": "open_payments_2024_physician_payments.csv",
+      "bytes": 2875592797,
+      "sha256": "870d5051dd37c00f74a1626337c70b68bc639d41d38adf422c3559123567d84a",
+      "local_path": "data/raw/open_payments_2024_physician_payments.csv",
+      "status": "downloaded",
+      "notes": "Physician recipients only; 18 selected columns; all payment categories (general payments).",
+      "request_body": {
+        "properties": [
+          "covered_recipient_type",
+          "covered_recipient_npi",
+          "covered_recipient_primary_type_1",
+          "covered_recipient_specialty_1",
+          "recipient_state",
+          "applicable_manufacturer_or_applicable_gpo_making_payment_id",
+          "applicable_manufacturer_or_applicable_gpo_making_payment_name",
+          "total_amount_of_payment_usdollars",
+          "number_of_payments_included_in_total_amount",
+          "form_of_payment_or_transfer_of_value",
+          "nature_of_payment_or_transfer_of_value",
+          "date_of_payment",
+          "indicate_drug_or_biological_or_device_or_medical_supply_1",
+          "name_of_drug_or_biological_or_device_or_medical_supply_1",
+          "product_category_or_therapeutic_area_1",
+          "dispute_status_for_publication",
+          "change_type",
+          "record_id"
+        ],
+        "format": "csv",
+        "conditions": [
+          {
+            "property": "covered_recipient_type",
+            "value": "Covered Recipient Physician",
+            "operator": "="
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "open_payments_general_2024_nonphysician_practitioners",
+      "publisher": "Centers for Medicare & Medicaid Services (Open Payments)",
+      "landing_url": "https://openpaymentsdata.cms.gov/dataset/e6b17c6a-2534-4207-a4a1-6746a14911ff",
+      "direct_url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0/download",
+      "reporting_period": "Program year 2024 (published 2026-06-30)",
+      "retrieved_utc": "2026-12-22T15:35:12+00:00",
+      "http_status": 200,
+      "media_type": "text/csv; charset=UTF-8",
+      "filename": "open_payments_2024_nonphysician_practitioner_payments.csv",
+      "bytes": 1809692546,
+      "sha256": "7c6c40a239c181a9b7599f0e779d4b348b8003665389911a4a92f2ee1d5675bc",
+      "local_path": "data/raw/open_payments_2024_nonphysician_practitioner_payments.csv",
+      "status": "downloaded",
+      "notes": "Covered Recipient Non-Physician Practitioner recipients only; 18 selected columns; general payments.",
+      "request_body": {
+        "properties": [
+          "covered_recipient_type",
+          "covered_recipient_npi",
+          "covered_recipient_primary_type_1",
+          "covered_recipient_specialty_1",
+          "recipient_state",
+          "applicable_manufacturer_or_applicable_gpo_making_payment_id",
+          "applicable_manufacturer_or_applicable_gpo_making_payment_name",
+          "total_amount_of_payment_usdollars",
+          "number_of_payments_included_in_total_amount",
+          "form_of_payment_or_transfer_of_value",
+          "nature_of_payment_or_transfer_of_value",
+          "date_of_payment",
+          "indicate_drug_or_biological_or_device_or_medical_supply_1",
+          "name_of_drug_or_biological_or_device_or_medical_supply_1",
+          "product_category_or_therapeutic_area_1",
+          "dispute_status_for_publication",
+          "change_type",
+          "record_id"
+        ],
+        "format": "csv",
+        "conditions": [
+          {
+            "property": "covered_recipient_type",
+            "value": "Covered Recipient Non-Physician Practitioner",
+            "operator": "="
+          }
+        ]
+      }
+    }
+  ]
+}

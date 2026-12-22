@@ -1,0 +1,102 @@
+[
+  {
+    "term": "APIXABAN",
+    "part_d_generic_name": "Apixaban",
+    "part_d_spend_2024": 20774929225.0
+  },
+  {
+    "term": "SEMAGLUTIDE",
+    "part_d_generic_name": "Semaglutide",
+    "part_d_spend_2024": 15161661664.4
+  },
+  {
+    "term": "EMPAGLIFLOZIN",
+    "part_d_generic_name": "Empagliflozin",
+    "part_d_spend_2024": 11435997421.0
+  },
+  {
+    "term": "TIRZEPATIDE",
+    "part_d_generic_name": "Tirzepatide",
+    "part_d_spend_2024": 6337329984.15
+  },
+  {
+    "term": "RIVAROXABAN",
+    "part_d_generic_name": "Rivaroxaban",
+    "part_d_spend_2024": 6232231839.7
+  },
+  {
+    "term": "ADALIMUMAB",
+    "part_d_generic_name": "Adalimumab",
+    "part_d_spend_2024": 5877925096.420001
+  },
+  {
+    "term": "DAPAGLIFLOZIN",
+    "part_d_generic_name": "Dapagliflozin Propanediol",
+    "part_d_spend_2024": 5492482710.54
+  },
+  {
+    "term": "DULAGLUTIDE",
+    "part_d_generic_name": "Dulaglutide",
+    "part_d_spend_2024": 5454134725.1
+  },
+  {
+    "term": "LENALIDOMIDE",
+    "part_d_generic_name": "Lenalidomide",
+    "part_d_spend_2024": 4179511486.3
+  },
+  {
+    "term": "SITAGLIPTIN",
+    "part_d_generic_name": "Sitagliptin Phosphate",
+    "part_d_spend_2024": 3807854661.8
+  },
+  {
+    "term": "ENZALUTAMIDE",
+    "part_d_generic_name": "Enzalutamide",
+    "part_d_spend_2024": 3400769228.6
+  },
+  {
+    "term": "USTEKINUMAB",
+    "part_d_generic_name": "Ustekinumab",
+    "part_d_spend_2024": 3378017374.1
+  },
+  {
+    "term": "ETANERCEPT",
+    "part_d_generic_name": "Etanercept",
+    "part_d_spend_2024": 3225567875.91
+  },
+  {
+    "term": "TAFAMIDIS",
+    "part_d_generic_name": "Tafamidis",
+    "part_d_spend_2024": 3134387707.35
+  },
+  {
+    "term": "PALIPERIDONE",
+    "part_d_generic_name": "Paliperidone",
+    "part_d_spend_2024": 2617986357.9100003
+  },
+  {
+    "term": "DUPILUMAB",
+    "part_d_generic_name": "Dupilumab",
+    "part_d_spend_2024": 2491772008.05
+  },
+  {
+    "term": "RISANKIZUMAB",
+    "part_d_generic_name": "Risankizumab-Rzaa",
+    "part_d_spend_2024": 2487464760.2400002
+  },
+  {
+    "term": "MIRABEGRON",
+    "part_d_generic_name": "Mirabegron",
+    "part_d_spend_2024": 2431374764.33
+  },
+  {
+    "term": "IBRUTINIB",
+    "part_d_generic_name": "Ibrutinib",
+    "part_d_spend_2024": 2266252031.7
+  },
+  {
+    "term": "RUXOLITINIB",
+    "part_d_generic_name": "Ruxolitinib Phosphate",
+    "part_d_spend_2024": 2188644366.34
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "source_id": "nh_provider_information_2026_11",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "landing_url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+      "direct_url": "https://data.cms.gov/provider-data/sites/default/files/resources/9922f04cf94ba3989edb593db05b27b8_1795025715/NH_ProviderInfo_Nov2026.csv",
+      "reporting_period": "Provider Data Catalog refresh, November 2026",
+      "retrieved_utc": "2026-12-22T15:14:32+00:00",
+      "http_status": 200,
+      "media_type": "text/csv",
+      "filename": "NH_ProviderInfo_Nov2026.csv",
+      "bytes": 9220711,
+      "sha256": "7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+      "local_path": "data/raw/NH_ProviderInfo_Nov2026.csv",
+      "status": "downloaded",
+      "notes": "Nursing home Provider Information"
+    },
+    {
+      "source_id": "nh_penalties_2026_11",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "landing_url": "https://data.cms.gov/provider-data/dataset/g6vv-u9sr",
+      "direct_url": "https://data.cms.gov/provider-data/sites/default/files/resources/e071fabe5c22f8600fadb0e056f998b9_1795025715/NH_Penalties_Nov2026.csv",
+      "reporting_period": "Provider Data Catalog refresh, November 2026",
+      "retrieved_utc": "2026-12-22T15:14:33+00:00",
+      "http_status": 200,
+      "media_type": "text/csv",
+      "filename": "NH_Penalties_Nov2026.csv",
+      "bytes": 2518252,
+      "sha256": "9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
+      "local_path": "data/raw/NH_Penalties_Nov2026.csv",
+      "status": "downloaded",
+      "notes": "Nursing home Penalties"
+    },
+    {
+      "source_id": "nh_health_deficiencies_2026_11",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "landing_url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+      "direct_url": "https://data.cms.gov/provider-data/sites/default/files/resources/605fbe37c48be0436ffe91deb5749b69_1795025712/NH_HealthCitations_Nov2026.csv",
+      "reporting_period": "Provider Data Catalog refresh, November 2026",
+      "retrieved_utc": "2026-12-22T15:14:36+00:00",
+      "http_status": 200,
+      "media_type": "text/csv",
+      "filename": "NH_HealthCitations_Nov2026.csv",
+      "bytes": 165142354,
+      "sha256": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+      "local_path": "data/raw/NH_HealthCitations_Nov2026.csv",
+      "status": "downloaded",
+      "notes": "Nursing home Health Deficiencies"
+    }
+  ]
+}

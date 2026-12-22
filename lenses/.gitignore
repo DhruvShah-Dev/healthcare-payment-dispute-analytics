@@ -1,0 +1,4 @@
+# Raw and processed CMS/CDC/FDA data stay local; manifests (hashes, URLs, dates) are versioned.
+*/data/raw/
+*/data/processed/
+*/data/interim/

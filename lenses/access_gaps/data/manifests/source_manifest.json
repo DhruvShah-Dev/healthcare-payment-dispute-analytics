@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "source_id": "cdc_places_county_gis_2025",
+      "publisher": "Centers for Disease Control and Prevention",
+      "landing_url": "https://data.cdc.gov/d/i46a-9kgh",
+      "direct_url": "https://data.cdc.gov/resource/i46a-9kgh.csv?$limit=5000",
+      "reporting_period": "PLACES 2025 release (BRFSS 2023 / ACS 2019-2023 modeled estimates)",
+      "retrieved_utc": "2026-12-22T15:24:22+00:00",
+      "http_status": 200,
+      "media_type": "text/csv; charset=UTF-8",
+      "filename": "places_county_2025.csv",
+      "bytes": 5328113,
+      "sha256": "c2c5a758996df59dc320203692047db7a916fdb86fea14c93da937ae3c93141b",
+      "local_path": "data/raw/places_county_2025.csv",
+      "status": "downloaded",
+      "notes": ""
+    },
+    {
+      "source_id": "hrsa_hpsa_primary_care_detail",
+      "publisher": "Health Resources and Services Administration",
+      "landing_url": "https://data.hrsa.gov/data/download",
+      "direct_url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+      "reporting_period": "Snapshot as published 2026-12-22",
+      "retrieved_utc": "2026-12-22T15:24:23+00:00",
+      "http_status": 200,
+      "media_type": "application/octet-stream",
+      "filename": "hrsa_hpsa_primary_care_detail.csv",
+      "bytes": 49480646,
+      "sha256": "11247a37a387b31a4c5b9ca66e1ef71621a5d6425352868dcd87bda892f65e27",
+      "local_path": "data/raw/hrsa_hpsa_primary_care_detail.csv",
+      "status": "downloaded",
+      "notes": ""
+    }
+  ]
+}
