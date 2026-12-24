@@ -274,3 +274,7 @@ The access gaps lens now ranks all 3,143 counties by estimated adults aged 45-75
 The owner asked for the `HealthcareIDR` redesign and the 12-page `HealthcareCostQuality` report to be committed and pushed (decision D-0035). `HealthcareIDR` is recorded as `data/manifests/powerbi_phase9_2026-12-24_v21.json`: the v20 report after a Power BI Desktop save, with no change to measures, sources or layout. `python -B -m src.validate_phase9_pbip` passed for v21 and 25 unit tests passed.
 
 Both reports were opened in Power BI Desktop. Seen rendered: Publisher overview, Determination outcomes and About the data in `HealthcareIDR`, and Overview in `HealthcareCostQuality`. The other pages were not viewed. Known flaw: labels under the headline cards are clipped at the bottom.
+
+### Card labels and opening page fixed (2026-12-24)
+
+The clipped labels noted above are fixed on all 59 headline cards in both reports, and `HealthcareIDR` opens on Publisher overview again. The current manifest is `data/manifests/powerbi_phase9_2026-12-24_v22.json`. Every page of both reports was viewed in Power BI Desktop. No measure, source or model change. Known remaining flaws in `HealthcareCostQuality`: the Safety signals table needs sideways scrolling to show its last column, and the Hospital charges source note needs scrolling to read in full.

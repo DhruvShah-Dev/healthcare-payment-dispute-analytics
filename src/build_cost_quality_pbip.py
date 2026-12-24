@@ -328,7 +328,7 @@ def add(page: Path, name: str, kind: str, pos: tuple, roles=None, *, text=None, 
                                                                  "direction": "Descending"}], "isDefaultSort": False}
     if kind == "card":
         objects["labels"] = [{"properties": {"labelDisplayUnits": lit(units), "labelPrecision": lit(precision), "color": solid(accent),
-                                             "fontSize": lit("28D"), "fontFamily": lit(f"'{FONT_BOLD}'")}}]
+                                             "fontSize": lit("26D"), "fontFamily": lit(f"'{FONT_BOLD}'")}}]
         objects["categoryLabels"] = [{"properties": {"show": lit("true"), "color": solid(SLATE), "fontSize": lit("12D"),
                                                      "fontFamily": lit(f"'{FONT}'")}}]
     if kind in ("barChart", "clusteredColumnChart", "lineChart"):
@@ -371,7 +371,7 @@ def add(page: Path, name: str, kind: str, pos: tuple, roles=None, *, text=None, 
         if c:
             v["visual"]["visualContainerObjects"] = c
     elif kind != "textbox":
-        c = panel_box() | pad(12, 16, 12, 16)
+        c = panel_box() | (pad(4, 16, 4, 16) if kind == "card" else pad(12, 16, 12, 16))
         c["general"] = [{"properties": {"altText": lit(f"'{(alt or title or name).replace(chr(39), '')}'")}}]
         if title:
             t = {"show": lit("true"), "text": lit(f"'{title}'"), "fontColor": solid(NAVY), "fontSize": lit("14D"),

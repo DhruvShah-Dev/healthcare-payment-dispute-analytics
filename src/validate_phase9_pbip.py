@@ -142,7 +142,7 @@ def validate(manifest_path: Path) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v21.json")
+    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v22.json")
     args = parser.parse_args()
     print(json.dumps(validate(ROOT / args.manifest), indent=2))
 

@@ -13,7 +13,7 @@ Open [HealthcareIDR.pbip](HealthcareIDR/HealthcareIDR.pbip) in Power BI Desktop.
 
 The cards are descriptive headline measures, not approved final KPIs. Publisher, service-detail, and independent QPA/offer populations remain separate. The published timing field changed basis in 2025, so the report does not calculate a pooled duration metric. There is no service/geography financial ranking.
 
-To verify the local project, run `python -B -m src.validate_phase9_pbip` from the repository root. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-24_v21.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
+To verify the local project, run `python -B -m src.validate_phase9_pbip` from the repository root. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-24_v22.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
 
 `HealthcareCostQuality/` is a 12-page report covering the whole project: payment disputes, readmissions and the lenses. See its [README](HealthcareCostQuality/README.md).
 

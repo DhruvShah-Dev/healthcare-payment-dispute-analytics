@@ -310,7 +310,8 @@ def visual(name: str, visual_type: str, x: int, y: int, w: int, h: int,
         units, precision, color = CARDS.get(name, ("1D", "0L", NAVY))
         objects["labels"] = [{"properties": {
             "labelDisplayUnits": literal(units), "labelPrecision": literal(precision),
-            "color": solid(color), "fontSize": literal("30D"), "fontFamily": literal("'Segoe UI Semibold'")}}]
+            "color": solid(color), "fontSize": literal(f"{22 if h < 80 else 26 if h < 90 else 30}D"),
+            "fontFamily": literal("'Segoe UI Semibold'")}}]
         objects["categoryLabels"] = [{"properties": {
             "show": literal("true"), "color": solid(SLATE), "fontSize": literal("12D")}}]
     chart_colors = {"bars_0": TEAL, "bars_1": BLUE, "bars_2": NAVY, "decisions": TEAL,
@@ -463,6 +464,10 @@ def finish_accessibility(pages: dict[str, str]) -> None:
                 if description is None:
                     raise ValueError(f"Missing alt text for {page_id}/{item['name']}")
                 item["visual"]["visualContainerObjects"] = container_objects(item["name"], description)
+                if item["visual"]["visualType"] == "card":  # tight padding keeps the label visible
+                    item["visual"]["visualContainerObjects"]["padding"] = [{"properties": {
+                        side: {"expr": {"Literal": {"Value": value}}}
+                        for side, value in (("top", "2D"), ("right", "8D"), ("bottom", "2D"), ("left", "8D"))}}]
             write_json(path, item)
 
 
@@ -645,7 +650,7 @@ def report_pages() -> dict[str, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v21.json")
+    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v22.json")
     args = parser.parse_args()
     if not (PROJECT / "HealthcareIDR.pbip").exists():
         raise FileNotFoundError("Scaffold the HealthcareIDR PBIP shell first")
