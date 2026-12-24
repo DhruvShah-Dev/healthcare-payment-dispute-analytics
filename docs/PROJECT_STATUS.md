@@ -277,4 +277,8 @@ Both reports were opened in Power BI Desktop. Seen rendered: Publisher overview,
 
 ### Card labels and opening page fixed (2026-12-24)
 
-The clipped labels noted above are fixed on all 59 headline cards in both reports, and `HealthcareIDR` opens on Publisher overview again. The current manifest is `data/manifests/powerbi_phase9_2026-12-24_v22.json`. Every page of both reports was viewed in Power BI Desktop. No measure, source or model change. Known remaining flaws in `HealthcareCostQuality`: the Safety signals table needs sideways scrolling to show its last column, and the Hospital charges source note needs scrolling to read in full.
+The clipped labels noted above are fixed on all 59 headline cards in both reports, and `HealthcareIDR` opens on Publisher overview again. The current manifest is `data/manifests/powerbi_phase9_2026-12-24_v22.json`. Every page of both reports was viewed in Power BI Desktop. No measure, source or model change.
+
+### HealthcareCostQuality layout fixes (2026-12-24)
+
+Three flaws fixed in the report and its builder, and viewed in Power BI Desktop: the Safety signals table shows all four columns, the Hospital charges source note fits its box, and the Dispute activity chart no longer prints overlapping air ambulance labels (those values remain in the tooltip). No measure, source or model change.

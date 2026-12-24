@@ -211,6 +211,43 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "IdrCategory"
+                          }
+                        },
+                        "Property": "scope"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Air ambulance'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -396,7 +433,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Count per quarter'"
+                  "Value": "'Count per quarter; labels show emergency / nonemergency'"
                 }
               }
             },

@@ -402,6 +402,30 @@ def kpis(page: Path, items: list[tuple], y: int = KPI_Y) -> None:
         add(page, f"{name}_accent", "textbox", (x, y, 5, KPI_H), text=" ", fill=accent, line=None, radius=0)
 
 
+def patch(page: Path, name: str, change) -> None:
+    path = page / "visuals" / name / "visual.json"
+    v = json.loads(path.read_text(encoding="utf-8"))
+    change(v["visual"])
+    write_json(path, v)
+
+
+def fit_signals_table(visual: dict) -> None:
+    """Short headers and fixed widths, so all four columns fit without sideways scrolling."""
+    layout = [("Drug", 125), ("Reaction", 235), ("Cases", 70), ("Ratio (PRR)", 105)]
+    widths = []
+    for item, (label, width) in zip(visual["query"]["queryState"]["Values"]["projections"], layout, strict=True):
+        item["displayName"] = label
+        widths.append({"properties": {"value": lit(f"{width}D")}, "selector": {"metadata": item["queryRef"]}})
+    visual["objects"]["columnWidth"] = widths
+
+
+def hide_air_ambulance_labels(visual: dict) -> None:
+    """The air ambulance bars are tiny, so their labels overlap; values stay in the tooltip."""
+    scope = ref("IdrCategory", "scope", "Column")["field"]
+    visual["objects"]["labels"].append({"properties": {"showSeries": lit("false")}, "selector": {"data": [{"scopeId": {
+        "Comparison": {"ComparisonKind": 0, "Left": scope, "Right": {"Literal": {"Value": "'Air ambulance'"}}}}}]}})
+
+
 def page_ids():
     return [("overview", "Overview"), ("idr_activity", "Dispute activity"), ("idr_outcomes", "Outcomes and offers"),
             ("readmissions", "Readmissions"), ("part_d", "Part D spending"), ("nursing", "Nursing homes"),
@@ -475,7 +499,9 @@ def build_report() -> None:
         title="Disputes started and closed", subtitle="Count per quarter", alt="Published disputes started and closed by quarter.")
     add(p, "by_type", "clusteredColumnChart", Rt, {"Category": [col("IdrCategory", "period")], "Series": [col("IdrCategory", "scope")],
         "Y": [mea("IdrCategory", "Decisions by type")]},
-        title="Payment decisions by dispute type", subtitle="Count per quarter", alt="Payment determinations by quarter and dispute type.")
+        title="Payment decisions by dispute type", subtitle="Count per quarter; labels show emergency / nonemergency",
+        alt="Payment determinations by quarter and dispute type.")
+    patch(p, "by_type", hide_air_ambulance_labels)
 
     # 3 Outcomes and offers ----------------------------------------------
     p = pg("idr_outcomes")
@@ -540,7 +566,7 @@ def build_report() -> None:
     p = pg("hospital")
     chrome(p, "Hospital charge variation", "Medicare inpatient, 2024: spread between hospitals for the same diagnosis group.",
            "CMS Medicare Inpatient Hospitals by Provider and Service; Hospital General Information.",
-           "Charges are list prices, not what insurers or patients pay. Spread is the 90th over the 10th percentile hospital, averaged over the 12 highest-volume groups.")
+           "Charges are list prices, not amounts paid. Spread is the 90th over the 10th percentile hospital, averaged over the 12 highest-volume groups.")
     kpis(p, [("cs", mea("HospitalDRG", "Charge spread (P90/P10)"), B, "Average spread in list charges.", "1D", "1L"),
              ("ps", mea("HospitalDRG", "Payment spread (P90/P10)"), A, "Average spread in Medicare payments.", "1D", "1L"),
              ("fp", mea("HospitalOwnership", "For-profit index"), B, "Charge-to-payment index, for-profit hospitals.", "1D", "2L"),
@@ -594,6 +620,7 @@ def build_report() -> None:
         title="Reporting ratio by reaction", subtitle="Proportional reporting ratio", alt="Reporting ratio for each top reaction.", color=A)
     add(p, "table", "tableEx", (M_ + HALF_W + G_, 192, HALF_W, 464), {"Values": [col("FaersSignals", "drug"), col("FaersSignals", "term"),
         mea("FaersSignals", "Cases"), mea("FaersSignals", "Reporting ratio (PRR)")]}, title="Signals", subtitle="Reaction, reports and ratio", alt="Table of drug, reaction, cases and ratio.")
+    patch(p, "table", fit_signals_table)
 
     # 11 Medicare Advantage ---------------------------------------------
     p = pg("stars")

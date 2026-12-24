@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: CMS Medicare Inpatient Hospitals by Provider and Service; Hospital General Information.  Note: Charges are list prices, not what insurers or patients pay. Spread is the 90th over the 10th percentile hospital, averaged over the 12 highest-volume groups.",
+                    "value": "Source: CMS Medicare Inpatient Hospitals by Provider and Service; Hospital General Information.  Note: Charges are list prices, not amounts paid. Spread is the 90th over the 10th percentile hospital, averaged over the 12 highest-volume groups.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11px",
