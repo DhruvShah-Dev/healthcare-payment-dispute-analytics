@@ -1,5 +1,20 @@
 # Validation report
 
+## HealthcareCostQuality report check on 2026-12-24
+
+`python -B -m src.validate_cost_quality` **PASS** using `data/manifests/powerbi_cost_quality_2026-12-24_v1.json`: 12 pages, 143 visuals, 70 data visuals with alt text, 19 tables, 17 source files and 187 report files.
+
+| Check | What it does |
+|---|---|
+| Files | Report files and source CSVs match their recorded hashes; no file is missing or unlisted. |
+| Model | Tables, source paths and measure formulas match the build script. |
+| Pages | Page order, names, opening page, visual counts, reading order and alt text are as expected. Each visual uses fields that exist, from one table only. |
+| Headline numbers | All 40 measures shown on cards are recalculated from the CSVs in plain Python and agree with the values read in Power BI Desktop, within display rounding. |
+
+In a temporary copy it caught all 14 planted faults, and it passed unchanged and Windows line-ending copies.
+
+Limits: it does not run Power BI, so it cannot see layout, filters or chart values. The source CSVs are not in Git, so a fresh clone must build them first.
+
 ## HealthcareIDR report audit on 2026-12-24
 
 `python -B -m src.validate_phase10_report` **PASS** on the current six-page report, using `data/manifests/powerbi_phase9_2026-12-24_v22.json`: 88 files, 60 visuals, 27 data visuals with alt text, 4,702,403 starts, 4,482,968 closures, 3,484,207 decisions and the -41 gap.

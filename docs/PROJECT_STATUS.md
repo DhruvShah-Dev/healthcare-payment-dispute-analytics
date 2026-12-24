@@ -288,3 +288,7 @@ The Safety signals ratio is now blank in the table's Total row, because an avera
 ### Phase 10 audit script updated (2026-12-24)
 
 `src/validate_phase10_report.py` now matches the six-page `HealthcareIDR` report and passes against v22 (decision D-0036). Details are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). The wider Phase 10 release checks have not been run.
+
+### HealthcareCostQuality check added (2026-12-24)
+
+`python -B -m src.validate_cost_quality` now checks the 12-page report and passes (decision D-0037). Details and limits are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Known flaw: the Overview table calls one page "Star ratings", but its tab is named "Medicare Advantage".

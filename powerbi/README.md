@@ -15,7 +15,7 @@ The cards are descriptive headline measures, not approved final KPIs. Publisher,
 
 To verify the local project, run `python -B -m src.validate_phase9_pbip` and `python -B -m src.validate_phase10_report` from the repository root. The second is a separate audit of source totals, page contents, alt text and reading order. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-24_v22.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
 
-`HealthcareCostQuality/` is a 12-page report covering the whole project: payment disputes, readmissions and the lenses. See its [README](HealthcareCostQuality/README.md).
+`HealthcareCostQuality/` is a 12-page report covering the whole project: payment disputes, readmissions and the lenses. See its [README](HealthcareCostQuality/README.md). Verify it with `python -B -m src.validate_cost_quality`.
 
 `ScreeningOpportunity/` is a separate three-page report for the colorectal screening opportunity map. See its [README](ScreeningOpportunity/README.md).
 
