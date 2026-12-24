@@ -1,7 +1,7 @@
 table FaersSignals
 	lineageTag: a39c88a1-7541-49f1-a104-70affe83a8c9
 
-	measure 'Reporting ratio (PRR)' = AVERAGE('FaersSignals'[prr])
+	measure 'Reporting ratio (PRR)' = IF(ISINSCOPE('FaersSignals'[term]), AVERAGE('FaersSignals'[prr]))
 		formatString: 0.0
 		lineageTag: 8bf804b3-5a09-47c1-b52c-0d6b8c9d562a
 

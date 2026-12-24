@@ -205,7 +205,7 @@ MEASURES = {
     ],
     "AccessSize": [("Counties in shortage areas", "SUM('AccessSize'[share_counties_whole_county_hpsa])", "0%")],
     "FaersSignals": [
-        ("Reporting ratio (PRR)", "AVERAGE('FaersSignals'[prr])", "0.0"),
+        ("Reporting ratio (PRR)", "IF(ISINSCOPE('FaersSignals'[term]), AVERAGE('FaersSignals'[prr]))", "0.0"),
         ("Cases", "SUM('FaersSignals'[cases_with_term])", "#,##0"),
         ("Drugs screened", "DISTINCTCOUNT('FaersSignals'[drug])", "0"),
         ("Signals shown", "COUNTROWS('FaersSignals')", "0"),
