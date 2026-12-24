@@ -374,7 +374,7 @@ mix(m){
     col.appendChild(t);
     const lc = document.createElement("div"); lc.className="card"; lc.innerHTML=`<h3>Top 10 service locations</h3><div class="csub">State of service; share of lines</div>${hbars(d.locations.map(([k,v])=>[k,v/L,v]),"var(--s2)")}`; col.appendChild(lc);
   });
-  m.insertAdjacentHTML("beforeend", callout(`<b>Composition, not risk.</b> A large share of lines is workload, not proof of payer performance or state-level dispute rates (total claims are unknown). Missing or marked locations: 1.04% of emergency / non-emergency and 0.05% of air-ambulance lines. Code descriptions are shortened CPT/HCPCS labels added for readability; they are not in the CMS file.`));
+  m.insertAdjacentHTML("beforeend", callout(`<b>Composition, not risk.</b> A large share of lines is workload, not proof of payer performance or state-level dispute rates (total claims are unknown). Missing or marked locations: 1.04% of emergency / non-emergency and 0.05% of air-ambulance lines. Code labels are plain-language descriptions written for this dashboard; they are not official CPT descriptors and are not in the CMS file. CPT&reg; is a registered trademark of the American Medical Association.`));
 },
 
 ops(m){
