@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "caveat",
   "position": {
     "x": 32,
-    "y": 610,
+    "y": 660,
     "z": 1,
-    "height": 88,
+    "height": 46,
     "width": 1216,
-    "tabOrder": 0
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -20,16 +19,80 @@
               {
                 "textRuns": [
                   {
-                    "value": "Publisher total overlaps category scopes. PUF parent observations are 41 below published determinations. Separate populations and reporting dates apply.",
+                    "value": "Publisher totals overlap category scopes. Detailed public records are 41 fewer than published determinations. Populations and reporting dates differ.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11px",
-                      "color": "#506679"
+                      "fontSize": "12px",
+                      "color": "#5C4300"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF6E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F0D79A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
           }
         }
       ]

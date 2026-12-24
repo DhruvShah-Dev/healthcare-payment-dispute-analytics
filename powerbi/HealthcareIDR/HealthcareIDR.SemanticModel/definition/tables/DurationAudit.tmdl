@@ -1,57 +1,75 @@
 table DurationAudit
+	lineageTag: 449ab7f3-388d-4bbf-ad24-63ddff24a5ca
+
+	measure 'Duration records checked' = SUM('DurationAudit'[parent_rows])
+		formatString: #,##0
+		lineageTag: a938c54c-1937-4651-a932-4515ac8de34d
+
+	measure 'Conflicting durations' = SUM('DurationAudit'[conflicting_numeric_parents])
+		formatString: #,##0
+		lineageTag: 0e55c13c-c771-4e45-90d3-b9ce1485ff9d
+
 	column period
 		dataType: string
+		lineageTag: 129ca246-4f2c-4c0a-959a-3e72e8648c12
 		summarizeBy: none
 		sourceColumn: period
 
 	column category
 		dataType: string
+		lineageTag: 8ca35274-da50-4fa8-b1ee-502f64dc02f0
 		summarizeBy: none
 		sourceColumn: category
 
 	column expected_definition
 		dataType: string
+		lineageTag: 60a0baac-29b0-42af-90e2-e59618580aba
 		summarizeBy: none
 		sourceColumn: expected_definition
 
 	column parent_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 6e5603ba-7f6c-4235-b5e6-c2273b68d566
 		summarizeBy: none
 		sourceColumn: parent_rows
 
 	column line_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: ae60c125-6f3a-48ea-aa9f-e555147c411f
 		summarizeBy: none
 		sourceColumn: line_rows
 
 	column consistent_numeric_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 3b0ec74e-9698-4b79-af9d-23b25aaeb5ea
 		summarizeBy: none
 		sourceColumn: consistent_numeric_parents
 
 	column conflicting_numeric_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 00a91d08-7fb8-4924-8ca8-b4d5b2a48a5a
 		summarizeBy: none
 		sourceColumn: conflicting_numeric_parents
 
 	column wrong_definition_lines
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 07bc58ae-a015-4fb9-9dd0-1be7e2b15d06
 		summarizeBy: none
 		sourceColumn: wrong_definition_lines
-
-	measure 'Duration records checked' = SUM('DurationAudit'[parent_rows])
-		formatString: #,##0
-
-	measure 'Conflicting durations' = SUM('DurationAudit'[conflicting_numeric_parents])
-		formatString: #,##0
 
 	partition DurationAudit = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\duration_audit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Selected = Table.SelectColumns(Promoted, {"period", "category", "expected_definition", "parent_rows", "line_rows", "consistent_numeric_parents", "conflicting_numeric_parents", "wrong_definition_lines"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"expected_definition", type text}, {"parent_rows", Int64.Type}, {"line_rows", Int64.Type}, {"consistent_numeric_parents", Int64.Type}, {"conflicting_numeric_parents", Int64.Type}, {"wrong_definition_lines", Int64.Type}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\duration_audit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "category", "expected_definition", "parent_rows", "line_rows", "consistent_numeric_parents", "conflicting_numeric_parents", "wrong_definition_lines"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"expected_definition", type text}, {"parent_rows", Int64.Type}, {"line_rows", Int64.Type}, {"consistent_numeric_parents", Int64.Type}, {"conflicting_numeric_parents", Int64.Type}, {"wrong_definition_lines", Int64.Type}}, "en-US")
+				in
+				    Typed
+

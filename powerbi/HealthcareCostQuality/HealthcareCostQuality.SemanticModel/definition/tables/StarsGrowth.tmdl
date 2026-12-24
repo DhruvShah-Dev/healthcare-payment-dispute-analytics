@@ -1,0 +1,67 @@
+table StarsGrowth
+	lineageTag: f551b35c-f460-4b57-bda4-48f77b3b07cc
+
+	measure 'Median enrollment growth' = AVERAGE('StarsGrowth'[median_log_growth])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 7843a472-d803-41a2-8a1c-e08a5960c35f
+
+	measure '4.0 growth, latest year' = CALCULATE(AVERAGE('StarsGrowth'[median_log_growth]), 'StarsGrowth'[rating] = "4.0", 'StarsGrowth'[star_year] = MAX('StarsGrowth'[star_year]))
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 994b2ef1-95ea-465f-b3e9-99c4e48da7a0
+
+	measure '3.5 growth, latest year' = CALCULATE(AVERAGE('StarsGrowth'[median_log_growth]), 'StarsGrowth'[rating] = "3.5", 'StarsGrowth'[star_year] = MAX('StarsGrowth'[star_year]))
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 2906d78e-0051-4229-b8d0-bea8490a9150
+
+	column star_year
+		dataType: int64
+		lineageTag: c19f8d86-2d20-4ad8-8206-d0acd80a4318
+		summarizeBy: none
+		sourceColumn: star_year
+
+	column bucket
+		dataType: string
+		lineageTag: b39deb64-1212-4d0f-b82b-d105c3aee267
+		summarizeBy: none
+		sourceColumn: bucket
+
+	column median_log_growth
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 76973d4b-42e1-44ce-a898-f1c402180a5d
+		summarizeBy: none
+		sourceColumn: median_log_growth
+
+	column bucket_order
+		dataType: int64
+		lineageTag: fa71d8fd-51e0-47fa-a5cc-d0e6a1588f33
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column rating
+		dataType: string
+		lineageTag: 3e42f203-0718-4171-9341-b702f62e1a70
+		summarizeBy: none
+		sourceColumn: rating
+		sortByColumn: bucket_order
+
+	column star_year_label
+		dataType: string
+		lineageTag: be92f407-a2b5-46e1-9b3e-d9f41f96ce9b
+		summarizeBy: none
+		sourceColumn: star_year_label
+
+	partition StarsGrowth = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\medicare_advantage_stars\data\processed\a2_growth_by_rating.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"star_year", "bucket", "median_log_growth"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"star_year", Int64.Type}, {"bucket", type text}, {"median_log_growth", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "bucket_order", each Number.FromText(Text.Start([bucket], 1)), Int64.Type),
+				    Labeled = Table.AddColumn(Ordered, "rating", each Text.Middle([bucket], 2), type text),
+				    Year = Table.AddColumn(Labeled, "star_year_label", each Text.From([star_year]), type text)
+				in
+				    Year
+

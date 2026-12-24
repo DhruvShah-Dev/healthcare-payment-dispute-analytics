@@ -1,45 +1,58 @@
 table DefaultRatesAll
+	lineageTag: 69363637-9c20-436d-a3b4-1494daa4ec82
+
 	column default_status
 		dataType: string
+		lineageTag: 2486c5ba-2a23-4289-9b33-a55ded22759a
 		summarizeBy: none
 		sourceColumn: default_status
 
 	column all_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 94023f36-fb2e-43c2-b667-353443c931ad
 		summarizeBy: none
 		sourceColumn: all_parents
 
 	column provider_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 17cbbebe-9809-4c27-a5cd-2664798c5b8e
 		summarizeBy: none
 		sourceColumn: provider_parents
 
 	column payer_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: bb035c36-e234-49d5-9f4c-880e986e4b7d
 		summarizeBy: none
 		sourceColumn: payer_parents
 
 	column directional_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 9092e8b8-468c-4c02-8bcd-6fa6eb51dfb9
 		summarizeBy: none
 		sourceColumn: directional_parents
 
 	column provider_rate
 		dataType: double
+		formatString: 0.0%
+		lineageTag: c5495afc-4c1b-492c-a1ef-50353775f6e8
 		summarizeBy: none
 		sourceColumn: provider_rate
-		formatString: 0.0%
 
 	partition DefaultRatesAll = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\default_rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Filtered0 = Table.SelectRows(Promoted, each [period] = "ALL_PERIODS"),
-			    Filtered1 = Table.SelectRows(Filtered0, each [category] = "all_categories"),
-			    Selected = Table.SelectColumns(Filtered1, {"default_status", "all_parents", "provider_parents", "payer_parents", "directional_parents", "provider_rate"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"default_status", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}}, "en-US"),
-			    LabeledStatus = Table.TransformColumns(Typed, {{"default_status", each if _ = "yes" then "Yes" else if _ = "no" then "No" else "Unknown / inconsistent", type text}})
-			in
-			    LabeledStatus
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\default_rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Filtered0 = Table.SelectRows(Promoted, each [period] = "ALL_PERIODS"),
+				    Filtered1 = Table.SelectRows(Filtered0, each [category] = "all_categories"),
+				    Selected = Table.SelectColumns(Filtered1, {"default_status", "all_parents", "provider_parents", "payer_parents", "directional_parents", "provider_rate"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"default_status", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}}, "en-US"),
+				    LabeledStatus = Table.TransformColumns(Typed, {{"default_status", each if _ = "yes" then "Yes" else if _ = "no" then "No" else "Unknown / inconsistent", type text}})
+				in
+				    LabeledStatus
+

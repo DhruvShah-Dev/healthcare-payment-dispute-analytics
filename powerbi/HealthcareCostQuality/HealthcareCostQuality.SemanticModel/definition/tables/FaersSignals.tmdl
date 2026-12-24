@@ -1,0 +1,65 @@
+table FaersSignals
+	lineageTag: a39c88a1-7541-49f1-a104-70affe83a8c9
+
+	measure 'Reporting ratio (PRR)' = AVERAGE('FaersSignals'[prr])
+		formatString: 0.0
+		lineageTag: 8bf804b3-5a09-47c1-b52c-0d6b8c9d562a
+
+	measure Cases = SUM('FaersSignals'[cases_with_term])
+		formatString: #,##0
+		lineageTag: 455165e0-33ba-442b-9d7f-a356eaba3c6e
+
+	measure 'Drugs screened' = DISTINCTCOUNT('FaersSignals'[drug])
+		formatString: 0
+		lineageTag: dc8808d3-c66d-44a1-9084-721df3bf5f33
+
+	measure 'Signals shown' = COUNTROWS('FaersSignals')
+		formatString: 0
+		lineageTag: a71d56a9-b6b8-438b-86e4-6c7db9044d7c
+
+	measure 'Highest reporting ratio' = MAX('FaersSignals'[prr])
+		formatString: #,##0
+		lineageTag: 3abbfcc2-db0a-4935-a449-bc4fbef17d5a
+
+	column drug
+		dataType: string
+		lineageTag: d348c181-8704-4a7e-b493-1cb4385e35b3
+		summarizeBy: none
+		sourceColumn: drug
+
+	column term
+		dataType: string
+		lineageTag: c791a46d-08be-461a-8899-dc7476e5c5e9
+		summarizeBy: none
+		sourceColumn: term
+
+	column cases_with_term
+		dataType: double
+		lineageTag: d631a461-4716-4842-bbb8-f40697e3976e
+		summarizeBy: none
+		sourceColumn: cases_with_term
+
+	column prr
+		dataType: double
+		lineageTag: cb74f70a-8b35-49f0-b206-873f50dc1fdb
+		summarizeBy: none
+		sourceColumn: prr
+
+	column rk
+		dataType: int64
+		lineageTag: 6feca3ce-3c8f-445d-8cf2-f6f0b3a5972e
+		summarizeBy: none
+		sourceColumn: rk
+
+	partition FaersSignals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\faers_safety_signals\data\processed\a2_top_signals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"drug", "term", "cases_with_term", "prr", "rk"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"drug", type text}, {"term", type text}, {"cases_with_term", type number}, {"prr", type number}, {"rk", Int64.Type}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [rk] <= 3)
+				in
+				    Kept
+

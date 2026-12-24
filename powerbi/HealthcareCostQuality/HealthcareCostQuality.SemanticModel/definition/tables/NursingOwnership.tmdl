@@ -1,0 +1,62 @@
+table NursingOwnership
+	lineageTag: c5f3b5ce-3eac-4617-b1b4-122b1dd40462
+
+	measure 'Nurse hours per resident day' = AVERAGE('NursingOwnership'[median_total_nurse_hprd])
+		formatString: 0.00
+		lineageTag: 09cfa111-9202-48d9-963f-4dfa33476ab2
+
+	measure 'Survey score by ownership' = AVERAGE('NursingOwnership'[median_health_score])
+		formatString: 0
+		lineageTag: 591bb0bd-0d1e-4336-a20e-a411e3f4b05c
+
+	measure 'For-profit nurse hours' = CALCULATE(AVERAGE('NursingOwnership'[median_total_nurse_hprd]), 'NursingOwnership'[ownership] = "For profit")
+		formatString: 0.00
+		lineageTag: 5c3535ab-4444-4fcc-9822-c9e4ba9b631a
+
+	measure 'Non-profit nurse hours' = CALCULATE(AVERAGE('NursingOwnership'[median_total_nurse_hprd]), 'NursingOwnership'[ownership] = "Non profit")
+		formatString: 0.00
+		lineageTag: 2a97d2e8-59e7-4654-b7c4-bbd8980c29f8
+
+	measure 'For-profit survey score' = CALCULATE(AVERAGE('NursingOwnership'[median_health_score]), 'NursingOwnership'[ownership] = "For profit")
+		formatString: 0
+		lineageTag: a512dc68-c500-4fe6-a431-2cff1ef06126
+
+	measure 'Non-profit survey score' = CALCULATE(AVERAGE('NursingOwnership'[median_health_score]), 'NursingOwnership'[ownership] = "Non profit")
+		formatString: 0
+		lineageTag: b6fe6073-234a-4834-9e2a-f1d0cc9751e8
+
+	column ownership
+		dataType: string
+		lineageTag: 3e23eb14-91c9-4683-8ad8-6c8c684d9428
+		summarizeBy: none
+		sourceColumn: ownership
+
+	column facilities
+		dataType: int64
+		lineageTag: 908761d7-0cbf-47ee-861f-496469a91247
+		summarizeBy: none
+		sourceColumn: facilities
+
+	column median_total_nurse_hprd
+		dataType: double
+		lineageTag: 00539f47-98f9-423a-be6f-9e4bc176ac6b
+		summarizeBy: none
+		sourceColumn: median_total_nurse_hprd
+
+	column median_health_score
+		dataType: double
+		lineageTag: 814ef7ff-2527-436b-b7ca-7b29d193db86
+		summarizeBy: none
+		sourceColumn: median_health_score
+
+	partition NursingOwnership = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\nursing_home_quality\data\processed\a1_ownership.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"ownership", "facilities", "median_total_nurse_hprd", "median_health_score"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"ownership", type text}, {"facilities", Int64.Type}, {"median_total_nurse_hprd", type number}, {"median_health_score", type number}}, "en-US")
+				in
+				    Typed
+

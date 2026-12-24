@@ -1,8 +1,10 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: en-US
 	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table PublisherTotal
 ref table PublisherCategory
@@ -14,4 +16,3 @@ ref table OutcomeRates
 ref table DefaultRatesAll
 ref table DurationAudit
 
-ref expression DataRoot

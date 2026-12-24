@@ -1,0 +1,67 @@
+table Readmissions
+	lineageTag: 25cc5209-43a9-42d3-957f-f5271d94e7fc
+
+	measure 'Results with a ratio' = COUNT('Readmissions'[excess_readmission_ratio])
+		formatString: #,##0
+		lineageTag: db49fef7-001d-4662-a3aa-f1f9c8327068
+
+	measure 'Share above benchmark' = DIVIDE(CALCULATE(COUNT('Readmissions'[excess_readmission_ratio]), 'Readmissions'[excess_readmission_ratio] > 1), COUNT('Readmissions'[excess_readmission_ratio]))
+		formatString: 0.0%
+		lineageTag: 22cfeace-3789-4ef0-95ec-d7bef1dd1563
+
+	measure 'Difference vs benchmark' = AVERAGE('Readmissions'[excess_readmission_ratio]) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 9a4e06ee-3e4a-4ad8-83f1-553a4db8c2e1
+
+	measure '1-star difference' = CALCULATE([Difference vs benchmark], 'Readmissions'[rating_order] = 1)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a3491812-08e6-4277-b654-8056f2c491db
+
+	measure '5-star difference' = CALCULATE([Difference vs benchmark], 'Readmissions'[rating_order] = 5)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 47839f3f-6e1b-4de0-bca8-fa894f304736
+
+	column condition_short
+		dataType: string
+		lineageTag: 4b6fa67e-a725-484b-acdb-feab43eb29d3
+		summarizeBy: none
+		sourceColumn: condition_short
+
+	column excess_readmission_ratio
+		dataType: double
+		lineageTag: 0ad728ab-5a0f-4845-ba7a-69c200145607
+		summarizeBy: none
+		sourceColumn: excess_readmission_ratio
+
+	column hospital_overall_rating
+		dataType: double
+		lineageTag: e349c935-c69d-4d98-a930-5d7bbcbf59ef
+		summarizeBy: none
+		sourceColumn: hospital_overall_rating
+
+	column rating
+		dataType: string
+		lineageTag: db07e85f-4e84-4a2e-aa7b-7dc65ea223f0
+		summarizeBy: none
+		sourceColumn: rating
+		sortByColumn: rating_order
+
+	column rating_order
+		dataType: int64
+		lineageTag: 4319e37e-a7f9-4626-aadf-311f8862d2a5
+		summarizeBy: none
+		sourceColumn: rating_order
+
+	partition Readmissions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\readmissions\data\processed\hospital_readmissions_analytic.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"condition_short", "excess_readmission_ratio", "hospital_overall_rating"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"condition_short", type text}, {"excess_readmission_ratio", type number}, {"hospital_overall_rating", type number}}, "en-US"),
+				    Rated = Table.AddColumn(Typed, "rating", each if [hospital_overall_rating] = null then "Not rated" else Text.From(Int64.From([hospital_overall_rating])) & " star", type text),
+				    Ordered = Table.AddColumn(Rated, "rating_order", each if [hospital_overall_rating] = null then 0 else Int64.From([hospital_overall_rating]), Int64.Type)
+				in
+				    Ordered
+

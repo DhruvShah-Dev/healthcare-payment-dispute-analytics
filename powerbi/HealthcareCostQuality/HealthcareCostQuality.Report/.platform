@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HealthcareCostQuality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e2a74580-4a8c-53d8-8c31-34b9dd480d2e"
+  }
+}

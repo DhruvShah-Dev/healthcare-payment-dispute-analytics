@@ -1,68 +1,84 @@
 table FinancialDistribution
+	lineageTag: 9657085b-8afd-4328-91b6-90249f37342c
+
+	measure 'Quarter gap median USD' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "offer_gap_abs_usd"))
+		formatString: $#,##0.00
+		lineageTag: 1f4873c5-133f-41bd-bcf5-1242c53ec6aa
+
+	measure 'Quarter prevailing to QPA median' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "prevailing_to_qpa_ratio"))
+		formatString: 0.000
+		lineageTag: a18604c1-9ce9-4e38-ad8c-cb4ce60aed68
+
 	column period
 		dataType: string
+		lineageTag: ee43ea6a-8683-4a58-848c-c2b9988908ee
 		summarizeBy: none
 		sourceColumn: period
 
 	column metric
 		dataType: string
+		lineageTag: fa31356f-dba7-40d9-9f08-7563fd819dd2
 		summarizeBy: none
 		sourceColumn: metric
 
 	column eligible_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 6b955081-360d-448e-a0fd-64d62bb8ac53
 		summarizeBy: none
 		sourceColumn: eligible_rows
 
 	column minimum
 		dataType: double
+		lineageTag: f797ba8b-c543-4a39-b651-754b5a4690bf
 		summarizeBy: none
 		sourceColumn: minimum
 
 	column p25
 		dataType: double
+		lineageTag: 52d65712-54ae-480c-a42a-b39b8c2fd96a
 		summarizeBy: none
 		sourceColumn: p25
 
 	column median
 		dataType: double
+		lineageTag: 001fd550-e27e-43db-bcb6-46e1b3737bcc
 		summarizeBy: none
 		sourceColumn: median
 
 	column p75
 		dataType: double
+		lineageTag: e1e98ff3-149a-4649-9ae8-c1fc3c2dd443
 		summarizeBy: none
 		sourceColumn: p75
 
 	column p90
 		dataType: double
+		lineageTag: 76db8d82-0e8d-4be0-b8a9-451ba97be568
 		summarizeBy: none
 		sourceColumn: p90
 
 	column p95
 		dataType: double
+		lineageTag: df8c0af7-51f1-4dbb-a783-852f508f4c80
 		summarizeBy: none
 		sourceColumn: p95
 
 	column maximum
 		dataType: double
+		lineageTag: eb88521e-0316-4f8c-97c9-97866298decb
 		summarizeBy: none
 		sourceColumn: maximum
-
-	measure 'Quarter gap median USD' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "offer_gap_abs_usd"))
-		formatString: $#,##0.00
-
-	measure 'Quarter prevailing to QPA median' = IF(HASONEVALUE('FinancialDistribution'[period]), CALCULATE(MAX('FinancialDistribution'[median]), 'FinancialDistribution'[metric] = "prevailing_to_qpa_ratio"))
-		formatString: 0.000
 
 	partition FinancialDistribution = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\distributions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL"),
-			    Selected = Table.SelectColumns(Filtered0, {"period", "metric", "eligible_rows", "minimum", "p25", "median", "p75", "p90", "p95", "maximum"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"eligible_rows", Int64.Type}, {"minimum", type number}, {"p25", type number}, {"median", type number}, {"p75", type number}, {"p90", type number}, {"p95", type number}, {"maximum", type number}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\distributions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL"),
+				    Selected = Table.SelectColumns(Filtered0, {"period", "metric", "eligible_rows", "minimum", "p25", "median", "p75", "p90", "p95", "maximum"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"eligible_rows", Int64.Type}, {"minimum", type number}, {"p25", type number}, {"median", type number}, {"p75", type number}, {"p90", type number}, {"p95", type number}, {"maximum", type number}}, "en-US")
+				in
+				    Typed
+

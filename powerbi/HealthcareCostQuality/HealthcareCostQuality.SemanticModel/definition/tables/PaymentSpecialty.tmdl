@@ -1,0 +1,50 @@
+table PaymentSpecialty
+	lineageTag: af541773-a15c-447b-ae6f-d76baa0a5f05
+
+	measure 'Brand share, paid' = AVERAGE('PaymentSpecialty'[brand_claim_share_paid])
+		formatString: 0.0%
+		lineageTag: 5028a3ff-1a51-4cf5-822b-4f7112cb9261
+
+	measure 'Brand share, unpaid' = AVERAGE('PaymentSpecialty'[brand_claim_share_unpaid])
+		formatString: 0.0%
+		lineageTag: 502515c1-f604-4c7d-b531-fdc1aa803075
+
+	column specialty
+		dataType: string
+		lineageTag: ef86ba37-f686-44ce-a404-d468bb6448f3
+		summarizeBy: none
+		sourceColumn: specialty
+
+	column prescribers
+		dataType: int64
+		lineageTag: ca6f685f-1d5a-4f47-b524-f1b9c74c0f00
+		summarizeBy: none
+		sourceColumn: prescribers
+
+	column brand_claim_share_paid
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d255b53f-ac83-4156-9565-257a46376f1a
+		summarizeBy: none
+		sourceColumn: brand_claim_share_paid
+
+	column brand_claim_share_unpaid
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 71c7f6da-394c-407c-83e1-aef9dcc37d9b
+		summarizeBy: none
+		sourceColumn: brand_claim_share_unpaid
+
+	partition PaymentSpecialty = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\open_payments_prescribing\data\processed\a4_specialty_paid_vs_unpaid.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"specialty", "prescribers", "brand_claim_share_paid", "brand_claim_share_unpaid"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"specialty", type text}, {"prescribers", Int64.Type}, {"brand_claim_share_paid", type number}, {"brand_claim_share_unpaid", type number}}, "en-US"),
+				    Sorted = Table.Sort(Typed, {{"prescribers", Order.Descending}}),
+				    Top = Table.FirstN(Sorted, 8)
+				in
+				    Top
+

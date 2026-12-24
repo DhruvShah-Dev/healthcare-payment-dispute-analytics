@@ -1,0 +1,55 @@
+table HospitalDRG
+	lineageTag: a9eb24c1-8392-4064-b52d-639fffb4fcdc
+
+	measure 'Charge spread (P90/P10)' = AVERAGE('HospitalDRG'[charge_p90_p10])
+		formatString: 0.0"x"
+		lineageTag: 53cd6bef-c7e6-407e-9aa4-3eadf34d135d
+
+	measure 'Payment spread (P90/P10)' = AVERAGE('HospitalDRG'[pay_p90_p10])
+		formatString: 0.0"x"
+		lineageTag: 0f123847-1eb7-48a0-ad9e-3e17adcdf986
+
+	column drg
+		dataType: string
+		lineageTag: 1c436aea-246c-4f98-b2ba-54a59b003a12
+		summarizeBy: none
+		sourceColumn: drg
+
+	column discharges
+		dataType: double
+		lineageTag: d2dfcaa8-e7f2-45cf-bcfc-1bafb0785819
+		summarizeBy: none
+		sourceColumn: discharges
+
+	column charge_p90_p10
+		dataType: double
+		lineageTag: 15ea7fc4-0d21-4caa-b036-9e4cc99a6833
+		summarizeBy: none
+		sourceColumn: charge_p90_p10
+
+	column pay_p90_p10
+		dataType: double
+		lineageTag: b015c7a6-e362-497f-95b0-ae6b967bdc61
+		summarizeBy: none
+		sourceColumn: pay_p90_p10
+
+	column drg_label
+		dataType: string
+		lineageTag: 2d72cdbf-7b9e-4a9b-8982-c2bce28db168
+		summarizeBy: none
+		sourceColumn: drg_label
+
+	partition HospitalDRG = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\hospital_charge_variation\data\processed\a2_drg_spread.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"drg", "discharges", "charge_p90_p10", "pay_p90_p10"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"drg", type text}, {"discharges", type number}, {"charge_p90_p10", type number}, {"pay_p90_p10", type number}}, "en-US"),
+				    Sorted = Table.Sort(Typed, {{"discharges", Order.Descending}}),
+				    Top = Table.FirstN(Sorted, 12),
+				    Labeled = Table.AddColumn(Top, "drg_label", each "DRG " & [drg], type text)
+				in
+				    Labeled
+

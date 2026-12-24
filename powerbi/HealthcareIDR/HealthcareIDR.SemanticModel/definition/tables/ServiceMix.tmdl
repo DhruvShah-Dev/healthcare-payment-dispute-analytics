@@ -1,71 +1,89 @@
 table ServiceMix
+	lineageTag: 52e2abe7-8d3a-4843-82e7-bb68902092f9
+
+	measure 'Service location lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "location_of_service")
+		formatString: #,##0
+		lineageTag: 5d7b66f8-a6b4-4580-a9a3-2b3c9f1f80ff
+
+	measure 'Line type lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "line_item_type")
+		formatString: #,##0
+		lineageTag: f7e6618c-e7bc-41a3-984f-d0e85634b237
+
+	measure 'Recorded code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "recorded")
+		formatString: #,##0
+		lineageTag: c52202cf-8ef3-4146-a255-4e6abdee3051
+
+	measure 'Other recorded code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "other_recorded")
+		formatString: #,##0
+		lineageTag: 9bc21296-8064-400d-95bf-5866d62c3114
+
+	measure 'Missing or marked code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "missing_or_marked")
+		formatString: #,##0
+		lineageTag: b2ec61fe-09ea-4f64-875b-7304a3f841ae
+
 	column period
 		dataType: string
+		lineageTag: d3884bbf-6b38-4b71-9706-cf206fe75ab5
 		summarizeBy: none
 		sourceColumn: period
 
 	column category
 		dataType: string
+		lineageTag: 9a7fd398-d548-4d88-9f89-9bbea39b114e
 		summarizeBy: none
 		sourceColumn: category
 
 	column dimension
 		dataType: string
+		lineageTag: 6aeb81a0-dff4-49e4-909a-789ad1867e4e
 		summarizeBy: none
 		sourceColumn: dimension
 
 	column bucket_kind
 		dataType: string
+		lineageTag: 1345f230-dd6a-4ba9-902d-5f1410765101
 		summarizeBy: none
 		sourceColumn: bucket_kind
 
 	column value_bucket
 		dataType: string
+		lineageTag: 5610a7bf-0045-4610-b13a-ecbe5673b424
 		summarizeBy: none
 		sourceColumn: value_bucket
 
 	column line_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 8140888a-2dab-4c8c-8599-f1a05eb99b2c
 		summarizeBy: none
 		sourceColumn: line_rows
 
 	column denominator_lines
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 93e4bb6d-c228-4f64-9071-358fd97170f4
 		summarizeBy: none
 		sourceColumn: denominator_lines
 
 	column share
 		dataType: double
+		formatString: 0.0%
+		lineageTag: c81ba135-555f-4fe4-973c-5a11231d65e5
 		summarizeBy: none
 		sourceColumn: share
-		formatString: 0.0%
-
-	measure 'Recorded code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "recorded")
-		formatString: #,##0
-
-	measure 'Other recorded code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "other_recorded")
-		formatString: #,##0
-
-	measure 'Missing or marked code lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "service_code", 'ServiceMix'[bucket_kind] = "missing_or_marked")
-		formatString: #,##0
-
-	measure 'Service location lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "location_of_service")
-		formatString: #,##0
-
-	measure 'Line type lines' = CALCULATE(SUM('ServiceMix'[line_rows]), 'ServiceMix'[dimension] = "line_item_type")
-		formatString: #,##0
 
 	partition ServiceMix = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase5_2026-12-10_v2\mix_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Selected = Table.SelectColumns(Promoted, {"period", "category", "dimension", "bucket_kind", "value_bucket", "line_rows", "denominator_lines", "share"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"dimension", type text}, {"bucket_kind", type text}, {"value_bucket", type text}, {"line_rows", Int64.Type}, {"denominator_lines", Int64.Type}, {"share", type number}}, "en-US"),
-			    LabeledCategory = Table.TransformColumns(Typed, {{"category", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}}),
-			    Displayed = Table.AddColumn(LabeledCategory, "display_bucket", each if [bucket_kind] = "other_recorded" then "Other recorded" else if [bucket_kind] = "missing_or_marked" then "Missing or marked" else [value_bucket], type text),
-			    Removed = Table.RemoveColumns(Displayed, {"value_bucket"}),
-			    Renamed = Table.RenameColumns(Removed, {{"display_bucket", "value_bucket"}})
-			in
-			    Renamed
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase5_2026-12-10_v2\mix_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "category", "dimension", "bucket_kind", "value_bucket", "line_rows", "denominator_lines", "share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"dimension", type text}, {"bucket_kind", type text}, {"value_bucket", type text}, {"line_rows", Int64.Type}, {"denominator_lines", Int64.Type}, {"share", type number}}, "en-US"),
+				    LabeledCategory = Table.TransformColumns(Typed, {{"category", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}}),
+				    Displayed = Table.AddColumn(LabeledCategory, "display_bucket", each if [bucket_kind] = "other_recorded" then "Other recorded" else if [bucket_kind] = "missing_or_marked" then "Missing or marked" else [value_bucket], type text),
+				    Removed = Table.RemoveColumns(Displayed, {"value_bucket"}),
+				    Renamed = Table.RenameColumns(Removed, {{"display_bucket", "value_bucket"}})
+				in
+				    Renamed
+

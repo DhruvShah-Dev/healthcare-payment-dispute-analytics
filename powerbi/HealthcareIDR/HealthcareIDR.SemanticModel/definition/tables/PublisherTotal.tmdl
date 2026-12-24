@@ -1,55 +1,71 @@
 table PublisherTotal
+	lineageTag: 07c9afd8-16d7-47ea-ba9c-2700e52ef03d
+
+	measure 'Disputes started' = SUM('PublisherTotal'[initiations])
+		formatString: #,##0
+		lineageTag: 60a80db9-c42b-4c23-832d-d57f2dc6a0fc
+
+	measure 'Disputes closed' = SUM('PublisherTotal'[closures])
+		formatString: #,##0
+		lineageTag: 55b25b8f-f89e-442a-ba70-4d8a405110cc
+
+	measure 'Payment decisions' = SUM('PublisherTotal'[payment_determinations])
+		formatString: #,##0
+		lineageTag: 55eb0ee7-76a7-4402-9cc0-9b80be6600f2
+
+	measure 'Closed / started' = DIVIDE([Disputes closed], [Disputes started])
+		formatString: 0.0%
+		lineageTag: 6cca326b-e2e9-484d-b059-cf34bcd32745
+
 	column period
 		dataType: string
+		lineageTag: 8c2da68f-12ec-47dc-806b-1baed46eca75
 		summarizeBy: none
 		sourceColumn: period
 
 	column scope
 		dataType: string
+		lineageTag: 59922941-85a7-4a87-b725-ba0ee01ad0b8
 		summarizeBy: none
 		sourceColumn: scope
 
 	column initiations
 		dataType: int64
+		formatString: #,##0
+		lineageTag: ade1660b-df81-4a5d-8268-78b069e2f8e1
 		summarizeBy: none
 		sourceColumn: initiations
 
 	column closures
 		dataType: int64
+		formatString: #,##0
+		lineageTag: d9ce0d41-87d7-4151-8e32-4001a34906ee
 		summarizeBy: none
 		sourceColumn: closures
 
 	column payment_determinations
 		dataType: int64
+		formatString: #,##0
+		lineageTag: f4c3602f-fe42-4026-9542-6d69cfc31f4a
 		summarizeBy: none
 		sourceColumn: payment_determinations
 
 	column closure_to_initiation_throughput
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 81f50ba4-af04-4b22-8429-230d46f51749
 		summarizeBy: none
 		sourceColumn: closure_to_initiation_throughput
-		formatString: 0.0%
-
-	measure 'Disputes started' = SUM('PublisherTotal'[initiations])
-		formatString: #,##0
-
-	measure 'Disputes closed' = SUM('PublisherTotal'[closures])
-		formatString: #,##0
-
-	measure 'Payment decisions' = SUM('PublisherTotal'[payment_determinations])
-		formatString: #,##0
-
-	measure 'Closed / started' = DIVIDE([Disputes closed], [Disputes started])
-		formatString: 0.0%
 
 	partition PublisherTotal = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Filtered0 = Table.SelectRows(Promoted, each [scope] = "total"),
-			    Selected = Table.SelectColumns(Filtered0, {"period", "scope", "initiations", "closures", "payment_determinations", "closure_to_initiation_throughput"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"initiations", Int64.Type}, {"closures", Int64.Type}, {"payment_determinations", Int64.Type}, {"closure_to_initiation_throughput", type number}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Filtered0 = Table.SelectRows(Promoted, each [scope] = "total"),
+				    Selected = Table.SelectColumns(Filtered0, {"period", "scope", "initiations", "closures", "payment_determinations", "closure_to_initiation_throughput"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"initiations", Int64.Type}, {"closures", Int64.Type}, {"payment_determinations", Int64.Type}, {"closure_to_initiation_throughput", type number}}, "en-US")
+				in
+				    Typed
+

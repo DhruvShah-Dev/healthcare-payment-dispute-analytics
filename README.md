@@ -94,6 +94,7 @@ Full results and limits: [screening findings](lenses/access_gaps/reports/screeni
 |---|---|---|
 | **Interactive dashboard** | Six views with category filter, light/dark themes and a table view for every chart. One self-contained HTML file, built locally from the accepted aggregates (not committed). | [dashboard/](dashboard/README.md) |
 | **Power BI report** | Six-page PBIP over the same accepted aggregates (open in Power BI Desktop). | [powerbi/](powerbi/README.md) |
+| **Whole-project Power BI report** | 12-page PBIP across payment disputes, readmissions and the lenses. | [powerbi/HealthcareCostQuality](powerbi/HealthcareCostQuality/README.md) |
 | **Screening map for a field team** | Three-page PBIP: county map, ranked visit list with ZIP detail, and a read-before-use page. | [powerbi/ScreeningOpportunity](powerbi/ScreeningOpportunity/README.md) |
 | **Findings** | Volume and mix, financial distributions, outcomes, operations. | [EDA](docs/EDA_FINDINGS.md) · [Financial](docs/FINANCIAL_FINDINGS.md) · [Outcomes](docs/OUTCOME_FINDINGS.md) · [Operations](docs/OPERATIONS_FINDINGS.md) |
 | **Definitions & grain** | KPI contracts, data grain, dictionary, transformation rules. | [KPIs](docs/KPI_DEFINITIONS.md) · [Grain](docs/DATA_GRAIN.md) · [Dictionary](docs/DATA_DICTIONARY.md) |

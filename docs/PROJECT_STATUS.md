@@ -1,5 +1,11 @@
 # Project status
 
+## Power BI full visual rebuild, v20 (2026-12-13)
+
+At the owner's request ("complete rebuild with colors and professionalism"), the PBIP was rebuilt visually within the D-0025/D-0026 descriptive scope. New design system: navy header band per page, colour-accented KPI cards, white bordered chart panels on a soft canvas, styled tables, one colour per concept (started blue, closed navy, decisions/provider teal, ratio amber, caveat coral), a note strip per page, zero-based line axes, native chart titles, and a sixth "About the data" page (sources, three populations, reading guide, limits). The overview adds a Closed / started card and a separate payment-decisions column chart; the outcomes page adds three cards using existing measures. No source table, measure, population separation, KPI or methodology changed. The accepted build is `data/manifests/powerbi_phase9_2026-12-12_v20.json` (now 6 pages, 60 visual files); v18/v19 are retained as earlier iterations.
+
+**Verification:** `python -B -m src.validate_phase9_pbip` passed for v20 with unchanged reconciled totals; all 60 visual files and the new page passed a structural JSON-schema check; a layout check found no out-of-bounds or unintended overlapping visuals; 25 tests passed. **NOT VERIFIED:** Power BI Desktop rendering (no desktop-control tool was available); styling properties such as card callout sizes, table header colours, slicer dropdown mode and line widths have not been seen rendered. Open the PBIP, Refresh now, Apply changes, and inspect all six pages. Nothing was committed or pushed.
+
 ## STAR README and dashboard figures (2026-12-12)
 
 The owner requested a concise, paper-style root README using Situation, Task, Action, and Result without implementation-phase narration. `README.md` now centers the business question, method, three population-qualified observations, and limitations. Three screenshots captured from the existing local web dashboard were added under `docs/images/` for published activity, recognized-side outcomes, and Single-item offer gaps. No analytical calculation, source, raw file, dashboard code, or core methodology was changed. This was initially a local presentation edit; the owner subsequently authorized a scoped push to private `main` under D-0031. No deployment or public release was authorized.
@@ -262,3 +268,9 @@ Seven lenses were added under `lenses/` beside readmissions (decision D-0033): `
 ## Screening opportunity map (2026-12-24)
 
 The access gaps lens now ranks all 3,143 counties by estimated adults aged 45-75 not up to date with colorectal screening and by adult primary care physicians (decision D-0034). Verified on 2026-12-24: `python -B -m pytest tests -q` in `lenses/access_gaps` passed 21 tests; `powerbi/ScreeningOpportunity` was opened and refreshed in Power BI Desktop, and its totals matched the SQL exports. Known limits: 2022 screening responses, physicians only, approximate ZIP placement, no Connecticut ZIP detail. Slicer clicks were not tested. The owner approved the sources and asked for the push to `main` the same day.
+
+## Power BI reports published (2026-12-24)
+
+The owner asked for the `HealthcareIDR` redesign and the 12-page `HealthcareCostQuality` report to be committed and pushed (decision D-0035). `HealthcareIDR` is recorded as `data/manifests/powerbi_phase9_2026-12-24_v21.json`: the v20 report after a Power BI Desktop save, with no change to measures, sources or layout. `python -B -m src.validate_phase9_pbip` passed for v21 and 25 unit tests passed.
+
+Both reports were opened in Power BI Desktop. Seen rendered: Publisher overview, Determination outcomes and About the data in `HealthcareIDR`, and Overview in `HealthcareCostQuality`. The other pages were not viewed. Known flaw: labels under the headline cards are clipped at the bottom.

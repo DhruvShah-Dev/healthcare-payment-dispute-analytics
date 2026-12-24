@@ -1,0 +1,39 @@
+table PartDGap
+	lineageTag: b87a031c-0a44-4994-877a-cf4b0852dfd5
+
+	measure 'Gross gap ($M)' = SUM('PartDGap'[gap_musd])
+		formatString: $#,##0
+		lineageTag: e1716ca6-c924-4007-8dbf-596f1b65a216
+
+	column generic_name
+		dataType: string
+		lineageTag: 061be593-299f-4d63-bc96-61b49fa95eec
+		summarizeBy: none
+		sourceColumn: generic_name
+
+	column gross_gap_conservative
+		dataType: double
+		lineageTag: ec6eab0e-a039-4465-b3fa-08903c14a592
+		summarizeBy: none
+		sourceColumn: gross_gap_conservative
+
+	column gap_musd
+		dataType: double
+		lineageTag: 950c87e0-b4eb-4998-b78f-ee6a2a5001f1
+		summarizeBy: none
+		sourceColumn: gap_musd
+
+	partition PartDGap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\part_d_spending\data\processed\a4_generic_gap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"generic_name", "gross_gap_conservative"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"generic_name", type text}, {"gross_gap_conservative", type number}}, "en-US"),
+				    Sorted = Table.Sort(Typed, {{"gross_gap_conservative", Order.Descending}}),
+				    Top = Table.FirstN(Sorted, 12),
+				    Scaled = Table.AddColumn(Top, "gap_musd", each [gross_gap_conservative] / 1000000, type number)
+				in
+				    Scaled
+

@@ -1,0 +1,61 @@
+table IdrTotal
+	lineageTag: d713dd29-09f6-4006-8f14-c17625a5f9be
+
+	measure 'Disputes started' = SUM('IdrTotal'[initiations])
+		formatString: #,##0
+		lineageTag: da0fc712-b7a7-42b7-bdfe-edc0677d3fbb
+
+	measure 'Disputes closed' = SUM('IdrTotal'[closures])
+		formatString: #,##0
+		lineageTag: 232deafb-ada0-4255-a310-4c4c9d21760f
+
+	measure 'Payment decisions' = SUM('IdrTotal'[payment_determinations])
+		formatString: #,##0
+		lineageTag: 0b0caa2e-e7e6-4798-ba9d-f310af18811f
+
+	measure 'Closed per started' = DIVIDE([Disputes closed], [Disputes started])
+		formatString: 0.0%
+		lineageTag: 12f21cc9-f457-4ff2-a586-88b1e30534ce
+
+	column period
+		dataType: string
+		lineageTag: ac566f71-d22f-43b9-aee2-f99a8b8f0e84
+		summarizeBy: none
+		sourceColumn: period
+
+	column scope
+		dataType: string
+		lineageTag: 30405730-7cca-46a0-8541-7c309e5b5ce4
+		summarizeBy: none
+		sourceColumn: scope
+
+	column initiations
+		dataType: int64
+		lineageTag: 61eae307-5d1e-4521-a9d9-e84b8f154bd0
+		summarizeBy: none
+		sourceColumn: initiations
+
+	column closures
+		dataType: int64
+		lineageTag: dec9061e-831b-424b-af96-d9dc033fe108
+		summarizeBy: none
+		sourceColumn: closures
+
+	column payment_determinations
+		dataType: int64
+		lineageTag: ecd9b740-f187-4091-9913-7659eeb1093e
+		summarizeBy: none
+		sourceColumn: payment_determinations
+
+	partition IdrTotal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "scope", "initiations", "closures", "payment_determinations"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"initiations", Int64.Type}, {"closures", Int64.Type}, {"payment_determinations", Int64.Type}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [scope] = "total")
+				in
+				    Kept
+

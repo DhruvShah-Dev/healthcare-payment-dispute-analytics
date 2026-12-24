@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "caveat",
   "position": {
-    "x": 840,
-    "y": 532,
+    "x": 32,
+    "y": 660,
     "z": 1,
-    "height": 156,
-    "width": 408,
-    "tabOrder": 0
+    "height": 46,
+    "width": 1216,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -20,16 +19,80 @@
               {
                 "textRuns": [
                   {
-                    "value": "Split and missing/other parents remain outside the directional denominator. Defaults are included in primary rates. The default table is a fixed full-window reference.",
+                    "value": "Defaults are included in primary rates. The default table is a fixed full-period reference and ignores the slicer.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11px",
-                      "color": "#506679"
+                      "fontSize": "12px",
+                      "color": "#5C4300"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF6E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F0D79A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
           }
         }
       ]

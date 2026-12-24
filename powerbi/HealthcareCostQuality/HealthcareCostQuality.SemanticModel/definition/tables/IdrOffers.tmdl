@@ -1,0 +1,51 @@
+table IdrOffers
+	lineageTag: 378aea9c-059b-4ae6-a275-f5564b9af580
+
+	measure 'Median offer gap (USD)' = IF(HASONEVALUE('IdrOffers'[period]), CALCULATE(MAX('IdrOffers'[median]), 'IdrOffers'[metric] = "offer_gap_abs_usd"))
+		formatString: $#,##0
+		lineageTag: e44cb26f-2bdf-4417-bafb-5c687120ea4f
+
+	measure 'Median offer / QPA' = IF(HASONEVALUE('IdrOffers'[period]), CALCULATE(MAX('IdrOffers'[median]), 'IdrOffers'[metric] = "prevailing_to_qpa_ratio"))
+		formatString: 0.00
+		lineageTag: 5e9af969-a93d-4d11-a4e8-f13470c06c59
+
+	measure 'Usable offer records' = CALCULATE(SUM('IdrOffers'[eligible_rows]), 'IdrOffers'[metric] = "offer_gap_abs_usd")
+		formatString: #,##0
+		lineageTag: 65eb746f-82e3-44b5-9097-b88b19edcaca
+
+	column period
+		dataType: string
+		lineageTag: bf608ae0-9e37-42dc-9967-1a6502f7617a
+		summarizeBy: none
+		sourceColumn: period
+
+	column metric
+		dataType: string
+		lineageTag: feacf86e-4565-40da-a836-45f031e1a8d5
+		summarizeBy: none
+		sourceColumn: metric
+
+	column eligible_rows
+		dataType: int64
+		lineageTag: 59b698cc-71fe-46a0-8a67-b2b99444991f
+		summarizeBy: none
+		sourceColumn: eligible_rows
+
+	column median
+		dataType: double
+		lineageTag: 4c890e08-1f6d-430f-9c50-9d6362616a6e
+		summarizeBy: none
+		sourceColumn: median
+
+	partition IdrOffers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\distributions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "metric", "eligible_rows", "median"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"eligible_rows", Int64.Type}, {"median", type number}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [period] <> "ALL")
+				in
+				    Kept
+

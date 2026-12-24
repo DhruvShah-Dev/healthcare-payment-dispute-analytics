@@ -1,0 +1,37 @@
+table NursingQuintile
+	lineageTag: d72cbc87-7159-4816-bab8-23cec2994ba4
+
+	measure 'Median survey score' = AVERAGE('NursingQuintile'[median_health_score])
+		formatString: 0
+		lineageTag: 61b9aabd-5e3b-40ab-9097-1d433a07e9cb
+
+	column staffing_quintile
+		dataType: int64
+		lineageTag: 91b220a5-59ce-4123-8e8b-e8fecfc9173b
+		summarizeBy: none
+		sourceColumn: staffing_quintile
+
+	column median_health_score
+		dataType: double
+		lineageTag: 24833b7c-0596-4c10-8c07-4ffeec40abb3
+		summarizeBy: none
+		sourceColumn: median_health_score
+
+	column quintile
+		dataType: string
+		lineageTag: b1b8ad60-4662-4b46-ac25-57d3d295d67a
+		summarizeBy: none
+		sourceColumn: quintile
+
+	partition NursingQuintile = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\nursing_home_quality\data\processed\a2_staffing_quintiles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"staffing_quintile", "median_health_score"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"staffing_quintile", Int64.Type}, {"median_health_score", type number}}, "en-US"),
+				    Labeled = Table.AddColumn(Typed, "quintile", each "Q" & Text.From([staffing_quintile]), type text)
+				in
+				    Labeled
+

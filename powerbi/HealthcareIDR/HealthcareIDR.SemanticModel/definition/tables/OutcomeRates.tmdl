@@ -1,101 +1,130 @@
 table OutcomeRates
+	lineageTag: 9ba32d6f-bbc2-40e5-818f-17426cd5808a
+
+	measure 'Provider parents' = SUM('OutcomeRates'[provider_parents])
+		formatString: #,##0
+		lineageTag: 98a2d77f-a833-429d-a56c-4655296d6720
+
+	measure 'Payer parents' = SUM('OutcomeRates'[payer_parents])
+		formatString: #,##0
+		lineageTag: ca257f53-0e0f-4872-81c5-0ef553b46494
+
+	measure 'Directional parents' = SUM('OutcomeRates'[directional_parents])
+		formatString: #,##0
+		lineageTag: c56f5c3b-0083-4536-aaab-a4dd225dd0e5
+
+	measure 'All parents' = SUM('OutcomeRates'[all_parents])
+		formatString: #,##0
+		lineageTag: aa66bb74-d0f3-4393-b462-7a81c0be3373
+
+	measure 'Directional coverage' = DIVIDE([Directional parents], [All parents])
+		formatString: 0.0%
+		lineageTag: 98750403-9feb-461c-8c2d-cbea27f49e1a
+
+	measure 'Provider share of clear decisions' = DIVIDE([Provider parents], [Directional parents])
+		formatString: 0.0%
+		lineageTag: 0199e08f-af87-4b0e-adb3-7b9b93530f29
+
 	column period
 		dataType: string
+		lineageTag: 073a14c4-a3ec-4b76-921d-3c411ee62985
 		summarizeBy: none
 		sourceColumn: period
 
 	column category
 		dataType: string
+		lineageTag: b275591f-c606-4533-883c-05718a02bd4f
 		summarizeBy: none
 		sourceColumn: category
 
 	column all_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 4d18a01d-d441-44f6-b52f-c4a59488ab8c
 		summarizeBy: none
 		sourceColumn: all_parents
 
 	column provider_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: b88a79f9-efab-4de8-90d1-bb57fc751b1f
 		summarizeBy: none
 		sourceColumn: provider_parents
 
 	column payer_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 3b47fd9e-b92a-4750-8504-782c159d8bb0
 		summarizeBy: none
 		sourceColumn: payer_parents
 
 	column split_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 77147287-605c-4803-835b-fab8bbd048a2
 		summarizeBy: none
 		sourceColumn: split_parents
 
 	column missing_or_other_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 911bc430-e1fb-45e5-8727-78cf1b253599
 		summarizeBy: none
 		sourceColumn: missing_or_other_parents
 
 	column inconsistent_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: a231bef2-5fc2-49a9-a390-fa91e1e5c82f
 		summarizeBy: none
 		sourceColumn: inconsistent_parents
 
 	column directional_parents
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 3b136a2c-5d10-4701-b74f-9b6c0595033d
 		summarizeBy: none
 		sourceColumn: directional_parents
 
 	column provider_rate
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 27f8686c-fde5-4826-b8e2-dab2328e3699
 		summarizeBy: none
 		sourceColumn: provider_rate
-		formatString: 0.0%
 
 	column payer_rate
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 8f37ca57-48c2-4e78-b7ac-7757f16af6c2
 		summarizeBy: none
 		sourceColumn: payer_rate
-		formatString: 0.0%
 
 	column directional_coverage
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 92f534e8-3f70-47a2-9bcd-c84a4d6871f8
 		summarizeBy: none
 		sourceColumn: directional_coverage
-		formatString: 0.0%
 
 	column split_share
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 3172d7cc-6c24-4d09-ab0f-b67e4afbac45
 		summarizeBy: none
 		sourceColumn: split_share
-		formatString: 0.0%
-
-	measure 'Provider parents' = SUM('OutcomeRates'[provider_parents])
-		formatString: #,##0
-
-	measure 'Payer parents' = SUM('OutcomeRates'[payer_parents])
-		formatString: #,##0
-
-	measure 'Directional parents' = SUM('OutcomeRates'[directional_parents])
-		formatString: #,##0
-
-	measure 'All parents' = SUM('OutcomeRates'[all_parents])
-		formatString: #,##0
-
-	measure 'Provider share of clear decisions' = DIVIDE([Provider parents], [Directional parents])
-		formatString: 0.0%
-
-	measure 'Directional coverage' = DIVIDE([Directional parents], [All parents])
-		formatString: 0.0%
 
 	partition OutcomeRates = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL_PERIODS"),
-			    Filtered1 = Table.SelectRows(Filtered0, each [category] <> "all_categories"),
-			    Selected = Table.SelectColumns(Filtered1, {"period", "category", "all_parents", "provider_parents", "payer_parents", "split_parents", "missing_or_other_parents", "inconsistent_parents", "directional_parents", "provider_rate", "payer_rate", "directional_coverage", "split_share"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"split_parents", Int64.Type}, {"missing_or_other_parents", Int64.Type}, {"inconsistent_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}, {"payer_rate", type number}, {"directional_coverage", type number}, {"split_share", type number}}, "en-US"),
-			    LabeledCategory = Table.TransformColumns(Typed, {{"category", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}})
-			in
-			    LabeledCategory
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL_PERIODS"),
+				    Filtered1 = Table.SelectRows(Filtered0, each [category] <> "all_categories"),
+				    Selected = Table.SelectColumns(Filtered1, {"period", "category", "all_parents", "provider_parents", "payer_parents", "split_parents", "missing_or_other_parents", "inconsistent_parents", "directional_parents", "provider_rate", "payer_rate", "directional_coverage", "split_share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"payer_parents", Int64.Type}, {"split_parents", Int64.Type}, {"missing_or_other_parents", Int64.Type}, {"inconsistent_parents", Int64.Type}, {"directional_parents", Int64.Type}, {"provider_rate", type number}, {"payer_rate", type number}, {"directional_coverage", type number}, {"split_share", type number}}, "en-US"),
+				    LabeledCategory = Table.TransformColumns(Typed, {{"category", each if _ = "air_ambulance" then "Air ambulance" else if _ = "emergency_nonemergency" then "Emergency / nonemergency" else _, type text}})
+				in
+				    LabeledCategory
+

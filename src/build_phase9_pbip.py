@@ -10,6 +10,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 
@@ -24,12 +25,16 @@ MANIFESTS = {
     8: "operations_phase8_2026-12-10_v3.json",
 }
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
-NAVY = "#17324D"
-TEAL = "#087E8B"
-BLUE = "#2D8CBE"
-AMBER = "#D99828"
-SLATE = "#506679"
-CANVAS = "#F4F7FA"
+NAVY = "#0F2A43"
+TEAL = "#0B7A75"
+BLUE = "#2F80C0"
+AMBER = "#E3A008"
+CORAL = "#D1603D"
+SLATE = "#4B6074"
+CANVAS = "#EEF2F6"
+PANEL_LINE = "#D5DEE8"
+NOTE_FILL = "#FFF6E0"
+PALE = "#C9E4E6"
 
 # These tables retain their source grain. No relationships cross populations.
 TABLES = {
@@ -197,6 +202,8 @@ def tmdl_model(sources: dict[int, dict]) -> dict[str, int]:
         for column, dtype in columns.items():
             lines += [f"\tcolumn {column}", f"\t\tdataType: {dtype}",
                       "\t\tsummarizeBy: none", f"\t\tsourceColumn: {column}", ""]
+            if dtype == "int64":
+                lines.insert(len(lines) - 1, "\t\tformatString: #,##0")
             if dtype == "double" and (column.endswith("rate") or column.endswith("coverage")
                                       or column.endswith("share") or column.endswith("throughput")):
                 lines.insert(len(lines) - 1, "\t\tformatString: 0.0%")
@@ -256,9 +263,10 @@ def projection(table: str, name: str, kind: str = "Column") -> dict:
 
 def visual(name: str, visual_type: str, x: int, y: int, w: int, h: int,
            roles: dict[str, list[tuple[str, str, str]]] | None = None,
-           text: str | None = None) -> dict:
+           text: str | list | None = None, fill: str | None = None, line: str | None = None,
+           z: int = 1) -> dict:
     result = {"$schema": SCHEMA + "visualContainer/2.9.0/schema.json", "name": name,
-              "position": {"x": x, "y": y, "z": 1, "height": h, "width": w, "tabOrder": 0},
+              "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": 0},
               "visual": {"visualType": visual_type, "drillFilterOtherVisuals": False}}
     if roles:
         aliases = {
@@ -295,31 +303,67 @@ def visual(name: str, visual_type: str, x: int, y: int, w: int, h: int,
                 "sort": [{"field": field(table, prop, kind), "direction": "Descending"}],
                 "isDefaultSort": False,
             }
+    literal = lambda v: {"expr": {"Literal": {"Value": v}}}
+    solid = lambda c: {"solid": {"color": literal(f"'{c}'")}}
+    objects = result["visual"].setdefault("objects", {})
     if visual_type == "card":
-        millions = name in {"initiations", "closures", "determinations", "other_code", "duration_checked"}
-        result["visual"]["objects"] = {"labels": [{"properties": {
-            "labelDisplayUnits": {"expr": {"Literal": {"Value": "1000000D" if millions else "1D"}}},
-            "labelPrecision": {"expr": {"Literal": {"Value": "1L" if millions else "0L"}}},
-        }}]}
-    chart_colors = {"bars_0": TEAL, "bars_1": BLUE, "bars_2": NAVY,
+        units, precision, color = CARDS.get(name, ("1D", "0L", NAVY))
+        objects["labels"] = [{"properties": {
+            "labelDisplayUnits": literal(units), "labelPrecision": literal(precision),
+            "color": solid(color), "fontSize": literal("30D"), "fontFamily": literal("'Segoe UI Semibold'")}}]
+        objects["categoryLabels"] = [{"properties": {
+            "show": literal("true"), "color": solid(SLATE), "fontSize": literal("12D")}}]
+    chart_colors = {"bars_0": TEAL, "bars_1": BLUE, "bars_2": NAVY, "decisions": TEAL,
                     "gap_trend": TEAL, "ratio_trend": AMBER,
                     "provider_trend": TEAL, "throughput": NAVY}
     if name in chart_colors:
-        result["visual"]["objects"] = {"dataPoint": [{"properties": {
-            "defaultColor": {"solid": {"color": {"expr": {
-                "Literal": {"Value": f"'{chart_colors[name]}'"}}}}}}}]}
-    if text is not None:
-        if name == "title":
-            size, color, family = "28px", NAVY, "Segoe UI Semibold"
-        elif name.endswith("label") or name.startswith("label_") or name in ("gap_label", "ratio_label", "coverage_label", "defaults_label", "duration_label"):
-            size, color, family = "15px", NAVY, "Segoe UI Semibold"
-        elif name == "caveat":
-            size, color, family = "11px", SLATE, "Segoe UI"
+        objects["dataPoint"] = [{"properties": {"defaultColor": solid(chart_colors[name])}}]
+    if visual_type in ("lineChart", "barChart", "clusteredColumnChart"):
+        axis = {"showAxisTitle": literal("false"), "labelColor": solid(SLATE), "fontSize": literal("11D"),
+                "gridlineColor": solid("#E4EAF0")}
+        if visual_type == "lineChart":
+            axis["start"] = literal("0D")
+        if visual_type == "barChart":
+            axis["show"] = literal("false")
+            axis["gridlineShow"] = literal("false")
+        objects["valueAxis"] = [{"properties": axis}]
+        objects["categoryAxis"] = [{"properties": {
+            "showAxisTitle": literal("false"), "labelColor": solid(SLATE), "fontSize": literal("11D")}}]
+        if visual_type != "lineChart":
+            objects["labels"] = [{"properties": {
+                "show": literal("true"), "color": solid(NAVY), "fontSize": literal("11D")}}]
         else:
-            size, color, family = "13px", SLATE, "Segoe UI"
-        result["visual"]["objects"] = {"general": [{"properties": {"paragraphs": [
-            {"textRuns": [{"value": text, "textStyle": {
-                "fontFamily": family, "fontSize": size, "color": color}}]}]}}]}
+            objects["lineStyles"] = [{"properties": {"strokeWidth": literal("3D")}}]
+        if name in ("trend", "decisions"):
+            objects["legend"] = [{"properties": {"show": literal("true" if name == "trend" else "false"),
+                                                 "position": literal("'Top'"), "fontSize": literal("12D")}}]
+    if visual_type == "tableEx":
+        objects["columnHeaders"] = [{"properties": {
+            "backColor": solid(NAVY), "fontColor": solid("#FFFFFF"), "fontSize": literal("12D")}}]
+        objects["values"] = [{"properties": {
+            "fontSize": literal("12D"), "fontColorPrimary": solid(NAVY),
+            "backColorPrimary": solid("#FFFFFF"), "backColorSecondary": solid("#F3F7FA")}}]
+    if visual_type == "slicer" and name == "period_filter":
+        objects["data"] = [{"properties": {"mode": literal("'Dropdown'")}}]
+    if text is not None:
+        if isinstance(text, str):
+            text = [(text, 13, SLATE, "Segoe UI")]
+        objects["general"] = [{"properties": {"paragraphs": [
+            {"textRuns": [{"value": value, "textStyle": {
+                "fontFamily": family, "fontSize": f"{size}px", "color": color}}]}
+            for value, size, color, family in text]}}]
+        if fill is not None:
+            result["visual"]["visualContainerObjects"] = box_style(fill, line)
+    return result
+
+
+def box_style(fill: str, line: str | None = None, radius: int = 8) -> dict:
+    literal = lambda v: {"expr": {"Literal": {"Value": v}}}
+    result = {"background": [{"properties": {"show": literal("true"),
+              "color": {"solid": {"color": literal(f"'{fill}'")}}, "transparency": literal("0D")}}]}
+    if line:
+        result["border"] = [{"properties": {"show": literal("true"),
+                  "color": {"solid": {"color": literal(f"'{line}'")}}, "radius": literal(f"{radius}D")}}]
     return result
 
 
@@ -332,14 +376,116 @@ def measure(table: str, name: str) -> tuple[str, str, str]:
 
 
 def add_visual(page: Path, name: str, kind: str, box: tuple[int, int, int, int],
-               roles: dict | None = None, text: str | None = None) -> None:
-    write_json(page / "visuals" / name / "visual.json", visual(name, kind, *box, roles, text))
+               roles: dict | None = None, text: str | list | None = None, fill: str | None = None,
+               line: str | None = None, z: int = 1) -> None:
+    write_json(page / "visuals" / name / "visual.json", visual(name, kind, *box, roles, text, fill, line, z))
+
+
+ALT_TEXT = {
+    "trend": "Published dispute starts and closures by quarter. These are separate period counts.",
+    "decisions": "Published payment decisions by quarter.",
+    "bars_0": "Recorded service code lines, ranked by count. Other and missing codes are shown separately.",
+    "bars_1": "Service location lines, ranked by count. These are service lines, not disputes.",
+    "bars_2": "Line item types ranked by service line count, including batched and single items.",
+    "gap_trend": "Median absolute difference between submitted provider and plan offers by quarter, in US dollars.",
+    "ratio_trend": "Median selected offer divided by recorded QPA by quarter for eligible Single-item rows.",
+    "coverage": "Quarter and measure table of reviewed records, usable records, and the share usable.",
+    "provider_trend": "Provider share among decisions with a clear provider or payer selection by quarter.",
+    "outcome_table": "Quarter table of provider share among clear provider or payer decisions.",
+    "defaults": "Full-period provider share by default status; this reference does not respond to the category slicer.",
+    "throughput": "Same-quarter disputes closed divided by disputes started. This is period throughput, not cohort resolution.",
+    "category_table": "Quarter and dispute-type table of same-quarter closed-to-started throughput.",
+    "duration_checked": "Count of dispute-parent timing records checked for source-field consistency.",
+    "duration_conflicts": "Count of dispute parents with conflicting numeric timing values.",
+    "initiations": "Published disputes started across 2023 Q1 through 2025 Q4.",
+    "closures": "Published disputes closed across 2023 Q1 through 2025 Q4.",
+    "determinations": "Published payment determinations across 2023 Q1 through 2025 Q4.",
+    "ratio_card": "Published disputes closed divided by disputes started over the whole period.",
+    "other_code": "Service lines with an other recorded service code bucket.",
+    "missing_code": "Service lines with a missing or marked service code.",
+    "period_filter": "Select the reporting quarter for observed service lines.",
+    "category_filter": "Select the dispute type shown on this page.",
+    "share_card": "Provider share among clear provider or payer decisions for the selected dispute type.",
+    "clear_card": "Number of decisions that clearly selected the provider or the payer.",
+    "coverage_card": "Share of all decisions that clearly selected the provider or the payer.",
+}
+
+# Native panel titles; None hides the title.
+TITLES = {
+    "trend": "Disputes started vs closed, by quarter",
+    "decisions": "Payment decisions, by quarter",
+    "bars_0": "Recorded service codes",
+    "bars_1": "Service locations",
+    "bars_2": "Line item types",
+    "gap_trend": "Median absolute offer gap (USD)",
+    "ratio_trend": "Median selected offer / QPA",
+    "coverage": "Eligible records by quarter",
+    "provider_trend": "Provider share of clear decisions, by quarter",
+    "outcome_table": "Quarterly values",
+    "defaults": "Defaulted disputes (full period)",
+    "throughput": "Closed / started, by quarter",
+    "category_table": "Closed / started by dispute type",
+}
+
+# Card number style: display units, precision, callout colour.
+CARDS = {
+    "initiations": ("1000000D", "1L", BLUE), "closures": ("1000000D", "1L", NAVY),
+    "determinations": ("1000000D", "1L", TEAL), "ratio_card": ("1D", "1L", AMBER),
+    "other_code": ("1000000D", "1L", BLUE), "missing_code": ("1D", "0L", CORAL),
+    "share_card": ("1D", "1L", TEAL), "clear_card": ("1000000D", "2L", NAVY),
+    "coverage_card": ("1D", "1L", BLUE), "duration_checked": ("1000000D", "2L", NAVY),
+    "duration_conflicts": ("1D", "0L", TEAL),
+}
+
+
+def container_objects(name: str, description: str) -> dict:
+    literal = lambda v: {"expr": {"Literal": {"Value": v}}}
+    result = box_style("#FFFFFF", PANEL_LINE)
+    result["general"] = [{"properties": {"altText": literal(f"'{description}'")}}]
+    title = {"show": literal("true" if TITLES.get(name) else "false")}
+    if TITLES.get(name):
+        title |= {"text": literal(f"'{TITLES[name]}'"), "fontColor": {"solid": {"color": literal(f"'{NAVY}'")}},
+                  "fontSize": literal("14D"), "fontFamily": literal("'Segoe UI Semibold'")}
+    result["title"] = [{"properties": title}]
+    return result
+
+
+def finish_accessibility(pages: dict[str, str]) -> None:
+    """Write a spatial reading order and stable descriptions for data visuals."""
+    for page_id in pages.values():
+        paths = list((REPORT / "pages" / page_id / "visuals").glob("*/visual.json"))
+        entries = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in paths]
+        entries.sort(key=lambda pair: (pair[1]["position"]["y"], pair[1]["position"]["x"], pair[1]["position"]["z"]))
+        for order, (path, item) in enumerate(entries):
+            item["position"]["tabOrder"] = order
+            if item["visual"]["visualType"] != "textbox":
+                description = ALT_TEXT.get(item["name"])
+                if description is None:
+                    raise ValueError(f"Missing alt text for {page_id}/{item['name']}")
+                item["visual"]["visualContainerObjects"] = container_objects(item["name"], description)
+            write_json(path, item)
+
+
+def chrome(page: Path, title: str, subtitle: str, note: str | None) -> None:
+    """Header band and note strip shared by every page."""
+    add_visual(page, "title", "textbox", (0, 0, 1280, 84),
+               text=[(title, 26, "#FFFFFF", "Segoe UI Semibold"), (subtitle, 13, PALE, "Segoe UI")],
+               fill=NAVY)
+    if note:
+        add_visual(page, "caveat", "textbox", (32, 660, 1216, 46), text=[(note, 12, "#5C4300", "Segoe UI")],
+                   fill=NOTE_FILL, line="#F0D79A")
+
+
+def card(page: Path, name: str, measure_ref: tuple, box: tuple[int, int, int, int], accent: str) -> None:
+    x, y, w, h = box
+    add_visual(page, name, "card", (x, y + 5, w, h - 5), {"Values": [measure_ref]})
+    add_visual(page, f"{name}_bar", "textbox", (x, y, w, 5), text=" ", fill=accent, z=2)
 
 
 def report_pages() -> dict[str, str]:
     theme_path = PROJECT / "HealthcareIDR.Report" / "StaticResources" / "SharedResources" / "BaseThemes" / "Fluent2-CY26SU10.json"
     theme = json.loads(theme_path.read_text(encoding="utf-8"))
-    theme["dataColors"] = [TEAL, NAVY, AMBER, BLUE, "#795AA5", "#B6634A", "#567D53", "#8794A1"]
+    theme["dataColors"] = [BLUE, NAVY, TEAL, AMBER, CORAL, "#795AA5", "#567D53", "#8794A1"]
     theme["foreground"] = NAVY
     theme["foregroundNeutralSecondary"] = SLATE
     theme["tableAccent"] = TEAL
@@ -355,61 +501,49 @@ def report_pages() -> dict[str, str]:
         ("reimbursement", "Reimbursement distributions"),
         ("outcomes", "Determination outcomes"),
         ("operations", "Operational performance"),
+        ("about", "About the data"),
     ]
     pages_meta["pageOrder"] = [identifier for identifier, _ in pages]
     pages_meta["activePageName"] = first_id
     write_json(pages_root / "pages.json", pages_meta)
     for identifier, title in pages:
         page = pages_root / identifier
+        shutil.rmtree(page / "visuals", ignore_errors=True)  # rebuild from a clean slate
         page_color = {"solid": {"color": {"expr": {"Literal": {"Value": f"'{CANVAS}'"}}}}}
         write_json(page / "page.json", {"$schema": SCHEMA + "page/2.1.0/schema.json",
                     "name": identifier, "displayName": title, "displayOption": "FitToPage",
                     "height": 720, "width": 1280,
                     "objects": {"background": [{"properties": {"color": page_color,
                         "transparency": {"expr": {"Literal": {"Value": "0D"}}}}}]}})
-        heading = {
-            "Publisher overview": "Federal dispute activity",
-            "Observed service mix": "Services in closed disputes",
-            "Reimbursement distributions": "Payment offer patterns",
-            "Determination outcomes": "Which offer was selected?",
-            "Operational performance": "Processing and timing",
-        }[title]
-        add_visual(page, "title", "textbox", (32, 10, 1216, 60), text=heading)
 
+    # 1 Overview
     overview = pages_root / first_id
-    add_visual(overview, "intro", "textbox", (32, 76, 1216, 40),
-               text="Published quarterly counts, 2023 Q1-2025 Q4. A dispute may appear in more than one period.")
-    for i, (label, name) in enumerate([("initiations", "Disputes started"), ("closures", "Disputes closed"),
-                                        ("determinations", "Payment decisions")]):
-        add_visual(overview, label, "card", (32 + i * 412, 128, 384, 116),
-                   {"Values": [measure("PublisherTotal", name)]})
-    add_visual(overview, "trend", "lineChart", (32, 278, 1216, 314),
+    chrome(overview, "Federal dispute activity",
+           "Published CMS counts, 2023 Q1 to 2025 Q4. A dispute can appear in more than one quarter.",
+           "Publisher totals overlap category scopes. Detailed public records are 41 fewer than published determinations. Populations and reporting dates differ.")
+    for i, (key, ref) in enumerate([("initiations", "Disputes started"), ("closures", "Disputes closed"),
+                                     ("determinations", "Payment decisions")]):
+        card(overview, key, measure("PublisherTotal", ref), (32 + i * 308, 104, 292, 100), [BLUE, NAVY, TEAL][i])
+    card(overview, "ratio_card", measure("PublisherTotal", "Closed / started"), (956, 104, 292, 100), AMBER)
+    add_visual(overview, "trend", "lineChart", (32, 224, 760, 418),
                {"Category": [col("PublisherTotal", "period")],
-                "Y": [measure("PublisherTotal", x) for x in ("Disputes started", "Disputes closed", "Payment decisions")]})
-    add_visual(overview, "caveat", "textbox", (32, 610, 1216, 88),
-               text="Publisher total overlaps category scopes. PUF parent observations are 41 below published determinations. Separate populations and reporting dates apply.")
+                "Y": [measure("PublisherTotal", x) for x in ("Disputes started", "Disputes closed")]})
+    add_visual(overview, "decisions", "clusteredColumnChart", (808, 224, 440, 418),
+               {"Category": [col("PublisherTotal", "period")],
+                "Y": [measure("PublisherTotal", "Payment decisions")]})
 
+    # 2 Service mix
     mix = pages_root / "service_mix"
-    add_visual(mix, "intro", "textbox", (32, 76, 1216, 40),
-               text="Service lines in the public files for closed payment decisions. These are line counts, not dispute counts.")
-    add_visual(mix, "period_filter", "slicer", (32, 122, 270, 86),
-               {"Values": [col("ServiceMix", "period")]})
-    add_visual(mix, "category_filter", "slicer", (320, 122, 300, 86),
-               {"Values": [col("ServiceMix", "category")]})
-    add_visual(mix, "other_code", "card", (658, 116, 274, 100),
-               {"Values": [measure("ServiceMix", "Other recorded code lines")]})
-    add_visual(mix, "missing_code", "card", (946, 116, 302, 100),
-               {"Values": [measure("ServiceMix", "Missing or marked code lines")]})
-    for i, (label, metric) in enumerate([("Recorded service codes", "Recorded code lines"),
-                                          ("Service locations", "Service location lines"),
-                                          ("Line item types", "Line type lines")]):
-        x = 32 + i * 412
-        add_visual(mix, f"label_{i}", "textbox", (x, 222, 384, 40), text=label)
-        add_visual(mix, f"bars_{i}", "barChart", (x, 264, 384, 354),
-                   {"Category": [col("ServiceMix", "value_bucket")],
-                    "Y": [measure("ServiceMix", metric)]})
-    add_visual(mix, "caveat", "textbox", (32, 632, 1216, 66),
-               text="Bars count service lines, not disputes. The code chart shows recorded codes; other and missing code lines are above. Each dimension describes the same lines.")
+    chrome(mix, "Services in closed disputes",
+           "Service lines in the public files for closed payment decisions. Line counts, not dispute counts.",
+           "Bars count service lines, not disputes. The code chart shows recorded codes; other and missing code lines are above. Each chart describes the same lines.")
+    add_visual(mix, "period_filter", "slicer", (32, 104, 270, 76), {"Values": [col("ServiceMix", "period")]})
+    add_visual(mix, "category_filter", "slicer", (318, 104, 300, 76), {"Values": [col("ServiceMix", "category")]})
+    card(mix, "other_code", measure("ServiceMix", "Other recorded code lines"), (634, 104, 300, 76), BLUE)
+    card(mix, "missing_code", measure("ServiceMix", "Missing or marked code lines"), (950, 104, 298, 76), CORAL)
+    for i, metric in enumerate(["Recorded code lines", "Service location lines", "Line type lines"]):
+        add_visual(mix, f"bars_{i}", "barChart", (32 + i * 416, 196, 384, 446),
+                   {"Category": [col("ServiceMix", "value_bucket")], "Y": [measure("ServiceMix", metric)]})
     mix_page = mix / "page.json"
     mix_definition = json.loads(mix_page.read_text(encoding="utf-8"))
     mix_targets = ("period_filter", "category_filter", "other_code", "missing_code",
@@ -421,73 +555,97 @@ def report_pages() -> dict[str, str]:
     ]
     write_json(mix_page, mix_definition)
 
+    # 3 Reimbursement
     finance = pages_root / "reimbursement"
-    add_visual(finance, "intro", "textbox", (32, 76, 1216, 40),
-               text="Single-item public offer records, 2023 Q3-2025 Q4. Each point is the middle eligible value; QPA is the reported payment reference.")
-    add_visual(finance, "gap_label", "textbox", (32, 126, 590, 40), text="Median absolute submitted-offer gap (USD)")
-    add_visual(finance, "gap_trend", "lineChart", (32, 168, 590, 254),
+    chrome(finance, "Payment offer patterns",
+           "Single-item public offer records, 2023 Q3 to 2025 Q4. Each point is the middle eligible value.",
+           "QPA (qualifying payment amount) is a reported reference and may be a placeholder or unit price. Gaps are not insurer losses; ratios are not overpayment. No additive total exists.")
+    add_visual(finance, "gap_trend", "lineChart", (32, 104, 600, 270),
                {"Category": [col("FinancialDistribution", "period")],
                 "Y": [measure("FinancialDistribution", "Quarter gap median USD")]})
-    add_visual(finance, "ratio_label", "textbox", (658, 126, 590, 40), text="Median selected offer / recorded QPA")
-    add_visual(finance, "ratio_trend", "lineChart", (658, 168, 590, 254),
+    add_visual(finance, "ratio_trend", "lineChart", (648, 104, 600, 270),
                {"Category": [col("FinancialDistribution", "period")],
                 "Y": [measure("FinancialDistribution", "Quarter prevailing to QPA median")]})
-    add_visual(finance, "coverage_label", "textbox", (32, 432, 1216, 40), text="How many records were eligible each quarter")
-    add_visual(finance, "coverage", "tableEx", (32, 476, 1216, 154),
+    add_visual(finance, "coverage", "tableEx", (32, 390, 1216, 252),
                {"Values": [col("FinancialCoverage", x) for x in
                            ("period", "metric", "denominator_rows", "eligible_rows", "coverage")]})
-    add_visual(finance, "caveat", "textbox", (32, 634, 1216, 64),
-               text="QPA values may be placeholders or unit prices. Gaps are not insurer losses; ratios are not overpayment. No service/geography join or additive total exists.")
 
+    # 4 Outcomes
     outcomes = pages_root / "outcomes"
-    add_visual(outcomes, "intro", "textbox", (32, 76, 1216, 40),
-               text="Among decisions that clearly selected one side, this shows the provider share by quarter.")
-    add_visual(outcomes, "category_filter", "slicer", (32, 122, 300, 82),
-               {"Values": [col("OutcomeRates", "category")]})
-    add_visual(outcomes, "provider_trend", "lineChart", (32, 216, 780, 276),
+    chrome(outcomes, "Which offer was selected?",
+           "Among decisions that clearly chose one side, the share that chose the provider's offer.",
+           "Defaults are included in primary rates. The default table is a fixed full-period reference and ignores the slicer.")
+    add_visual(outcomes, "category_filter", "slicer", (32, 104, 260, 86), {"Values": [col("OutcomeRates", "category")]})
+    card(outcomes, "share_card", measure("OutcomeRates", "Provider share of clear decisions"), (308, 104, 300, 86), TEAL)
+    card(outcomes, "clear_card", measure("OutcomeRates", "Directional parents"), (624, 104, 300, 86), NAVY)
+    card(outcomes, "coverage_card", measure("OutcomeRates", "Directional coverage"), (940, 104, 308, 86), BLUE)
+    add_visual(outcomes, "provider_trend", "lineChart", (32, 206, 780, 280),
                {"Category": [col("OutcomeRates", "period")],
                 "Y": [measure("OutcomeRates", "Provider share of clear decisions")]})
-    add_visual(outcomes, "outcome_table", "tableEx", (840, 216, 408, 276),
-               {"Values": [col("OutcomeRates", "period"),
-                           measure("OutcomeRates", "Provider share of clear decisions")]})
-    add_visual(outcomes, "defaults_label", "textbox", (32, 496, 780, 40),
-               text="Defaulted disputes: full-period reference")
-    add_visual(outcomes, "defaults", "tableEx", (32, 540, 780, 160),
-               {"Values": [col("DefaultRatesAll", "default_status"),
-                           col("DefaultRatesAll", "directional_parents"),
+    add_visual(outcomes, "outcome_table", "tableEx", (828, 206, 420, 280),
+               {"Values": [col("OutcomeRates", "period"), measure("OutcomeRates", "Provider share of clear decisions")]})
+    add_visual(outcomes, "defaults", "tableEx", (32, 502, 780, 140),
+               {"Values": [col("DefaultRatesAll", "default_status"), col("DefaultRatesAll", "directional_parents"),
                            col("DefaultRatesAll", "provider_rate")]})
-    add_visual(outcomes, "caveat", "textbox", (840, 532, 408, 156),
-               text="Split and missing/other parents remain outside the directional denominator. Defaults are included in primary rates. The default table is a fixed full-window reference.")
+    add_visual(outcomes, "how_to_read", "textbox", (828, 502, 420, 140),
+               text=[("How to read", 14, NAVY, "Segoe UI Semibold"),
+                     ("Provider share = provider-selected decisions divided by provider plus payer decisions.", 12, SLATE, "Segoe UI"),
+                     ("Split and missing/other decisions are outside this share.", 12, SLATE, "Segoe UI")],
+               fill="#FFFFFF", line=PANEL_LINE)
 
+    # 5 Operations
     operations = pages_root / "operations"
-    obsolete_duration_table = operations / "visuals" / "duration_table" / "visual.json"
-    if obsolete_duration_table.exists():
-        obsolete_duration_table.unlink()
-        obsolete_duration_table.parent.rmdir()
-    add_visual(operations, "intro", "textbox", (32, 76, 1216, 40),
-               text="Published activity by quarter. The ratio compares disputes closed with disputes started in the same quarter.")
-    add_visual(operations, "throughput", "lineChart", (32, 128, 520, 326),
-               {"Category": [col("PublisherTotal", "period")],
-                "Y": [measure("PublisherTotal", "Closed / started")]})
-    add_visual(operations, "category_table", "tableEx", (570, 128, 678, 326),
+    obsolete = operations / "visuals" / "duration_table"
+    shutil.rmtree(obsolete, ignore_errors=True)
+    chrome(operations, "Processing and timing",
+           "Published quarterly activity. Disputes closed compared with disputes started in the same quarter.",
+           "Closed / started is a same-quarter activity ratio, not the chance an initiated dispute is resolved. A financial priority matrix is unavailable.")
+    add_visual(operations, "throughput", "lineChart", (32, 104, 520, 340),
+               {"Category": [col("PublisherTotal", "period")], "Y": [measure("PublisherTotal", "Closed / started")]})
+    add_visual(operations, "category_table", "tableEx", (568, 104, 680, 340),
                {"Values": [col("PublisherCategory", "period"), col("PublisherCategory", "scope"),
                            measure("PublisherCategory", "Category throughput")]})
-    add_visual(operations, "duration_label", "textbox", (32, 470, 1216, 40),
-               text="Published timing field: data quality check")
-    add_visual(operations, "duration_checked", "card", (32, 514, 384, 118),
-               {"Values": [measure("DurationAudit", "Duration records checked")]})
-    add_visual(operations, "duration_conflicts", "card", (444, 514, 384, 118),
-               {"Values": [measure("DurationAudit", "Conflicting durations")]})
-    add_visual(operations, "duration_note", "textbox", (856, 520, 392, 108),
-               text="Timing starts at assignment before 2025 and at initiation from 2025. These values cannot form one comparable trend.")
-    add_visual(operations, "caveat", "textbox", (32, 642, 1216, 56),
-               text="Closed / started is a same-quarter activity ratio, not the chance an initiated dispute is resolved. A financial priority matrix is unavailable.")
-    return {title: identifier for identifier, title in pages}
+    add_visual(operations, "duration_label", "textbox", (32, 460, 1216, 30),
+               text=[("Published timing field: data quality check", 15, NAVY, "Segoe UI Semibold")])
+    card(operations, "duration_checked", measure("DurationAudit", "Duration records checked"), (32, 500, 300, 130), NAVY)
+    card(operations, "duration_conflicts", measure("DurationAudit", "Conflicting durations"), (348, 500, 300, 130), TEAL)
+    add_visual(operations, "duration_note", "textbox", (664, 500, 584, 130),
+               text=[("Why there is no duration trend", 14, NAVY, "Segoe UI Semibold"),
+                     ("Timing starts at assignment before 2025 and at initiation from 2025, so the values cannot form one comparable trend.", 12, SLATE, "Segoe UI")],
+               fill="#FFFFFF", line=PANEL_LINE)
+
+    # 6 About
+    about = pages_root / "about"
+    chrome(about, "About the data", "Sources, populations and limits.", None)
+    panels = [
+        ("What this is", ["A descriptive view of Federal IDR (independent dispute resolution) activity for out-of-network payment disputes.",
+                          "Built from official CMS public files, 2023 Q1 to 2025 Q4, using the portal files listed on 2026-12-09.",
+                          "An independent portfolio study, not work for CMS or an insurer."], BLUE),
+        ("Three separate populations", ["Publisher counts: CMS summary tables of disputes started, closed and decided.",
+                                        "Service lines: public detail rows for closed payment decisions; one dispute can have many lines.",
+                                        "Offer records: submitted offers and QPA; no public key links them to service lines."], TEAL),
+        ("How to read the numbers", ["Counts are observations by quarter; a dispute may appear in more than one.",
+                                     "Provider share = provider-selected divided by clear provider-or-payer decisions.",
+                                     "Closed / started is same-quarter throughput, not a resolution rate."], NAVY),
+        ("What it does not show", ["Insurer losses, savings or overpayment. QPA is a reference, not a fair price.",
+                                   "One pooled duration: the timing definition changed in 2025.",
+                                   "Rankings of services, places or organizations by financial impact."], CORAL),
+    ]
+    for i, (heading, bullets, accent) in enumerate(panels):
+        x, y = 32 + (i % 2) * 616, 104 + (i // 2) * 276
+        add_visual(about, f"panel_{i}", "textbox", (x, y + 5, 600, 256),
+                   text=[(heading, 18, NAVY, "Segoe UI Semibold")] + [("\u2022  " + b, 14, SLATE, "Segoe UI") for b in bullets],
+                   fill="#FFFFFF", line=PANEL_LINE)
+        add_visual(about, f"panel_{i}_bar", "textbox", (x, y, 600, 5), text=" ", fill=accent, z=2)
+
+    result = {title: identifier for identifier, title in pages}
+    finish_accessibility(result)
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-12_v18.json")
+    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v21.json")
     args = parser.parse_args()
     if not (PROJECT / "HealthcareIDR.pbip").exists():
         raise FileNotFoundError("Scaffold the HealthcareIDR PBIP shell first")

@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "caveat",
   "position": {
     "x": 32,
-    "y": 634,
+    "y": 660,
     "z": 1,
-    "height": 64,
+    "height": 46,
     "width": 1216,
-    "tabOrder": 0
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -20,16 +19,80 @@
               {
                 "textRuns": [
                   {
-                    "value": "QPA values may be placeholders or unit prices. Gaps are not insurer losses; ratios are not overpayment. No service/geography join or additive total exists.",
+                    "value": "QPA (qualifying payment amount) is a reported reference and may be a placeholder or unit price. Gaps are not insurer losses; ratios are not overpayment. No additive total exists.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11px",
-                      "color": "#506679"
+                      "fontSize": "12px",
+                      "color": "#5C4300"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF6E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F0D79A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
           }
         }
       ]

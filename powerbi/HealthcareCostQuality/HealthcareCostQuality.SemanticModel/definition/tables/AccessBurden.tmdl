@@ -1,0 +1,66 @@
+table AccessBurden
+	lineageTag: eea35171-38e1-4124-a488-7ce919b9b8a0
+
+	measure 'Residents in shortage areas' = SUM('AccessBurden'[pop_share_whole_county_hpsa])
+		formatString: 0.0%
+		lineageTag: 6223c02e-5614-40dd-9027-3a5648a4e1c7
+
+	measure 'Lowest-burden quartile' = CALCULATE(SUM('AccessBurden'[pop_share_whole_county_hpsa]), 'AccessBurden'[burden_quartile] = 1)
+		formatString: 0.0%
+		lineageTag: 3d14f57b-b88a-49b7-beb5-e32ae1dff5d3
+
+	measure 'Highest-burden quartile' = CALCULATE(SUM('AccessBurden'[pop_share_whole_county_hpsa]), 'AccessBurden'[burden_quartile] = 4)
+		formatString: 0.0%
+		lineageTag: 4d435a1c-0bbe-4602-bdc6-6570ec1e6cbd
+
+	measure 'Counties covered' = SUM('AccessBurden'[counties])
+		formatString: #,##0
+		lineageTag: d197f3b7-9153-4b15-9496-e5d810224543
+
+	measure 'Residents covered' = SUM('AccessBurden'[population])
+		formatString: #,##0
+		lineageTag: c96a563a-3c23-46be-bbff-0145f211889d
+
+	column burden_quartile
+		dataType: int64
+		lineageTag: 66a6a3e8-134c-4a28-a1d9-f98071370d79
+		summarizeBy: none
+		sourceColumn: burden_quartile
+
+	column counties
+		dataType: int64
+		lineageTag: e3a93cd1-2dc2-473d-8c16-7c2de5350cb6
+		summarizeBy: none
+		sourceColumn: counties
+
+	column population
+		dataType: double
+		lineageTag: 285884c9-3053-4bf0-b149-a4e6012e77e5
+		summarizeBy: none
+		sourceColumn: population
+
+	column pop_share_whole_county_hpsa
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b30888d3-e6ab-45b3-b160-2440bce5ce0c
+		summarizeBy: none
+		sourceColumn: pop_share_whole_county_hpsa
+
+	column quartile
+		dataType: string
+		lineageTag: 5be796a6-1e7e-4904-a3eb-2dcb3406d269
+		summarizeBy: none
+		sourceColumn: quartile
+
+	partition AccessBurden = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\access_gaps\data\processed\a3_burden_quartiles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"burden_quartile", "counties", "population", "pop_share_whole_county_hpsa"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"burden_quartile", Int64.Type}, {"counties", Int64.Type}, {"population", type number}, {"pop_share_whole_county_hpsa", type number}}, "en-US"),
+				    Labeled = Table.AddColumn(Typed, "quartile", each "Q" & Text.From([burden_quartile]), type text)
+				in
+				    Labeled
+

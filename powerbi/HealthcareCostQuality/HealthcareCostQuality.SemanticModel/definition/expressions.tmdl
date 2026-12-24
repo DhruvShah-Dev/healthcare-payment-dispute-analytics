@@ -1,0 +1,5 @@
+expression DataRoot = "D:\Data Analyst\healthcare-payment-dispute-analytics" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 95b49589-e3a5-4f36-9064-0c01da830c64
+
+	annotation PBI_ResultType = Text
+

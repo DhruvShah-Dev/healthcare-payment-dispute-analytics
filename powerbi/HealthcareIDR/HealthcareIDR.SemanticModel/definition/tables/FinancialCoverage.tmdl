@@ -1,39 +1,49 @@
 table FinancialCoverage
+	lineageTag: ba3c1fd5-88b4-410f-a3a8-2679db0d8633
+
 	column period
 		dataType: string
+		lineageTag: af9e66a9-0ac8-4328-9bfb-75a961727b89
 		summarizeBy: none
 		sourceColumn: period
 
 	column metric
 		dataType: string
+		lineageTag: 401b425b-5ca2-488d-a840-32a431b39183
 		summarizeBy: none
 		sourceColumn: metric
 
 	column denominator_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 2c120678-b5cb-4f37-848f-9fc0272bf8e1
 		summarizeBy: none
 		sourceColumn: denominator_rows
 
 	column eligible_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 8836c39f-86e3-40b3-8a45-27515309d5c1
 		summarizeBy: none
 		sourceColumn: eligible_rows
 
 	column coverage
 		dataType: double
+		formatString: 0.0%
+		lineageTag: 508a26e1-3559-417d-a58d-c4dc301c4cb9
 		summarizeBy: none
 		sourceColumn: coverage
-		formatString: 0.0%
 
 	partition FinancialCoverage = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\coverage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL"),
-			    Selected = Table.SelectColumns(Filtered0, {"period", "metric", "denominator_rows", "eligible_rows", "coverage"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"denominator_rows", Int64.Type}, {"eligible_rows", Int64.Type}, {"coverage", type number}}, "en-US"),
-			    LabeledMetric = Table.TransformColumns(Typed, {{"metric", each if _ = "offer_gap_abs_usd" then "Offer gap (USD)" else if _ = "prevailing_to_qpa_ratio" then "Selected offer / QPA" else _, type text}})
-			in
-			    LabeledMetric
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase6_2026-12-10_v2\coverage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Filtered0 = Table.SelectRows(Promoted, each [period] <> "ALL"),
+				    Selected = Table.SelectColumns(Filtered0, {"period", "metric", "denominator_rows", "eligible_rows", "coverage"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"metric", type text}, {"denominator_rows", Int64.Type}, {"eligible_rows", Int64.Type}, {"coverage", type number}}, "en-US"),
+				    LabeledMetric = Table.TransformColumns(Typed, {{"metric", each if _ = "offer_gap_abs_usd" then "Offer gap (USD)" else if _ = "prevailing_to_qpa_ratio" then "Selected offer / QPA" else _, type text}})
+				in
+				    LabeledMetric
+

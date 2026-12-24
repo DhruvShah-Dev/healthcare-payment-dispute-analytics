@@ -1,0 +1,38 @@
+table IdrCategory
+	lineageTag: 237b7ade-9978-4cdb-a1c5-8c4404a0c1c8
+
+	measure 'Decisions by type' = SUM('IdrCategory'[payment_determinations])
+		formatString: #,##0
+		lineageTag: 76674291-390f-4ed4-9ea7-63ead941c4b5
+
+	column period
+		dataType: string
+		lineageTag: 8d095e9b-4faf-4ce9-8893-de6e6c213154
+		summarizeBy: none
+		sourceColumn: period
+
+	column scope
+		dataType: string
+		lineageTag: e8703de0-16d6-47fc-9d62-cf8decb5cfd3
+		summarizeBy: none
+		sourceColumn: scope
+
+	column payment_determinations
+		dataType: int64
+		lineageTag: 98b22356-e70c-44ea-a2b8-dfcea3c2d672
+		summarizeBy: none
+		sourceColumn: payment_determinations
+
+	partition IdrCategory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase8_2026-12-10_v3\operations_period.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "scope", "payment_determinations"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"scope", type text}, {"payment_determinations", Int64.Type}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [scope] <> "total"),
+				    Labeled = Table.TransformColumns(Kept, {{"scope", each if _ = "air_ambulance" then "Air ambulance" else "Emergency / nonemergency", type text}})
+				in
+				    Labeled
+

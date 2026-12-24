@@ -1,50 +1,66 @@
 table PUFPopulation
+	lineageTag: ebcb3c52-98fb-43e9-91bc-ddfdd0b3b3be
+
+	measure 'PUF parents' = SUM('PUFPopulation'[parent_rows])
+		formatString: #,##0
+		lineageTag: f5834200-d2d4-4a6a-af70-92bed28bf834
+
+	measure 'PUF lines' = SUM('PUFPopulation'[line_rows])
+		formatString: #,##0
+		lineageTag: 91bbb803-944a-4bf4-9a88-c2b27b9463e4
+
+	measure 'PUF publisher gap' = SUM('PUFPopulation'[puf_minus_published])
+		formatString: +#,##0;-#,##0;0
+		lineageTag: 635106e8-98ef-48a8-9ffc-e2a8aa82c10d
+
 	column period
 		dataType: string
+		lineageTag: b5a77ca7-fb42-4808-82e7-0b4538f7b476
 		summarizeBy: none
 		sourceColumn: period
 
 	column category
 		dataType: string
+		lineageTag: 761a931c-f357-46fa-8e45-cd441a63e9fa
 		summarizeBy: none
 		sourceColumn: category
 
 	column line_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 9f30248c-90f1-4b59-a82f-152e861612a5
 		summarizeBy: none
 		sourceColumn: line_rows
 
 	column parent_rows
 		dataType: int64
+		formatString: #,##0
+		lineageTag: a0046a87-7140-4ae0-9ba5-e33629970e32
 		summarizeBy: none
 		sourceColumn: parent_rows
 
 	column published_determinations
 		dataType: int64
+		formatString: #,##0
+		lineageTag: cd3d3708-28b1-4613-bf28-7f07577c6fa5
 		summarizeBy: none
 		sourceColumn: published_determinations
 
 	column puf_minus_published
 		dataType: int64
+		formatString: #,##0
+		lineageTag: 807bb462-1fee-4659-85d2-bb636d30af96
 		summarizeBy: none
 		sourceColumn: puf_minus_published
-
-	measure 'PUF parents' = SUM('PUFPopulation'[parent_rows])
-		formatString: #,##0
-
-	measure 'PUF lines' = SUM('PUFPopulation'[line_rows])
-		formatString: #,##0
-
-	measure 'PUF publisher gap' = SUM('PUFPopulation'[puf_minus_published])
-		formatString: +#,##0;-#,##0;0
 
 	partition PUFPopulation = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase5_2026-12-10_v2\population.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Selected = Table.SelectColumns(Promoted, {"period", "category", "line_rows", "parent_rows", "published_determinations", "puf_minus_published"}, MissingField.Error),
-			    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"line_rows", Int64.Type}, {"parent_rows", Int64.Type}, {"published_determinations", Int64.Type}, {"puf_minus_published", Int64.Type}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase5_2026-12-10_v2\population.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "category", "line_rows", "parent_rows", "published_determinations", "puf_minus_published"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"line_rows", Int64.Type}, {"parent_rows", Int64.Type}, {"published_determinations", Int64.Type}, {"puf_minus_published", Int64.Type}}, "en-US")
+				in
+				    Typed
+

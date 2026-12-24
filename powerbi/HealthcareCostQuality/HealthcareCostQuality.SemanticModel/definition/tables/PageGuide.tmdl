@@ -1,0 +1,29 @@
+table PageGuide
+	lineageTag: af92772b-0800-4bc8-b174-d5c7f01b3ac0
+
+	column Area
+		dataType: string
+		lineageTag: b1648e27-c1d2-4db6-92c3-755ba3d30eed
+		summarizeBy: none
+		sourceColumn: Area
+
+	column Page
+		dataType: string
+		lineageTag: 653a2652-6cb4-4ba2-a6e8-7d2d073fda43
+		summarizeBy: none
+		sourceColumn: Page
+
+	column Question
+		dataType: string
+		lineageTag: 59c22c37-5b3a-4b68-b6d4-b4dea80a9814
+		summarizeBy: none
+		sourceColumn: Question
+
+	partition PageGuide = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Area = text, Page = text, Question = text], {{"Payment disputes", "Dispute activity", "How many federal payment disputes start, close and reach a payment decision each quarter?"}, {"Payment disputes", "Outcomes and offers", "Who wins clear decisions, and how far apart are the two sides' offers?"}, {"Hospital quality", "Readmissions", "Where do hospitals exceed the CMS readmission benchmark?"}, {"Medicare cost", "Part D spending", "How much of Part D claims and spending is brand vs generic?"}, {"Quality and staffing", "Nursing homes", "How do staffing and inspection results differ by ownership?"}, {"Medicare cost", "Hospital charges", "How much do list charges and payments vary between hospitals?"}, {"Industry influence", "Industry payments", "Is receiving industry payments linked to more brand prescribing?"}, {"Access to care", "Access gaps", "Where do primary-care shortages overlap with health burden?"}, {"Drug safety", "Safety signals", "Which adverse events are reported disproportionately for common drugs?"}, {"Medicare Advantage", "Star ratings", "Where is enrollment concentrated and how does growth vary by rating?"}})
+				in
+				    Source
+

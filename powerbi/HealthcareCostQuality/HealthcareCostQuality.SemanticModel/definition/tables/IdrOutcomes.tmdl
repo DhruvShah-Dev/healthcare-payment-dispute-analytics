@@ -1,0 +1,58 @@
+table IdrOutcomes
+	lineageTag: 197d6b01-25b4-40cd-846b-52e2e46777bd
+
+	measure 'Provider share of clear decisions' = DIVIDE(SUM('IdrOutcomes'[provider_parents]), SUM('IdrOutcomes'[directional_parents]))
+		formatString: 0.0%
+		lineageTag: 55dc7d43-18ff-4ffd-819d-71928fe75b04
+
+	measure 'Clear decisions' = SUM('IdrOutcomes'[directional_parents])
+		formatString: #,##0
+		lineageTag: 266fc588-bde6-40e1-8c67-0faf8405ef19
+
+	measure 'Directional coverage' = DIVIDE(SUM('IdrOutcomes'[directional_parents]), SUM('IdrOutcomes'[all_parents]))
+		formatString: 0.0%
+		lineageTag: 1fee3c32-6a35-4e5c-ae47-23e31166c43d
+
+	column period
+		dataType: string
+		lineageTag: c114ac06-ef92-4942-a067-da2bc43cadac
+		summarizeBy: none
+		sourceColumn: period
+
+	column category
+		dataType: string
+		lineageTag: f7f3248d-fc86-4d83-be6d-195957d27685
+		summarizeBy: none
+		sourceColumn: category
+
+	column all_parents
+		dataType: int64
+		lineageTag: 1fb63be5-1fb8-425f-83ed-2a1bed3c8953
+		summarizeBy: none
+		sourceColumn: all_parents
+
+	column provider_parents
+		dataType: int64
+		lineageTag: 5c2e1284-e96d-4e1f-86e5-5b1cad7a575a
+		summarizeBy: none
+		sourceColumn: provider_parents
+
+	column directional_parents
+		dataType: int64
+		lineageTag: ad9e8961-f589-4110-b570-c00c5ca10188
+		summarizeBy: none
+		sourceColumn: directional_parents
+
+	partition IdrOutcomes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\reports\phase7_2026-12-10_v2\rates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"period", "category", "all_parents", "provider_parents", "directional_parents"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"period", type text}, {"category", type text}, {"all_parents", Int64.Type}, {"provider_parents", Int64.Type}, {"directional_parents", Int64.Type}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [period] <> "ALL_PERIODS" and [category] <> "all_categories"),
+				    Labeled = Table.TransformColumns(Kept, {{"category", each if _ = "air_ambulance" then "Air ambulance" else "Emergency / nonemergency", type text}})
+				in
+				    Labeled
+

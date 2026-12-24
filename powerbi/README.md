@@ -9,10 +9,13 @@ Open [HealthcareIDR.pbip](HealthcareIDR/HealthcareIDR.pbip) in Power BI Desktop.
 | Reimbursement distributions | Quarter medians for eligible Single-item offer records and their coverage. |
 | Determination outcomes | Provider share among clear payer/provider decisions; defaults remain included. |
 | Operational performance | Same-quarter closed/start ratio and timing-field quality checks. |
+| About the data | Sources, the three separate populations, how to read the numbers, and what the report does not show. |
 
 The cards are descriptive headline measures, not approved final KPIs. Publisher, service-detail, and independent QPA/offer populations remain separate. The published timing field changed basis in 2025, so the report does not calculate a pooled duration metric. There is no service/geography financial ranking.
 
-To verify the local project, run `python -B -m src.validate_phase9_pbip` from the repository root. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-12_v18.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
+To verify the local project, run `python -B -m src.validate_phase9_pbip` from the repository root. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-24_v21.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
+
+`HealthcareCostQuality/` is a 12-page report covering the whole project: payment disputes, readmissions and the lenses. See its [README](HealthcareCostQuality/README.md).
 
 `ScreeningOpportunity/` is a separate three-page report for the colorectal screening opportunity map. See its [README](ScreeningOpportunity/README.md).
 

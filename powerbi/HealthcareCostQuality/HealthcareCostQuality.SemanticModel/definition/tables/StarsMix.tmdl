@@ -1,0 +1,74 @@
+table StarsMix
+	lineageTag: 183e80a9-3612-47b5-ae93-efc19a3c38b6
+
+	measure 'Enrollment share' = SUM('StarsMix'[enrollment_share])
+		formatString: 0%
+		lineageTag: a80e7bec-a21e-4161-8079-7f1550e1effc
+
+	measure 'Share in 4+ stars, latest year' = CALCULATE(SUM('StarsMix'[enrollment_share]), 'StarsMix'[bucket_order] >= 4, 'StarsMix'[star_year] = MAX('StarsMix'[star_year]))
+		formatString: 0%
+		lineageTag: d021db1c-badf-418d-b949-c333e8daeb0a
+
+	measure 'Rated contracts, latest year' = CALCULATE(SUM('StarsMix'[contracts]), 'StarsMix'[star_year] = MAX('StarsMix'[star_year]))
+		formatString: #,##0
+		lineageTag: b0b950f0-be86-499d-bf04-e9d32f48d5e3
+
+	column star_year
+		dataType: int64
+		lineageTag: 9ea86760-936d-4e3a-ba26-c0c650fa646e
+		summarizeBy: none
+		sourceColumn: star_year
+
+	column bucket
+		dataType: string
+		lineageTag: 6702eec4-50d0-40c2-aa55-15721e19cf59
+		summarizeBy: none
+		sourceColumn: bucket
+
+	column contracts
+		dataType: int64
+		lineageTag: 07c3a386-6d9a-4905-8008-4a712a92e132
+		summarizeBy: none
+		sourceColumn: contracts
+
+	column enrollment_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: edda06bc-a63b-434c-b662-be54a14a7f24
+		summarizeBy: none
+		sourceColumn: enrollment_share
+
+	column bucket_order
+		dataType: int64
+		lineageTag: eff7c245-b99a-41b3-8f9b-9a040af6a803
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column rating
+		dataType: string
+		lineageTag: 6a5b3443-6db6-4f1e-bb5c-abf08653e954
+		summarizeBy: none
+		sourceColumn: rating
+		sortByColumn: bucket_order
+
+	column star_year_label
+		dataType: string
+		lineageTag: 60b62734-0a17-4713-9664-3444534b4f6a
+		summarizeBy: none
+		sourceColumn: star_year_label
+
+	partition StarsMix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\medicare_advantage_stars\data\processed\a1_distribution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"star_year", "bucket", "contracts", "enrollment_share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"star_year", Int64.Type}, {"bucket", type text}, {"contracts", Int64.Type}, {"enrollment_share", type number}}, "en-US"),
+				    Recent = Table.SelectRows(Typed, each [star_year] >= 2025 and [enrollment_share] <> null),
+				    Ordered = Table.AddColumn(Recent, "bucket_order", each Number.FromText(Text.Start([bucket], 1)), Int64.Type),
+				    Labeled = Table.AddColumn(Ordered, "rating", each Text.Middle([bucket], 2), type text),
+				    Year = Table.AddColumn(Labeled, "star_year_label", each Text.From([star_year]), type text)
+				in
+				    Year
+

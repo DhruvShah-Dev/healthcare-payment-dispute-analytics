@@ -1,0 +1,70 @@
+table PartDMix
+	lineageTag: f555be2c-74bf-4feb-b019-75f821b64727
+
+	measure 'Share of claims' = SUM('PartDMix'[claims_share])
+		formatString: 0.0%
+		lineageTag: e764f74f-8005-4396-9233-8a99151120bf
+
+	measure 'Share of spend' = SUM('PartDMix'[spend_share])
+		formatString: 0.0%
+		lineageTag: bda46cf0-c6ca-48e1-aefe-8782f40716d2
+
+	measure 'Generic share of claims' = CALCULATE(SUM('PartDMix'[claims_share]), 'PartDMix'[product_type] = "Generic-labeled")
+		formatString: 0.0%
+		lineageTag: 2354fe44-a520-4b4f-95ba-15041d1d037c
+
+	measure 'Generic share of spend' = CALCULATE(SUM('PartDMix'[spend_share]), 'PartDMix'[product_type] = "Generic-labeled")
+		formatString: 0.0%
+		lineageTag: 70845f8b-7d1e-42d5-ad7c-14a76401987c
+
+	measure 'Part D spending' = SUM('PartDMix'[spend_2024])
+		formatString: $#,##0
+		lineageTag: 600b83e1-01d9-446e-b153-ba32b7818148
+
+	measure 'Part D claims' = SUM('PartDMix'[claims_2024])
+		formatString: #,##0
+		lineageTag: f65b7b7f-1d17-4473-9cfe-8c6650175059
+
+	column product_type
+		dataType: string
+		lineageTag: 6268d00a-0ca8-4c72-a2e1-5d48fa617e39
+		summarizeBy: none
+		sourceColumn: product_type
+
+	column spend_2024
+		dataType: double
+		lineageTag: 47a12155-db5e-4baf-abbc-916367894e47
+		summarizeBy: none
+		sourceColumn: spend_2024
+
+	column claims_2024
+		dataType: double
+		lineageTag: b6a4b1d6-8369-45dd-a17a-9c1298fb700a
+		summarizeBy: none
+		sourceColumn: claims_2024
+
+	column spend_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5dece5f5-9709-416c-be9c-0e6d6a71e1c1
+		summarizeBy: none
+		sourceColumn: spend_share
+
+	column claims_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: aa852232-2023-418b-827e-655088855fee
+		summarizeBy: none
+		sourceColumn: claims_share
+
+	partition PartDMix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\part_d_spending\data\processed\a1_brand_generic_mix.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"product_type", "spend_2024", "claims_2024", "spend_share", "claims_share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"product_type", type text}, {"spend_2024", type number}, {"claims_2024", type number}, {"spend_share", type number}, {"claims_share", type number}}, "en-US")
+				in
+				    Typed
+

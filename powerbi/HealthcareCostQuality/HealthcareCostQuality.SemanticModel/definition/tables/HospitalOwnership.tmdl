@@ -1,0 +1,39 @@
+table HospitalOwnership
+	lineageTag: dd0722b8-f470-4dd9-906f-3d93ce013e1b
+
+	measure 'Charge-to-payment index' = AVERAGE('HospitalOwnership'[median_relative_markup])
+		formatString: 0.00
+		lineageTag: 3daaa6bd-7a0d-4ab5-9b5c-e77938a13281
+
+	measure 'For-profit index' = CALCULATE(AVERAGE('HospitalOwnership'[median_relative_markup]), 'HospitalOwnership'[ownership] = "For-profit")
+		formatString: 0.00
+		lineageTag: 0569751b-bec8-46c4-9ce4-561f7a8a2447
+
+	measure 'Non-profit index' = CALCULATE(AVERAGE('HospitalOwnership'[median_relative_markup]), 'HospitalOwnership'[ownership] = "Non-profit")
+		formatString: 0.00
+		lineageTag: afcf6771-efb6-4988-b260-2f03509690f4
+
+	column ownership
+		dataType: string
+		lineageTag: e70ccb78-f19d-4cb0-bb25-b3425490017d
+		summarizeBy: none
+		sourceColumn: ownership
+
+	column median_relative_markup
+		dataType: double
+		lineageTag: 032125e7-0f53-45db-9ba0-7cde48acc7f5
+		summarizeBy: none
+		sourceColumn: median_relative_markup
+
+	partition HospitalOwnership = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\hospital_charge_variation\data\processed\a4_ownership.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"ownership", "median_relative_markup"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"ownership", type text}, {"median_relative_markup", type number}}, "en-US"),
+				    Kept = Table.SelectRows(Typed, each [ownership] <> "Other")
+				in
+				    Kept
+

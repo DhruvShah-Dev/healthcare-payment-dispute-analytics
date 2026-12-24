@@ -1,0 +1,68 @@
+table PaymentTiers
+	lineageTag: 912b1ef7-7879-40a8-a913-62f831326db0
+
+	measure 'Brand share of claims' = AVERAGE('PaymentTiers'[mean_brand_claim_share])
+		formatString: 0.0%
+		lineageTag: fd6852d8-ed4b-4f44-b8a6-dac8d991b01f
+
+	measure 'Brand share, no payments' = CALCULATE(AVERAGE('PaymentTiers'[mean_brand_claim_share]), 'PaymentTiers'[tier_order] = 0)
+		formatString: 0.0%
+		lineageTag: 156cfbbf-9c69-4669-a63b-f0dc9693044f
+
+	measure 'Brand share, $10k+ payments' = CALCULATE(AVERAGE('PaymentTiers'[mean_brand_claim_share]), 'PaymentTiers'[tier_order] = 4)
+		formatString: 0.0%
+		lineageTag: 45cdad81-826a-44af-8e01-9dbf9aafe131
+
+	measure 'Prescribers matched' = SUM('PaymentTiers'[prescribers])
+		formatString: #,##0
+		lineageTag: fcb9046e-8bec-4351-9e6f-6b0fbb9a7a1b
+
+	measure 'Prescribers with a payment' = DIVIDE(CALCULATE(SUM('PaymentTiers'[prescribers]), 'PaymentTiers'[tier_order] > 0), SUM('PaymentTiers'[prescribers]))
+		formatString: 0.0%
+		lineageTag: 278be591-2e9d-4fa8-a493-c67ca490e242
+
+	column payment_tier
+		dataType: string
+		lineageTag: 489677b9-cfca-42ad-81fd-5a0ba8b2b297
+		summarizeBy: none
+		sourceColumn: payment_tier
+
+	column prescribers
+		dataType: int64
+		lineageTag: 5dd79fd9-1cdb-46e1-9979-2f8b77710cc6
+		summarizeBy: none
+		sourceColumn: prescribers
+
+	column mean_brand_claim_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e73a98ec-cb9d-452e-9804-f158e7d12e97
+		summarizeBy: none
+		sourceColumn: mean_brand_claim_share
+
+	column tier_order
+		dataType: int64
+		lineageTag: 103130af-ffe2-47e0-92d0-b3d8137a8705
+		summarizeBy: none
+		sourceColumn: tier_order
+
+	column tier
+		dataType: string
+		lineageTag: 2c511452-5abc-49d4-932a-f1e99c8d9c3a
+		summarizeBy: none
+		sourceColumn: tier
+		sortByColumn: tier_order
+
+	partition PaymentTiers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataRoot & "\lenses\open_payments_prescribing\data\processed\a3_tiers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"payment_tier", "prescribers", "mean_brand_claim_share"}, MissingField.Error),
+				    Typed = Table.TransformColumnTypes(Selected, {{"payment_tier", type text}, {"prescribers", Int64.Type}, {"mean_brand_claim_share", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "tier_order", each Number.FromText(Text.Start([payment_tier], 1)), Int64.Type),
+				    Labeled = Table.AddColumn(Ordered, "tier", each Text.Middle([payment_tier], 2), type text)
+				in
+				    Labeled
+

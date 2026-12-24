@@ -44,8 +44,8 @@ def entities(node: object) -> set[str]:
 def validate(manifest_path: Path) -> dict[str, object]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["rules_version"] == "phase9-v1"
-    assert len(manifest["pages"]) == 5
-    assert len(set(manifest["pages"].values())) == 5
+    assert len(manifest["pages"]) == 6
+    assert len(set(manifest["pages"].values())) == 6
     for entry in manifest["source_manifests"].values():
         assert digest(ROOT / entry["path"]) == entry["sha256"], entry["path"]
     for relative, expected in manifest["artifacts_sha256"].items():
@@ -142,7 +142,7 @@ def validate(manifest_path: Path) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-12_v18.json")
+    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v21.json")
     args = parser.parse_args()
     print(json.dumps(validate(ROOT / args.manifest), indent=2))
 

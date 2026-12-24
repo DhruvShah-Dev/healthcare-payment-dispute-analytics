@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["IdrTotal","IdrCategory","IdrOutcomes","IdrOffers","Readmissions","PartDMix","PartDGap","NursingQuintile","NursingOwnership","HospitalDRG","HospitalOwnership","PaymentTiers","PaymentSpecialty","AccessBurden","AccessSize","FaersSignals","StarsMix","StarsGrowth","PageGuide","DataRoot"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table IdrTotal
+ref table IdrCategory
+ref table IdrOutcomes
+ref table IdrOffers
+ref table Readmissions
+ref table PartDMix
+ref table PartDGap
+ref table NursingQuintile
+ref table NursingOwnership
+ref table HospitalDRG
+ref table HospitalOwnership
+ref table PaymentTiers
+ref table PaymentSpecialty
+ref table AccessBurden
+ref table AccessSize
+ref table FaersSignals
+ref table StarsMix
+ref table StarsGrowth
+ref table PageGuide
+
