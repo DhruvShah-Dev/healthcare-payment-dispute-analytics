@@ -15,9 +15,9 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from .build_cost_quality_pbip import MEASURES, MODEL, OUT, REPORT, ROOT, TABLES, page_ids
+from .build_cost_quality_pbip import MEASURES, MODEL, OUT, PAGE_GUIDE, REPORT, ROOT, TABLES, page_ids
 
-DEFAULT = "data/manifests/powerbi_cost_quality_2026-12-24_v1.json"
+DEFAULT = "data/manifests/powerbi_cost_quality_2026-12-24_v2.json"
 Rows = list[dict[str, str]]
 
 # Expected per page: (all visuals, data visuals that need alt text, tables used).
@@ -163,6 +163,11 @@ def check_model() -> dict[str, set[str]]:
     folder = MODEL / "definition" / "tables"
     assert {p.stem for p in folder.glob("*.tmdl")} == set(TABLES) | {"PageGuide"}
     assert not (MODEL / "definition" / "relationships.tmdl").exists(), "tables must stay separate"
+    titles = [title for _, title in page_ids()]
+    assert [page for _, page, _ in PAGE_GUIDE] == titles[1:-1], "Overview table must use the page tab names"
+    guide = (folder / "PageGuide.tmdl").read_text(encoding="utf-8")
+    for row in PAGE_GUIDE:
+        assert ", ".join(f'"{cell}"' for cell in row) in guide, f"PageGuide: {row[1]}"
     known = {"PageGuide": {"Area", "Page", "Question"}}
     for table, (relative, columns, _, _, added, _) in TABLES.items():
         lines = [x.strip() for x in (folder / f"{table}.tmdl").read_text(encoding="utf-8").splitlines()]

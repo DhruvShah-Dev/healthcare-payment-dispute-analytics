@@ -291,4 +291,4 @@ The Safety signals ratio is now blank in the table's Total row, because an avera
 
 ### HealthcareCostQuality check added (2026-12-24)
 
-`python -B -m src.validate_cost_quality` now checks the 12-page report and passes (decision D-0037). Details and limits are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Known flaw: the Overview table calls one page "Star ratings", but its tab is named "Medicare Advantage".
+`python -B -m src.validate_cost_quality` now checks the 12-page report and passes (decision D-0037). Details and limits are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). The Overview table now uses the tab name "Medicare Advantage" instead of "Star ratings", and the check requires those names to match. The current record is `data/manifests/powerbi_cost_quality_2026-12-24_v2.json`.

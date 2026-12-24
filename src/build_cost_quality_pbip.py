@@ -129,7 +129,7 @@ PAGE_GUIDE = [
     ("Industry influence", "Industry payments", "Is receiving industry payments linked to more brand prescribing?"),
     ("Access to care", "Access gaps", "Where do primary-care shortages overlap with health burden?"),
     ("Drug safety", "Safety signals", "Which adverse events are reported disproportionately for common drugs?"),
-    ("Medicare Advantage", "Star ratings", "Where is enrollment concentrated and how does growth vary by rating?"),
+    ("Medicare Advantage", "Medicare Advantage", "Where is enrollment concentrated and how does growth vary by rating?"),
 ]
 
 # Measures reference: (name, DAX, format)
