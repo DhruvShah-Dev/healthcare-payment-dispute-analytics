@@ -1,0 +1,3 @@
+relationship 8ae4a1d6-b279-5dec-a4d9-a35312e96cbc
+	fromColumn: Practice.FIPS
+	toColumn: County.FIPS

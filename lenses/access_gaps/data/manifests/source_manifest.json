@@ -5,7 +5,7 @@
       "publisher": "Centers for Disease Control and Prevention",
       "landing_url": "https://data.cdc.gov/d/i46a-9kgh",
       "direct_url": "https://data.cdc.gov/resource/i46a-9kgh.csv?$limit=5000",
-      "reporting_period": "PLACES 2025 release (BRFSS 2023 / ACS 2019-2023 modeled estimates)",
+      "reporting_period": "PLACES 2025 release (BRFSS 2023, except BRFSS 2022 for colorectal screening, mammography, dental visits, teeth lost and short sleep; ACS 2019-2023; modeled estimates)",
       "retrieved_utc": "2026-12-22T15:24:22+00:00",
       "http_status": 200,
       "media_type": "text/csv; charset=UTF-8",

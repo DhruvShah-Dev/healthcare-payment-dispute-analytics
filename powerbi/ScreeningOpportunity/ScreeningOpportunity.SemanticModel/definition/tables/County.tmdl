@@ -1,0 +1,149 @@
+table County
+	column 'FIPS'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fips
+		isKey
+		isHidden
+
+	column 'State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'County name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: county
+
+	column 'Segment code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+		isHidden
+
+	column 'Adults 45-75'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pop_45_75
+		formatString: #,##0
+
+	column 'Unscreened'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: unscreened
+		formatString: #,##0
+
+	column 'Low'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: unscreened_low
+		formatString: #,##0
+
+	column 'High'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: unscreened_high
+		formatString: #,##0
+
+	column 'Screened 2022'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: screened_rate
+		formatString: 0.0%
+
+	column 'PCPs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: adult_pcps
+		formatString: #,##0
+
+	column 'Per PCP'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: unscreened_per_pcp
+		formatString: #,##0
+
+	column 'Rank'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rank_unscreened
+		formatString: 0
+
+	column 'PCP rank'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rank_pcps
+		formatString: 0
+
+	column 'State rank'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rank_in_state
+		formatString: 0
+
+	column 'Map X'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: map_x
+		isHidden
+
+	column 'Map Y'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: map_y
+		isHidden
+
+	column 'County'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: county_label
+
+	column 'Segment order'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: segment_order
+		formatString: 0
+		isHidden
+
+	column 'Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment_label
+		sortByColumn: 'Segment order'
+
+	measure 'Unscreened adults' = SUM('County'[Unscreened])
+		formatString: #,##0
+
+	measure 'Adult PCPs' = SUM('County'[PCPs])
+		formatString: #,##0
+
+	measure 'Unscreened per PCP' = DIVIDE([Unscreened adults], [Adult PCPs])
+		formatString: #,##0
+
+	measure 'Screened rate, 2022' = DIVIDE(SUM('County'[Adults 45-75]) - [Unscreened adults], SUM('County'[Adults 45-75]))
+		formatString: 0.0%
+
+	measure 'Counties' = COUNTROWS('County')
+		formatString: #,##0
+
+	measure 'Position X' = AVERAGE('County'[Map X])
+		formatString: 0.0
+
+	measure 'Position Y' = AVERAGE('County'[Map Y])
+		formatString: 0.0
+
+	partition County = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\lenses\access_gaps\data\processed\screening_county.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"fips", "state", "county", "segment", "pop_45_75", "unscreened", "unscreened_low", "unscreened_high", "screened_rate", "adult_pcps", "unscreened_per_pcp", "rank_unscreened", "rank_pcps", "rank_in_state", "map_x", "map_y"}, MissingField.Error),
+			    Blank = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+			    Typed = Table.TransformColumnTypes(Blank, {{"fips", type text}, {"state", type text}, {"county", type text}, {"segment", type text}, {"pop_45_75", type number}, {"unscreened", type number}, {"unscreened_low", type number}, {"unscreened_high", type number}, {"screened_rate", type number}, {"adult_pcps", Int64.Type}, {"unscreened_per_pcp", type number}, {"rank_unscreened", Int64.Type}, {"rank_pcps", Int64.Type}, {"rank_in_state", Int64.Type}, {"map_x", type number}, {"map_y", type number}}, "en-US"),
+			    Labeled = Table.AddColumn(Typed, "county_label", each [county] & ", " & [state], type text),
+			    Ordered = Table.AddColumn(Labeled, "segment_order", each Number.FromText(Text.Start([segment], 1)), Int64.Type),
+			    Named = Table.AddColumn(Ordered, "segment_label", each Text.Middle([segment], 2), type text)
+			in
+			    Named

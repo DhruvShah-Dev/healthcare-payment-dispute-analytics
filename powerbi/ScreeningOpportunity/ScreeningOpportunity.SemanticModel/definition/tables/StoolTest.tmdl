@@ -1,0 +1,37 @@
+table StoolTest
+	column 'Test'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: test
+
+	column 'Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hcpcs
+
+	column 'Services'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: services
+		formatString: #,##0
+
+	column 'Lab share'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: lab_share
+		formatString: 0.0%
+
+	measure 'Share billed by labs' = MAX('StoolTest'[Lab share])
+		formatString: 0%
+
+	partition StoolTest = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataRoot & "\lenses\access_gaps\data\processed\screening_stool_test_billers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"test", "hcpcs", "services", "lab_share"}, MissingField.Error),
+			    Blank = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+			    Typed = Table.TransformColumnTypes(Blank, {{"test", type text}, {"hcpcs", type text}, {"services", type number}, {"lab_share", type number}}, "en-US")
+			in
+			    Typed

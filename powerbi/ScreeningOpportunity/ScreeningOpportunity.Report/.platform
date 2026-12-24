@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ScreeningOpportunity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b96f53f7-53a8-5440-b6d5-3b98262cc073"
+  }
+}

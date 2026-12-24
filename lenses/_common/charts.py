@@ -140,6 +140,26 @@ def access():
            "Source: CDC PLACES 2025 county estimates (modelled) and HRSA primary-care HPSA designations. Within the same state, the adjusted difference is not distinguishable from zero.")
 
 
+def screening():
+    c = read("access_gaps", "screening_county").nsmallest(12, "rank_unscreened").iloc[::-1]
+    t = read("access_gaps", "screening_stool_test_billers").sort_values("lab_share")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(12, 5), gridspec_kw={"width_ratios": [1.5, 1], "wspace": 0.55})
+    fewer = c.segment.str.startswith("2"); k = c.unscreened / 1e3
+    a.barh(c.county + ", " + c.state, k, color=[ORANGE if f else BLUE for f in fewer], height=0.62)
+    a.errorbar(k, range(len(c)), xerr=[k - c.unscreened_low / 1e3, c.unscreened_high / 1e3 - k], fmt="none", ecolor=INK2, elinewidth=1, capsize=2)
+    for i, r in enumerate(c.itertuples()):
+        a.annotate(f"{r.unscreened_per_pcp:,.0f} per PCP", (r.unscreened_high / 1e3, i), xytext=(5, 0), textcoords="offset points", va="center", fontsize=8.5, color=INK)
+    a.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=ORANGE), plt.Rectangle((0, 0), 1, 1, color=BLUE)], labels=["At or above the national 225 per PCP", "Below it"],
+             frameon=False, fontsize=8.5, loc="center left", bbox_to_anchor=(0.45, 0.36))
+    style(a, "x"); a.set_xlim(0, 2050); a.set_xlabel("Estimated unscreened adults aged 45-75 (thousands)")
+    a.set_title("Twelve counties with the most unscreened adults", loc="left", fontsize=10, color=INK2)
+    bars = b.barh(t.test, t.lab_share * 100, color=BLUE, height=0.55)
+    bar_labels(b, bars, lambda v: f"{v:.0f}%", horizontal=True); style(b, "x"); b.set_xlim(0, 115); b.set_xlabel("% of Original Medicare services billed by a lab, 2024")
+    b.set_title("Why claims do not show who orders a stool test", loc="left", fontsize=10, color=INK2)
+    finish(fig, "access_gaps", "screening_opportunity.png", "43 million adults are not up to date with colorectal screening (2022 rates)",
+           "Source: CDC PLACES 2025 (2022 survey responses, modelled), Census 2023 population, HRSA AHRF 2024, CMS 2024. Whiskers: 95% interval on the screening rate. PCP = office-based adult primary care physician.")
+
+
 def faers():
     t = read("faers_safety_signals", "a2_top_signals")
     drugs = ["EMPAGLIFLOZIN", "DAPAGLIFLOZIN", "RIVAROXABAN", "DULAGLUTIDE"]
@@ -191,7 +211,7 @@ def ma():
 
 
 FUNCS = {"part_d_spending": part_d, "nursing_home_quality": nursing, "hospital_charge_variation": hospital, "open_payments_prescribing": open_payments,
-         "access_gaps": access, "faers_safety_signals": faers, "medicare_advantage_stars": ma}
+         "access_gaps": lambda: (access(), screening()), "faers_safety_signals": faers, "medicare_advantage_stars": ma}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FUNCS):

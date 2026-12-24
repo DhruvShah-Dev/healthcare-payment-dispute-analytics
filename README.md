@@ -11,6 +11,7 @@ This repository holds a main project on No Surprises Act payment disputes and a 
 | **Hospital charge variation** | How far do hospital list prices vary for the same care, versus what Medicare pays? | [lenses/hospital_charge_variation](lenses/hospital_charge_variation/README.md) |
 | **Industry payments and prescribing** | Do clinicians who receive industry payments prescribe more brand drugs? | [lenses/open_payments_prescribing](lenses/open_payments_prescribing/README.md) |
 | **Access gaps** | Where do high disease burden and primary-care shortage designations overlap? | [lenses/access_gaps](lenses/access_gaps/README.md) |
+| **Colorectal screening map** (new) | Which counties have the most unscreened adults, and are there enough primary care physicians to reach them? | [Section below](#colorectal-screening-opportunity-map) |
 | **FDA adverse event signals** | Which adverse events are disproportionately reported for the top Part D drugs? | [lenses/faers_safety_signals](lenses/faers_safety_signals/README.md) |
 | **Medicare Advantage stars** | How are plans rated, who holds the enrollment, and do higher-rated contracts grow faster? | [lenses/medicare_advantage_stars](lenses/medicare_advantage_stars/README.md) |
 | **Cross-view link** | Do states with more disputes also have worse readmission performance? | [State link](docs/STATE_LINK_READMISSIONS_DISPUTES.md) |
@@ -75,12 +76,25 @@ The CMS Hospital Readmissions Reduction Program analysis lives in [lenses/readmi
 
 ![State-level scatter of readmission performance and dispute volume](docs/images/state_link_readmissions_disputes.png)
 
+## Colorectal screening opportunity map
+
+About **43.1 million** adults aged 45-75 are estimated not to be up to date with colorectal screening, or **225 for every office-based adult primary care physician (PCP)**. The top quarter of counties holds 84% of them. This extension of the [access gaps lens](lenses/access_gaps/README.md) ranks all 3,143 U.S. counties by both, with a [Power BI view for a field team](powerbi/ScreeningOpportunity/README.md).
+
+![Power BI map of U.S. counties sized by unscreened adults and colored by need and physician supply](docs/images/screening-map.png)
+
+- **The screening rates are from 2022.** CDC's 2025 PLACES release still uses 2022 survey responses for this measure, and the rates are modelled.
+- **Claims do not show who orders tests.** CMS lists each service under whoever performed it: labs billed 100% of stool DNA tests in the 2024 file. CMS data are used here only to locate practices.
+- **Large counties lead because they are large.** The per-physician ratio and the screening rate say more about where help is short.
+
+Full results and limits: [screening findings](lenses/access_gaps/reports/screening_opportunity_findings.md).
+
 ## Explore the project
 
 | Deliverable | What it is | Where |
 |---|---|---|
 | **Interactive dashboard** | Six views with category filter, light/dark themes and a table view for every chart. One self-contained HTML file, built locally from the accepted aggregates (not committed). | [dashboard/](dashboard/README.md) |
 | **Power BI report** | Six-page PBIP over the same accepted aggregates (open in Power BI Desktop). | [powerbi/](powerbi/README.md) |
+| **Screening map for a field team** | Three-page PBIP: county map, ranked visit list with ZIP detail, and a read-before-use page. | [powerbi/ScreeningOpportunity](powerbi/ScreeningOpportunity/README.md) |
 | **Findings** | Volume and mix, financial distributions, outcomes, operations. | [EDA](docs/EDA_FINDINGS.md) · [Financial](docs/FINANCIAL_FINDINGS.md) · [Outcomes](docs/OUTCOME_FINDINGS.md) · [Operations](docs/OPERATIONS_FINDINGS.md) |
 | **Definitions & grain** | KPI contracts, data grain, dictionary, transformation rules. | [KPIs](docs/KPI_DEFINITIONS.md) · [Grain](docs/DATA_GRAIN.md) · [Dictionary](docs/DATA_DICTIONARY.md) |
 | **Provenance & QA** | Source register with file hashes, data-quality and validation reports, decision log. | [Sources](docs/SOURCE_REGISTER.md) · [Quality](docs/DATA_QUALITY_REPORT.md) · [Validation](docs/VALIDATION_REPORT.md) · [Decisions](docs/DECISION_LOG.md) |
@@ -115,4 +129,4 @@ CMS releases ──► acquire + hash ──► profile ──► stage (Parquet
 
 This is an independent portfolio study, not work commissioned by CMS or any insurer. Review CMS's [data disclaimer and user agreement](docs/SOURCE_REGISTER.md) before reusing the source data. No software license has been added yet; all rights reserved by the author until one is.
 
-**Keywords:** healthcare analytics · No Surprises Act · Independent Dispute Resolution (IDR) · out-of-network billing · qualifying payment amount (QPA) · reimbursement · payment disputes · CMS public use files · DuckDB · SQL · Power BI · data visualization · KPI definition · data validation
+**Keywords:** healthcare analytics · No Surprises Act · Independent Dispute Resolution (IDR) · out-of-network billing · qualifying payment amount (QPA) · reimbursement · payment disputes · CMS public use files · DuckDB · SQL · Power BI · data visualization · KPI definition · data validation · colorectal cancer screening · CDC PLACES · HRSA Area Health Resources Files · primary care access · county health data

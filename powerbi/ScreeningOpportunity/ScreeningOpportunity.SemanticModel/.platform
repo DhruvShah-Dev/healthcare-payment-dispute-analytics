@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ScreeningOpportunity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c5e316a5-09fe-59be-b9fb-186a697cac66"
+  }
+}

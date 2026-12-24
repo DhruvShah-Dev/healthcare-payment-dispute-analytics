@@ -13,3 +13,7 @@ Open [HealthcareIDR.pbip](HealthcareIDR/HealthcareIDR.pbip) in Power BI Desktop.
 The cards are descriptive headline measures, not approved final KPIs. Publisher, service-detail, and independent QPA/offer populations remain separate. The published timing field changed basis in 2025, so the report does not calculate a pooled duration metric. There is no service/geography financial ranking.
 
 To verify the local project, run `python -B -m src.validate_phase9_pbip` from the repository root. The accepted build manifest is `data/manifests/powerbi_phase9_2026-12-12_v18.json`; the build command is `python src/build_phase9_pbip.py --manifest <new-manifest-path>`. The builder requires the PBIP shell and the accepted aggregate exports and refuses to overwrite an existing manifest.
+
+`ScreeningOpportunity/` is a separate three-page report for the colorectal screening opportunity map. See its [README](ScreeningOpportunity/README.md).
+
+![Screening opportunity map](../docs/images/screening-map.png)
