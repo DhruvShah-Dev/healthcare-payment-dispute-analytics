@@ -284,3 +284,7 @@ The clipped labels noted above are fixed on all 59 headline cards in both report
 Three flaws fixed in the report and its builder, and viewed in Power BI Desktop: the Safety signals table shows all four columns, the Hospital charges source note fits its box, and the Dispute activity chart no longer prints overlapping air ambulance labels (those values remain in the tooltip). No measure, source or model change.
 
 The Safety signals ratio is now blank in the table's Total row, because an average of separate reporting ratios is not an overall ratio. The `Reporting ratio (PRR)` measure returns a value only for an individual reaction; those values are unchanged.
+
+### Phase 10 audit script updated (2026-12-24)
+
+`src/validate_phase10_report.py` now matches the six-page `HealthcareIDR` report and passes against v22 (decision D-0036). Details are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). The wider Phase 10 release checks have not been run.

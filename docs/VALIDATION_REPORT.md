@@ -1,5 +1,13 @@
 # Validation report
 
+## HealthcareIDR report audit on 2026-12-24
+
+`python -B -m src.validate_phase10_report` **PASS** on the current six-page report, using `data/manifests/powerbi_phase9_2026-12-24_v22.json`: 88 files, 60 visuals, 27 data visuals with alt text, 4,702,403 starts, 4,482,968 closures, 3,484,207 decisions and the -41 gap.
+
+The audit also requires that the manifest lists exactly the files present, that each page has the expected visuals, and that the report opens on Publisher overview. In a temporary copy it caught all seven planted faults: an edited file, an unlisted file, a wrong opening page, a deleted visual, a table from another population, missing alt text and a duplicated reading order.
+
+This is a file and data audit. It does not test filter or no-data behavior in Power BI Desktop, so it does not complete the proposed Phase 10 release criteria.
+
 ## Phase 9 local Power BI report on 2026-12-12
 
 **Authority:** D-0025 and D-0026. **Accepted project:** `powerbi/HealthcareIDR/HealthcareIDR.pbip` with `data/manifests/powerbi_phase9_2026-12-12_v18.json`. Earlier v1-v17 manifests are preliminary build/rendering iterations. The PBIP imports only the accepted, hashed Phase 5-8 aggregate CSVs. It contains five pages, 46 visuals, and nine disconnected tables; no source-population relationship or raw record is embedded in the versioned report.
