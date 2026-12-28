@@ -17,7 +17,7 @@ from pathlib import Path
 
 from .build_cost_quality_pbip import MEASURES, MODEL, OUT, PAGE_GUIDE, REPORT, ROOT, TABLES, page_ids
 
-DEFAULT = "data/manifests/powerbi_cost_quality_2026-12-24_v2.json"
+DEFAULT = "data/manifests/powerbi_cost_quality_2026-12-28_v3.json"
 Rows = list[dict[str, str]]
 
 # Expected per page: (all visuals, data visuals that need alt text, tables used).
@@ -209,7 +209,7 @@ def check_pages(known: dict[str, set[str]]) -> tuple[int, int, set[str]]:
             general = visual.get("visualContainerObjects", {}).get("general") or [{}]
             alt = general[0].get("properties", {}).get("altText", {}).get("expr", {}).get("Literal", {}).get("Value", "")
             assert len(alt) > 10, f"{label}: alt text"
-            if visual["visualType"] == "card":
+            if visual["visualType"] in ("card", "cardVisual"):
                 cards |= {f"{t}.{name}" for t, name in refs}
         assert (len(items), charts, used) == PAGES[page_id], f"{title}: {len(items)} visuals, {charts} with data, tables {sorted(used)}"
         visuals += len(items)

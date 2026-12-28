@@ -1,16 +1,16 @@
 {
   "name": "Fluent2-CY26SU10",
   "dataColors": [
-    "#2F80C0",
-    "#0F2A43",
-    "#0B7A75",
-    "#E3A008",
-    "#D1603D",
+    "#257DE0",
+    "#0E3D7E",
+    "#0B8A7D",
+    "#F2A600",
+    "#DC3C3D",
     "#795AA5",
     "#567D53",
     "#8794A1"
   ],
-  "foreground": "#0F2A43",
+  "foreground": "#0E3D7E",
   "foregroundNeutralSecondary": "#4B6074",
   "foregroundNeutralTertiary": "#BDBDBD",
   "foregroundNeutralLight": "#707070",
@@ -18,7 +18,7 @@
   "backgroundLight": "#C8C6C4",
   "backgroundNeutral": "#C7C7C7",
   "backgroundDark": "#E6E6E6",
-  "tableAccent": "#0B7A75",
+  "tableAccent": "#0B8A7D",
   "shapeStroke": "#D1D1D1",
   "disabledText": "#B3B3B3",
   "good": "#9FD89F",
@@ -28,8 +28,8 @@
   "center": "#FAFAFA",
   "minimum": "#FCE4D6",
   "null": "#FF7F48",
-  "hyperlink": "#0B7A75",
-  "visitedHyperlink": "#0B7A75",
+  "hyperlink": "#0B8A7D",
+  "visitedHyperlink": "#0B8A7D",
   "textClasses": {
     "callout": {
       "fontSize": 21,

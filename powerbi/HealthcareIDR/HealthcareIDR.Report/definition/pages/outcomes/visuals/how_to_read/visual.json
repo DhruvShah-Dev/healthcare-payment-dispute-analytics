@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "how_to_read",
   "position": {
     "x": 828,
-    "y": 502,
+    "y": 458,
     "z": 1,
-    "height": 140,
+    "height": 188,
     "width": 420,
     "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -23,7 +24,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -114,6 +115,40 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "duration_label",
   "position": {
     "x": 32,
@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -23,7 +24,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15px",
-                      "color": "#0F2A43"
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -32,6 +33,7 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {}
   }
 }

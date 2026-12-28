@@ -1,5 +1,15 @@
 # Validation report
 
+## Visual refresh check on 2026-12-28
+
+| Check | Result |
+|---|---|
+| `python -B -m src.validate_cost_quality` | **PASS** using `data/manifests/powerbi_cost_quality_2026-12-28_v3.json`: 12 pages, 17 source files, 188 report files. The validator now also accepts Power BI's newer card visual. |
+| `python -B -m src.validate_phase9_pbip` and `python -B -m src.validate_phase10_report` | **PASS** using `data/manifests/powerbi_phase9_2026-12-28_v23.json`: 6 pages, 60 visuals, 89 files, 4,702,403 starts, 4,482,968 closures, 3,484,207 decisions and the -41 gap. |
+| `python -B -m pytest tests` | **25 passed**. |
+| Semantic models | No differences from the committed versions apart from line endings. |
+| Readmissions workbook | 11,720 rows, the total score, risk bands and priority counts match the source; no unexpected error cells. |
+
 ## HealthcareCostQuality report check on 2026-12-24
 
 `python -B -m src.validate_cost_quality` **PASS** using `data/manifests/powerbi_cost_quality_2026-12-24_v2.json`: 12 pages, 143 visuals, 70 data visuals with alt text, 19 tables, 17 source files and 187 report files.

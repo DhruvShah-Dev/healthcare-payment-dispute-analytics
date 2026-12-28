@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "share_card_bar",
   "position": {
-    "x": 308,
+    "x": 309,
     "y": 104,
-    "z": 2,
-    "height": 5,
-    "width": 300,
+    "z": 0,
+    "height": 40,
+    "width": 298,
     "tabOrder": 2
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -49,13 +50,33 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B7A75'"
+                      "Value": "'#0B8A7D'"
                     }
                   }
                 }
               }
             },
             "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "radius": {
               "expr": {
                 "Literal": {
                   "Value": "0D"

@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "provider_trend",
   "position": {
     "x": 32,
     "y": 206,
     "z": 1,
-    "height": 280,
+    "height": 236,
     "width": 780,
     "tabOrder": 8
   },
   "visual": {
     "visualType": "lineChart",
+    "drillFilterOtherVisuals": false,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +29,6 @@
               },
               "queryRef": "OutcomeRates.period",
               "nativeQueryRef": "period",
-              "active": true,
               "displayName": "Quarter"
             }
           ]
@@ -62,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B7A75'"
+                      "Value": "'#0B8A7D'"
                     }
                   }
                 }
@@ -104,7 +104,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4EAF0'"
+                      "Value": "'#E3E8EF'"
                     }
                   }
                 }
@@ -160,6 +160,13 @@
                   "Value": "3D"
                 }
               }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
             }
           }
         }
@@ -203,25 +210,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D5DEE8'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             }
@@ -263,7 +259,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -280,6 +276,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

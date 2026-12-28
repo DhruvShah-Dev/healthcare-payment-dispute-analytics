@@ -1,0 +1,16 @@
+{
+  "name": "House",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#0B8A7D",
+    "#F2A600",
+    "#6A4CE2",
+    "#0E3D7E",
+    "#DC3C3D",
+    "#98A2B3"
+  ],
+  "foreground": "#191919",
+  "background": "#FFFFFF",
+  "tableAccent": "#257DE0"
+}

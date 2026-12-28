@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "mix",
   "position": {
     "x": 24,
@@ -11,61 +11,7 @@
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "PartDMix"
-                    }
-                  },
-                  "Property": "product_type"
-                }
-              },
-              "queryRef": "PartDMix.product_type",
-              "nativeQueryRef": "product_type",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "PartDMix"
-                    }
-                  },
-                  "Property": "Share of claims"
-                }
-              },
-              "queryRef": "PartDMix.Share of claims",
-              "nativeQueryRef": "Share of claims"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "PartDMix"
-                    }
-                  },
-                  "Property": "Share of spend"
-                }
-              },
-              "queryRef": "PartDMix.Share of spend",
-              "nativeQueryRef": "Share of spend"
-            }
-          ]
-        }
-      }
-    },
+    "drillFilterOtherVisuals": false,
     "objects": {
       "valueAxis": [
         {
@@ -82,7 +28,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -100,7 +46,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6EBF1'"
+                      "Value": "'#E3E8EF'"
                     }
                   }
                 }
@@ -124,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -169,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -193,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -202,13 +148,74 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
           }
         }
       ]
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PartDMix"
+                    }
+                  },
+                  "Property": "product_type"
+                }
+              },
+              "queryRef": "PartDMix.product_type",
+              "nativeQueryRef": "product_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PartDMix"
+                    }
+                  },
+                  "Property": "Share of claims"
+                }
+              },
+              "queryRef": "PartDMix.Share of claims",
+              "nativeQueryRef": "Share of claims"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PartDMix"
+                    }
+                  },
+                  "Property": "Share of spend"
+                }
+              },
+              "queryRef": "PartDMix.Share of spend",
+              "nativeQueryRef": "Share of spend"
+            }
+          ]
+        }
+      }
     },
     "visualContainerObjects": {
       "background": [
@@ -248,32 +255,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9E0E8'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }
@@ -349,7 +338,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -401,7 +390,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }

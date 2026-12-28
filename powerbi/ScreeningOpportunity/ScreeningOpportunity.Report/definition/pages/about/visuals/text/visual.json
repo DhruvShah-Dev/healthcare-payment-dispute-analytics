@@ -24,8 +24,8 @@
                     "value": "The screening rates are from 2022",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -37,8 +37,8 @@
                     "value": "CDC's PLACES 2025 release moved most measures to 2023 survey data, but colorectal screening still uses 2022 responses. Rates are modelled, not counted, and cannot show change since 2022.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -51,7 +51,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -63,8 +63,8 @@
                     "value": "How the ranking works",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -76,8 +76,8 @@
                     "value": "Unscreened adults = residents aged 45-75 times one minus the screened rate. Large need = top quarter of counties. Fewer PCPs = at or above the national ratio of unscreened adults per physician. Big counties rank high mostly because they are big, so check the ratio and the rate too.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -90,7 +90,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -102,8 +102,8 @@
                     "value": "Who counts as a physician",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -115,8 +115,8 @@
                     "value": "Office-based family, general, internal and geriatric medicine MDs and DOs, 2024. Nurse practitioners and physician assistants are not included because HRSA does not say which of them work in primary care.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -129,7 +129,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -141,8 +141,8 @@
                     "value": "Do not use claims to find who orders tests",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -154,8 +154,8 @@
                     "value": "CMS lists each service under whoever performed it. A lab-run stool test points to the lab, not to the clinician who ordered it. The chart shows how often that happens. This report uses CMS data only to show where practices are.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -168,7 +168,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -180,8 +180,8 @@
                     "value": "Need is not demand",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
                 ]
@@ -193,8 +193,8 @@
                     "value": "These figures do not predict orders or revenue. Some adults counted here should not have routine screening. People also cross county lines for care.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
                 ]
@@ -287,7 +287,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "20D"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "20D"
                 }
               }
             }

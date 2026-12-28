@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "mix",
   "position": {
     "x": 24,
@@ -11,65 +11,7 @@
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "StarsMix"
-                    }
-                  },
-                  "Property": "rating"
-                }
-              },
-              "queryRef": "StarsMix.rating",
-              "nativeQueryRef": "rating",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "StarsMix"
-                    }
-                  },
-                  "Property": "star_year_label"
-                }
-              },
-              "queryRef": "StarsMix.star_year_label",
-              "nativeQueryRef": "star_year_label"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "StarsMix"
-                    }
-                  },
-                  "Property": "Enrollment share"
-                }
-              },
-              "queryRef": "StarsMix.Enrollment share",
-              "nativeQueryRef": "Enrollment share"
-            }
-          ]
-        }
-      }
-    },
+    "drillFilterOtherVisuals": false,
     "objects": {
       "valueAxis": [
         {
@@ -86,7 +28,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -104,7 +46,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6EBF1'"
+                      "Value": "'#E3E8EF'"
                     }
                   }
                 }
@@ -128,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -173,7 +115,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -197,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -206,13 +148,78 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
           }
         }
       ]
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StarsMix"
+                    }
+                  },
+                  "Property": "rating"
+                }
+              },
+              "queryRef": "StarsMix.rating",
+              "nativeQueryRef": "rating"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StarsMix"
+                    }
+                  },
+                  "Property": "star_year_label"
+                }
+              },
+              "queryRef": "StarsMix.star_year_label",
+              "nativeQueryRef": "star_year_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StarsMix"
+                    }
+                  },
+                  "Property": "Enrollment share"
+                }
+              },
+              "queryRef": "StarsMix.Enrollment share",
+              "nativeQueryRef": "Enrollment share"
+            }
+          ]
+        }
+      }
     },
     "visualContainerObjects": {
       "background": [
@@ -252,32 +259,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9E0E8'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }
@@ -353,7 +342,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -405,7 +394,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "trend",
   "position": {
     "x": 24,
@@ -11,61 +11,7 @@
   },
   "visual": {
     "visualType": "lineChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IdrTotal"
-                    }
-                  },
-                  "Property": "period"
-                }
-              },
-              "queryRef": "IdrTotal.period",
-              "nativeQueryRef": "period",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IdrTotal"
-                    }
-                  },
-                  "Property": "Disputes started"
-                }
-              },
-              "queryRef": "IdrTotal.Disputes started",
-              "nativeQueryRef": "Disputes started"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IdrTotal"
-                    }
-                  },
-                  "Property": "Disputes closed"
-                }
-              },
-              "queryRef": "IdrTotal.Disputes closed",
-              "nativeQueryRef": "Disputes closed"
-            }
-          ]
-        }
-      }
-    },
+    "drillFilterOtherVisuals": false,
     "objects": {
       "valueAxis": [
         {
@@ -82,7 +28,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -100,7 +46,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6EBF1'"
+                      "Value": "'#E3E8EF'"
                     }
                   }
                 }
@@ -131,7 +77,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -176,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }
@@ -194,10 +140,109 @@
                   "Value": "3D"
                 }
               }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "IdrTotal.Disputes started"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "IdrTotal.Disputes closed"
+          }
+        }
       ]
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IdrTotal"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "IdrTotal.period",
+              "nativeQueryRef": "period"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IdrTotal"
+                    }
+                  },
+                  "Property": "Disputes started"
+                }
+              },
+              "queryRef": "IdrTotal.Disputes started",
+              "nativeQueryRef": "Disputes started"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IdrTotal"
+                    }
+                  },
+                  "Property": "Disputes closed"
+                }
+              },
+              "queryRef": "IdrTotal.Disputes closed",
+              "nativeQueryRef": "Disputes closed"
+            }
+          ]
+        }
+      }
     },
     "visualContainerObjects": {
       "background": [
@@ -237,32 +282,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9E0E8'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }
@@ -338,7 +365,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2A43'"
+                      "Value": "'#191919'"
                     }
                   }
                 }
@@ -390,7 +417,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#556677'"
+                      "Value": "'#5B6470'"
                     }
                   }
                 }

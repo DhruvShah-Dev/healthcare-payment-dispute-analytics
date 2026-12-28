@@ -1,5 +1,15 @@
 # Project status
 
+## Power BI visual refresh and readmissions workbook (2026-12-28)
+
+At the owner's request for a clearer, consistent look, the three reports (`HealthcareIDR`, `HealthcareCostQuality`, `ScreeningOpportunity`) were rebuilt with one theme, card style and set of colours, applied by `src/pbip_polish.py`. Measures, tables, sources and populations did not change: the semantic models have no differences apart from line endings. Two card labels now read "Clear decisions" and "Clear share of all decisions". The current manifests are `data/manifests/powerbi_phase9_2026-12-28_v23.json` and `data/manifests/powerbi_cost_quality_2026-12-28_v3.json`; earlier ones are kept.
+
+The CMS readmissions workbook was rebuilt with a dashboard, priority list, hospital lookup, PivotTables and editable cutoffs. The scoring thresholds did not change. Twenty hospitals with no region now take it from their state.
+
+**Verification:** see [VALIDATION_REPORT.md](VALIDATION_REPORT.md). All 21 report pages were viewed in Power BI Desktop. After a last small slicer change, only four pages were viewed again. **NOT VERIFIED:** filter combinations and accessibility. Desktop still shows "Apply changes" after the first refresh of `HealthcareIDR`.
+
+`codex.md`, raw files and core methodology did not change. The owner then asked for these changes to be committed and pushed (decision D-0038).
+
 ## Power BI full visual rebuild, v20 (2026-12-13)
 
 At the owner's request ("complete rebuild with colors and professionalism"), the PBIP was rebuilt visually within the D-0025/D-0026 descriptive scope. New design system: navy header band per page, colour-accented KPI cards, white bordered chart panels on a soft canvas, styled tables, one colour per concept (started blue, closed navy, decisions/provider teal, ratio amber, caveat coral), a note strip per page, zero-based line axes, native chart titles, and a sixth "About the data" page (sources, three populations, reading guide, limits). The overview adds a Closed / started card and a separate payment-decisions column chart; the outcomes page adds three cards using existing measures. No source table, measure, population separation, KPI or methodology changed. The accepted build is `data/manifests/powerbi_phase9_2026-12-12_v20.json` (now 6 pages, 60 visual files); v18/v19 are retained as earlier iterations.

@@ -242,4 +242,6 @@ def build_report() -> None:
 if __name__ == "__main__":
     build_model()
     build_report()
+    from pbip_polish import polish
+    polish(REPORT)
     print("built", OUT)

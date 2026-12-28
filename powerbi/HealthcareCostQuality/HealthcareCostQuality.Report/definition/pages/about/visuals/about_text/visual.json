@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "about_text",
   "position": {
     "x": 24,
@@ -11,153 +11,154 @@
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
           "properties": {
             "paragraphs": [
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Sources",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "CMS Federal Independent Dispute Resolution files. CMS Hospital Readmissions Reduction Program and Hospital General Information. CMS Medicare Part D Spending by Drug and Prescribers (2024). CMS Provider Data Catalog nursing home files. CMS Medicare Inpatient Hospitals by Provider and Service (2024). CMS Open Payments (2024). CDC PLACES county data (2025) and HRSA primary-care shortage designations. FDA Adverse Event Reporting System (2024). CMS Medicare Advantage star ratings and enrollment.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "How to read it",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "These are associations in observational data, not causal effects. Suppressed values are treated as missing, not zero. Brand and generic status in Part D is inferred from product names. Hospital charges are list prices. No individual clinicians, hospitals or facilities are ranked.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Populations stay separate",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Payment disputes, readmissions and each lens use different populations and years. Numbers are not combined across pages.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "6px",
-                      "color": "#556677"
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Refresh",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14px",
-                      "color": "#0F2A43"
+                      "fontSize": "17px",
+                      "color": "#0E3D7E"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
+                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "Data load from local CSV files: IDR exports in reports/ and lens outputs in lenses/*/data/processed, which are not stored in Git. Rebuild them, set the DataRoot parameter to the repository folder, then refresh.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12px",
-                      "color": "#556677"
+                      "fontSize": "14px",
+                      "color": "#5B6470"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
@@ -247,7 +248,7 @@
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "20D"
                 }
               }
             },
@@ -261,7 +262,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "20D"
                 }
               }
             }

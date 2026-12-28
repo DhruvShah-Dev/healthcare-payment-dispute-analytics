@@ -584,15 +584,15 @@ def report_pages() -> dict[str, str]:
     card(outcomes, "share_card", measure("OutcomeRates", "Provider share of clear decisions"), (308, 104, 300, 86), TEAL)
     card(outcomes, "clear_card", measure("OutcomeRates", "Directional parents"), (624, 104, 300, 86), NAVY)
     card(outcomes, "coverage_card", measure("OutcomeRates", "Directional coverage"), (940, 104, 308, 86), BLUE)
-    add_visual(outcomes, "provider_trend", "lineChart", (32, 206, 780, 280),
+    add_visual(outcomes, "provider_trend", "lineChart", (32, 206, 780, 236),
                {"Category": [col("OutcomeRates", "period")],
                 "Y": [measure("OutcomeRates", "Provider share of clear decisions")]})
-    add_visual(outcomes, "outcome_table", "tableEx", (828, 206, 420, 280),
+    add_visual(outcomes, "outcome_table", "tableEx", (828, 206, 420, 236),
                {"Values": [col("OutcomeRates", "period"), measure("OutcomeRates", "Provider share of clear decisions")]})
-    add_visual(outcomes, "defaults", "tableEx", (32, 502, 780, 140),
+    add_visual(outcomes, "defaults", "tableEx", (32, 458, 780, 188),
                {"Values": [col("DefaultRatesAll", "default_status"), col("DefaultRatesAll", "directional_parents"),
                            col("DefaultRatesAll", "provider_rate")]})
-    add_visual(outcomes, "how_to_read", "textbox", (828, 502, 420, 140),
+    add_visual(outcomes, "how_to_read", "textbox", (828, 458, 420, 188),
                text=[("How to read", 14, NAVY, "Segoe UI Semibold"),
                      ("Provider share = provider-selected decisions divided by provider plus payer decisions.", 12, SLATE, "Segoe UI"),
                      ("Split and missing/other decisions are outside this share.", 12, SLATE, "Segoe UI")],
@@ -645,12 +645,14 @@ def report_pages() -> dict[str, str]:
 
     result = {title: identifier for identifier, title in pages}
     finish_accessibility(result)
+    from .pbip_polish import polish
+    polish(REPORT.parent)
     return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-24_v22.json")
+    parser.add_argument("--manifest", default="data/manifests/powerbi_phase9_2026-12-28_v23.json")
     args = parser.parse_args()
     if not (PROJECT / "HealthcareIDR.pbip").exists():
         raise FileNotFoundError("Scaffold the HealthcareIDR PBIP shell first")

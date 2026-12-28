@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "missing_code_bar",
   "position": {
-    "x": 950,
+    "x": 951,
     "y": 104,
-    "z": 2,
-    "height": 5,
-    "width": 298,
+    "z": 0,
+    "height": 40,
+    "width": 296,
     "tabOrder": 4
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": false,
     "objects": {
       "general": [
         {
@@ -49,13 +50,33 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D1603D'"
+                      "Value": "'#DC3C3D'"
                     }
                   }
                 }
               }
             },
             "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "radius": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
