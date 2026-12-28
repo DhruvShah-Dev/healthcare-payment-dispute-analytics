@@ -11,7 +11,11 @@ Under the CMS Hospital Readmissions Reduction Program, hospitals with excess rea
 > Which hospitals, conditions, and geographic markets show the greatest opportunities for reducing 30-day readmissions, and what hospital characteristics are associated with better or worse performance?
 
 The project includes a complete analytics workflow: raw data profiling, cleaning, feature engineering, SQL modeling, statistical analysis, and a polished Streamlit dashboard.
-An Excel executive workbook is included for stakeholder review and offline analysis.
+An Excel workbook and a Power BI page show the results for business readers.
+
+| Excel | Power BI |
+|---|---|
+| ![Excel dashboard: 2,833 hospitals, 48.1% of results above expected, with the hospitals to look at first](../../docs/images/readmissions-workbook.png) | ![Power BI Readmissions page: results by condition and hospital star rating](../../docs/images/power-bi-readmissions.png) |
 
 ## Live Dashboard Locally
 
@@ -145,4 +149,4 @@ Only positive opportunity is used for ranking intervention targets.
 
 ## Notes
 
-Power BI artifacts are intentionally not included yet. The dashboard and processed datasets are structured so a Power BI version can be added later.
+The Power BI view is the Readmissions page of the [HealthcareCostQuality report](../../powerbi/HealthcareCostQuality/README.md).

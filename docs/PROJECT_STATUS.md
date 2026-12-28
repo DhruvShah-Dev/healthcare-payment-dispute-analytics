@@ -8,7 +8,7 @@ The CMS readmissions workbook was rebuilt with a dashboard, priority list, hospi
 
 **Verification:** see [VALIDATION_REPORT.md](VALIDATION_REPORT.md). All 21 report pages were viewed in Power BI Desktop. After a last small slicer change, only four pages were viewed again. **NOT VERIFIED:** filter combinations and accessibility. Desktop still shows "Apply changes" after the first refresh of `HealthcareIDR`.
 
-`codex.md`, raw files and core methodology did not change. The owner then asked for these changes to be committed and pushed (decision D-0038).
+`codex.md`, raw files and core methodology did not change. The owner then asked for these changes to be committed and pushed (decision D-0038). README text and report images were then updated to match (decision D-0039).
 
 ## Power BI full visual rebuild, v20 (2026-12-13)
 

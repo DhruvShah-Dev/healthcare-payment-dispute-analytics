@@ -2,6 +2,8 @@
 
 Open [HealthcareIDR.pbip](HealthcareIDR/HealthcareIDR.pbip) in Power BI Desktop. On the first open, select **Refresh now** and **Apply changes**. The report reads accepted aggregate CSVs from this repository; it does not contain the raw CMS files. If the repository moves, edit the `DataRoot` parameter in `HealthcareIDR.SemanticModel/definition/expressions.tmdl` to the new local root, then refresh.
 
+![Publisher overview page: disputes started and closed, and payment decisions, by quarter](../docs/images/power-bi-disputes.png)
+
 | Page | What it shows |
 |---|---|
 | Publisher overview | Published quarterly starts, closures, and payment decisions. |
