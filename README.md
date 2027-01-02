@@ -88,6 +88,14 @@ About **43.1 million** adults aged 45-75 are estimated not to be up to date with
 
 Full results and limits: [screening findings](lenses/access_gaps/reports/screening_opportunity_findings.md).
 
+## Tableau dashboard
+
+**[Open it on Tableau Public](https://public.tableau.com/app/profile/dhruv.shah8688/viz/HealthcareCost_17989161668830/Disputes)**
+
+Three pages: payment disputes, hospital readmissions and colorectal screening. Filter by dispute type, condition or state.
+
+[![Tableau dashboard of No Surprises Act payment disputes: 2.56M started in 2025 and 86.7% of decisions won by providers](docs/images/tableau.png)](https://public.tableau.com/app/profile/dhruv.shah8688/viz/HealthcareCost_17989161668830/Disputes)
+
 ## Explore the project
 
 | Deliverable | What it is | Where |
